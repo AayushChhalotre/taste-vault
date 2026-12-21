@@ -1,0 +1,54 @@
+[
+  {
+    "label": "Uses your Claude activity",
+    "short": "It reads your chats, projects, and coding sessions, and can act in some of them.",
+    "long": "Claude can read your chats, projects, tasks, code sessions, and files, and act in some of them.",
+    "transforms": [
+      "subject-named",
+      "list-expanded"
+    ]
+  },
+  {
+    "label": "Learns how you like to work",
+    "short": "Its help fits your style and priorities.",
+    "long": "In the background, Claude learns how you like to work, such as your style and priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others.",
+    "transforms": [
+      "subject-named",
+      "mechanism-added",
+      "purpose-added",
+      "example-added",
+      "guardrail-added",
+      "benefit-to-mechanism"
+    ]
+  },
+  {
+    "label": "Shares info when tasks need it",
+    "short": "It can send your info to connectors, device apps, websites, and people.",
+    "long": "To get tasks done, Claude can share your information with connectors, device apps, websites, and people. It's designed to check for sensitive details and ask you before sharing them, but it can miss things.",
+    "transforms": [
+      "subject-named",
+      "purpose-added",
+      "guardrail-added",
+      "honest-limit",
+      "abbreviation-expanded"
+    ]
+  },
+  {
+    "label": "Visible to your organization",
+    "short": "Owners can read Claude's notes and may see your other Claude Duet data.",
+    "long": "Your organization's owners can read, change, and delete Claude's notes, and may see your other Claude Duet data.",
+    "transforms": [
+      "actor-specified",
+      "verbs-escalated"
+    ]
+  },
+  {
+    "label": "Your controls",
+    "short": "Pause scheduled tasks or disconnect most connectors in Settings.",
+    "long": "Pause scheduled tasks or disconnect most connectors in Settings (this disconnects them in Claude too).",
+    "transforms": [
+      "side-effect-disclosed",
+      "cross-product-side-effect"
+    ]
+  }
+]

@@ -1,0 +1,1677 @@
+{
+  "id": "claude-duet-uses-your-data",
+  "file": "patterns/claude-duet-uses-your-data/contact_sheet.jpg",
+  "title": "How Claude Duet uses your data",
+  "collection": "interaction-patterns",
+  "family": "Interaction Patterns",
+  "vocabulary": [
+    "single-open accordion",
+    "one-line summary that expands to full disclosure",
+    "icon-led permission rows",
+    "pinned primary CTA under the list",
+    "chevron flips on the open row",
+    "press-glow tap feedback that fades",
+    "safeguard sentence plus honest limit",
+    "full list of powers in expanded copy"
+  ],
+  "note": "Accordion for onboarding consent: each row pairs a one-line summary with a longer disclosure (most frequent shifts: subject-named, purpose-added, guardrail-added, list-expanded). 5 of 6 rows were opened in the recording; copy is verbatim (local OCR).",
+  "added": "2026-12-21",
+  "imageRecipe": "",
+  "heroUsage": "Interaction + copy pattern, not a hero image: rebuild it in code from specimen.html; reuse the short/long copy structure, not the product's wording.",
+  "kind": "pattern",
+  "pattern": {
+    "schema": "taste-vault/pattern@1",
+    "assetsPrefix": "patterns/claude-duet-uses-your-data",
+    "patternKind": "accordion",
+    "product": "Claude Duet",
+    "useCases": [
+      "onboarding-consent",
+      "privacy-disclosure",
+      "permissions-controls"
+    ],
+    "useCaseEvidence": [
+      {
+        "tag": "onboarding-consent",
+        "score": 12.0,
+        "evidence": [
+          "heading: uses your data",
+          "CTA: Next",
+          "heading: does more on its own"
+        ]
+      },
+      {
+        "tag": "privacy-disclosure",
+        "score": 11.0,
+        "evidence": [
+          "heading: your data",
+          "sensitive",
+          "memory",
+          "Shares",
+          "Visible to",
+          "Owners",
+          "notes"
+        ]
+      },
+      {
+        "tag": "permissions-controls",
+        "score": 8.0,
+        "evidence": [
+          "Your controls",
+          "disconnect",
+          "Pause",
+          "connectors",
+          "need your OK",
+          "in Settings"
+        ]
+      }
+    ],
+    "screenCopy": {
+      "heading": "How Claude Duet uses your data",
+      "subheading": "Claude Duet does more on its own than Claude does.",
+      "cta": "Next"
+    },
+    "source": {
+      "name": "Claude Duet onboarding flow for inspo signal-2026-12-21-15-40-04-231.mp4",
+      "width": 720,
+      "height": 1600,
+      "duration": 7.221,
+      "framesDecoded": 171
+    },
+    "capture": {
+      "ocr": "windows-media-ocr",
+      "copyFidelity": "verbatim per local OCR; typographic apostrophes are read as ASCII (')",
+      "keyframes": 17,
+      "visualStates": 13,
+      "contentStates": 6,
+      "copyPairs": 5,
+      "rows": 6
+    },
+    "states": [
+      {
+        "id": 1,
+        "kind": "expanded",
+        "label": "open: Uses your Claude activity",
+        "expandedRow": "Uses your Claude activity",
+        "firstT": 0.041,
+        "count": 1,
+        "occurrences": [
+          1
+        ],
+        "visualStates": [
+          1
+        ],
+        "image": "patterns/claude-duet-uses-your-data/states/state_01.png"
+      },
+      {
+        "id": 2,
+        "kind": "baseline",
+        "label": "baseline (all rows collapsed)",
+        "expandedRow": null,
+        "firstT": 0.877,
+        "count": 9,
+        "occurrences": [
+          2,
+          4,
+          5,
+          8,
+          9,
+          12,
+          13,
+          16,
+          17
+        ],
+        "visualStates": [
+          2,
+          4,
+          7,
+          10,
+          13
+        ],
+        "image": "patterns/claude-duet-uses-your-data/states/state_02.png"
+      },
+      {
+        "id": 3,
+        "kind": "expanded",
+        "label": "open: Learns how you like to work",
+        "expandedRow": "Learns how you like to work",
+        "firstT": 1.66,
+        "count": 1,
+        "occurrences": [
+          3
+        ],
+        "visualStates": [
+          3
+        ],
+        "image": "patterns/claude-duet-uses-your-data/states/state_03.png"
+      },
+      {
+        "id": 4,
+        "kind": "expanded",
+        "label": "open: Your controls",
+        "expandedRow": "Your controls",
+        "firstT": 2.653,
+        "count": 2,
+        "occurrences": [
+          6,
+          7
+        ],
+        "visualStates": [
+          5,
+          6
+        ],
+        "image": "patterns/claude-duet-uses-your-data/states/state_06.png"
+      },
+      {
+        "id": 5,
+        "kind": "expanded",
+        "label": "open: Visible to your organization",
+        "expandedRow": "Visible to your organization",
+        "firstT": 4.182,
+        "count": 2,
+        "occurrences": [
+          10,
+          11
+        ],
+        "visualStates": [
+          8,
+          9
+        ],
+        "image": "patterns/claude-duet-uses-your-data/states/state_09.png"
+      },
+      {
+        "id": 6,
+        "kind": "expanded",
+        "label": "open: Shares info when tasks need it",
+        "expandedRow": "Shares info when tasks need it",
+        "firstT": 5.539,
+        "count": 2,
+        "occurrences": [
+          14,
+          15
+        ],
+        "visualStates": [
+          11,
+          12
+        ],
+        "image": "patterns/claude-duet-uses-your-data/states/state_12.png"
+      }
+    ],
+    "timeline": [
+      {
+        "n": 1,
+        "t": 0.041,
+        "contentState": 1,
+        "visualState": 1,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k01_0.04s.jpg"
+      },
+      {
+        "n": 2,
+        "t": 0.877,
+        "contentState": 2,
+        "visualState": 2,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k02_0.88s.jpg"
+      },
+      {
+        "n": 3,
+        "t": 1.66,
+        "contentState": 3,
+        "visualState": 3,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k03_1.66s.jpg"
+      },
+      {
+        "n": 4,
+        "t": 2.072,
+        "contentState": 2,
+        "visualState": 4,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k04_2.07s.jpg"
+      },
+      {
+        "n": 5,
+        "t": 2.364,
+        "contentState": 2,
+        "visualState": 2,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k05_2.36s.jpg"
+      },
+      {
+        "n": 6,
+        "t": 2.653,
+        "contentState": 4,
+        "visualState": 5,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k06_2.65s.jpg"
+      },
+      {
+        "n": 7,
+        "t": 3.105,
+        "contentState": 4,
+        "visualState": 6,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k07_3.10s.jpg"
+      },
+      {
+        "n": 8,
+        "t": 3.519,
+        "contentState": 2,
+        "visualState": 7,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k08_3.52s.jpg"
+      },
+      {
+        "n": 9,
+        "t": 3.852,
+        "contentState": 2,
+        "visualState": 2,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k09_3.85s.jpg"
+      },
+      {
+        "n": 10,
+        "t": 4.182,
+        "contentState": 5,
+        "visualState": 8,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k10_4.18s.jpg"
+      },
+      {
+        "n": 11,
+        "t": 4.593,
+        "contentState": 5,
+        "visualState": 9,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k11_4.59s.jpg"
+      },
+      {
+        "n": 12,
+        "t": 5.004,
+        "contentState": 2,
+        "visualState": 10,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k12_5.00s.jpg"
+      },
+      {
+        "n": 13,
+        "t": 5.25,
+        "contentState": 2,
+        "visualState": 2,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k13_5.25s.jpg"
+      },
+      {
+        "n": 14,
+        "t": 5.539,
+        "contentState": 6,
+        "visualState": 11,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k14_5.54s.jpg"
+      },
+      {
+        "n": 15,
+        "t": 5.829,
+        "contentState": 6,
+        "visualState": 12,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k15_5.83s.jpg"
+      },
+      {
+        "n": 16,
+        "t": 6.199,
+        "contentState": 2,
+        "visualState": 13,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k16_6.20s.jpg"
+      },
+      {
+        "n": 17,
+        "t": 6.695,
+        "contentState": 2,
+        "visualState": 2,
+        "image": "patterns/claude-duet-uses-your-data/keyframes/k17_6.70s.jpg"
+      }
+    ],
+    "transitions": [
+      {
+        "from": 1,
+        "to": 2,
+        "t": [
+          0.041,
+          0.877
+        ],
+        "changes": [
+          {
+            "row": "Uses your Claude activity",
+            "change": "collapsed"
+          }
+        ]
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "t": [
+          0.877,
+          1.66
+        ],
+        "changes": [
+          {
+            "row": "Learns how you like to work",
+            "change": "expanded"
+          }
+        ]
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "t": [
+          1.66,
+          2.072
+        ],
+        "changes": [
+          {
+            "row": "Learns how you like to work",
+            "change": "collapsed"
+          }
+        ]
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "t": [
+          2.072,
+          2.364
+        ],
+        "changes": [
+          {
+            "row": "Learns how you like to work",
+            "change": "highlight-faded"
+          }
+        ]
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "t": [
+          2.364,
+          2.653
+        ],
+        "changes": [
+          {
+            "row": "Your controls",
+            "change": "expanded"
+          }
+        ]
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "t": [
+          2.653,
+          3.105
+        ],
+        "changes": [
+          {
+            "row": "Your controls",
+            "change": "highlight-faded"
+          }
+        ]
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "t": [
+          3.105,
+          3.519
+        ],
+        "changes": [
+          {
+            "row": "Your controls",
+            "change": "collapsed"
+          }
+        ]
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "t": [
+          3.519,
+          3.852
+        ],
+        "changes": [
+          {
+            "row": "Your controls",
+            "change": "highlight-faded"
+          }
+        ]
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "t": [
+          3.852,
+          4.182
+        ],
+        "changes": [
+          {
+            "row": "Visible to your organization",
+            "change": "expanded"
+          }
+        ]
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "t": [
+          4.182,
+          4.593
+        ],
+        "changes": [
+          {
+            "row": "Visible to your organization",
+            "change": "highlight-faded"
+          }
+        ]
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "t": [
+          4.593,
+          5.004
+        ],
+        "changes": [
+          {
+            "row": "Visible to your organization",
+            "change": "collapsed"
+          }
+        ]
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "t": [
+          5.004,
+          5.25
+        ],
+        "changes": [
+          {
+            "row": "Visible to your organization",
+            "change": "highlight-faded"
+          }
+        ]
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "t": [
+          5.25,
+          5.539
+        ],
+        "changes": [
+          {
+            "row": "Shares info when tasks need it",
+            "change": "expanded"
+          }
+        ]
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "t": [
+          5.539,
+          5.829
+        ],
+        "changes": [
+          {
+            "row": "Shares info when tasks need it",
+            "change": "highlight-faded"
+          }
+        ]
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "t": [
+          5.829,
+          6.199
+        ],
+        "changes": [
+          {
+            "row": "Shares info when tasks need it",
+            "change": "collapsed"
+          }
+        ]
+      },
+      {
+        "from": 16,
+        "to": 17,
+        "t": [
+          6.199,
+          6.695
+        ],
+        "changes": [
+          {
+            "row": "Shares info when tasks need it",
+            "change": "highlight-faded"
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "label": "Acts for you, even while you're away",
+        "short": "Some actions always need your OK.",
+        "long": null,
+        "transforms": [],
+        "diff": [],
+        "metrics": {
+          "wordsShort": 6,
+          "wordsLong": null,
+          "ratio": null,
+          "strategy": "short-only"
+        },
+        "contentState": null,
+        "pair": null,
+        "diffOverlay": null
+      },
+      {
+        "label": "Uses your Claude activity",
+        "short": "It reads your chats, projects, and coding sessions, and can act in some of them.",
+        "long": "Claude can read your chats, projects, tasks, code sessions, and files, and act in some of them.",
+        "transforms": [
+          {
+            "tag": "subject-named",
+            "evidence": "It -> Claude"
+          },
+          {
+            "tag": "list-expanded",
+            "evidence": "3 -> 5 items (+tasks, +files)"
+          }
+        ],
+        "diff": [
+          {
+            "op": "removed",
+            "text": "It reads"
+          },
+          {
+            "op": "added",
+            "text": "Claude can read"
+          },
+          {
+            "op": "same",
+            "text": "your chats, projects,"
+          },
+          {
+            "op": "removed",
+            "text": "and coding"
+          },
+          {
+            "op": "added",
+            "text": "tasks, code"
+          },
+          {
+            "op": "same",
+            "text": "sessions, and"
+          },
+          {
+            "op": "removed",
+            "text": "can"
+          },
+          {
+            "op": "added",
+            "text": "files, and"
+          },
+          {
+            "op": "same",
+            "text": "act in some of them."
+          }
+        ],
+        "metrics": {
+          "wordsShort": 15,
+          "wordsLong": 17,
+          "ratio": 1.13,
+          "strategy": "rewrite",
+          "sentencesLong": 1,
+          "keywordRetention": 0.75
+        },
+        "contentState": 1,
+        "pair": "patterns/claude-duet-uses-your-data/pairs/pair_02_uses-your-claude-activity.jpg",
+        "diffOverlay": null
+      },
+      {
+        "label": "Learns how you like to work",
+        "short": "Its help fits your style and priorities.",
+        "long": "In the background, Claude learns how you like to work, such as your style and priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others.",
+        "transforms": [
+          {
+            "tag": "subject-named",
+            "evidence": "Its -> Claude"
+          },
+          {
+            "tag": "mechanism-added",
+            "evidence": "In the background / saves it to memory"
+          },
+          {
+            "tag": "purpose-added",
+            "evidence": "to tailor what it does for you"
+          },
+          {
+            "tag": "example-added",
+            "evidence": "such as your style and priorities"
+          },
+          {
+            "tag": "guardrail-added",
+            "evidence": "It's designed not to guess sensitive things about you or others"
+          },
+          {
+            "tag": "benefit-to-mechanism",
+            "evidence": "\"Its help fits your style and priorities.\" -> how it works"
+          }
+        ],
+        "diff": [
+          {
+            "op": "removed",
+            "text": "Its help fits"
+          },
+          {
+            "op": "added",
+            "text": "In the background, Claude learns how you like to work, such as"
+          },
+          {
+            "op": "same",
+            "text": "your style and"
+          },
+          {
+            "op": "removed",
+            "text": "priorities."
+          },
+          {
+            "op": "added",
+            "text": "priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others."
+          }
+        ],
+        "metrics": {
+          "wordsShort": 7,
+          "wordsLong": 39,
+          "ratio": 5.57,
+          "strategy": "rewrite",
+          "sentencesLong": 2,
+          "keywordRetention": 0.6
+        },
+        "contentState": 3,
+        "pair": "patterns/claude-duet-uses-your-data/pairs/pair_03_learns-how-you-like-to-work.jpg",
+        "diffOverlay": null
+      },
+      {
+        "label": "Shares info when tasks need it",
+        "short": "It can send your info to connectors, device apps, websites, and people.",
+        "long": "To get tasks done, Claude can share your information with connectors, device apps, websites, and people. It's designed to check for sensitive details and ask you before sharing them, but it can miss things.",
+        "transforms": [
+          {
+            "tag": "subject-named",
+            "evidence": "It -> Claude"
+          },
+          {
+            "tag": "purpose-added",
+            "evidence": "To get tasks done"
+          },
+          {
+            "tag": "guardrail-added",
+            "evidence": "It's designed to check for sensitive details and ask you before sharing them"
+          },
+          {
+            "tag": "honest-limit",
+            "evidence": "but it can miss things"
+          },
+          {
+            "tag": "abbreviation-expanded",
+            "evidence": "info -> information"
+          }
+        ],
+        "diff": [
+          {
+            "op": "removed",
+            "text": "It"
+          },
+          {
+            "op": "added",
+            "text": "To get tasks done, Claude"
+          },
+          {
+            "op": "same",
+            "text": "can"
+          },
+          {
+            "op": "removed",
+            "text": "send"
+          },
+          {
+            "op": "added",
+            "text": "share"
+          },
+          {
+            "op": "same",
+            "text": "your"
+          },
+          {
+            "op": "removed",
+            "text": "info to"
+          },
+          {
+            "op": "added",
+            "text": "information with"
+          },
+          {
+            "op": "same",
+            "text": "connectors, device apps, websites, and people."
+          },
+          {
+            "op": "added",
+            "text": "It's designed to check for sensitive details and ask you before sharing them, but it can miss things."
+          }
+        ],
+        "metrics": {
+          "wordsShort": 12,
+          "wordsLong": 34,
+          "ratio": 2.83,
+          "strategy": "rewrite",
+          "sentencesLong": 2,
+          "keywordRetention": 0.88
+        },
+        "contentState": 6,
+        "pair": "patterns/claude-duet-uses-your-data/pairs/pair_04_shares-info-when-tasks-need.jpg",
+        "diffOverlay": null
+      },
+      {
+        "label": "Visible to your organization",
+        "short": "Owners can read Claude's notes and may see your other Claude Duet data.",
+        "long": "Your organization's owners can read, change, and delete Claude's notes, and may see your other Claude Duet data.",
+        "transforms": [
+          {
+            "tag": "actor-specified",
+            "evidence": "Owners -> Your organization's owners"
+          },
+          {
+            "tag": "verbs-escalated",
+            "evidence": "read, see -> +change, +delete"
+          }
+        ],
+        "diff": [
+          {
+            "op": "removed",
+            "text": "Owners"
+          },
+          {
+            "op": "added",
+            "text": "Your organization's owners"
+          },
+          {
+            "op": "same",
+            "text": "can"
+          },
+          {
+            "op": "removed",
+            "text": "read"
+          },
+          {
+            "op": "added",
+            "text": "read, change, and delete"
+          },
+          {
+            "op": "same",
+            "text": "Claude's"
+          },
+          {
+            "op": "removed",
+            "text": "notes"
+          },
+          {
+            "op": "added",
+            "text": "notes,"
+          },
+          {
+            "op": "same",
+            "text": "and may see your other Claude Duet data."
+          }
+        ],
+        "metrics": {
+          "wordsShort": 13,
+          "wordsLong": 18,
+          "ratio": 1.38,
+          "strategy": "rewrite",
+          "sentencesLong": 1,
+          "keywordRetention": 1.0
+        },
+        "contentState": 5,
+        "pair": "patterns/claude-duet-uses-your-data/pairs/pair_05_visible-to-your-organization.jpg",
+        "diffOverlay": null
+      },
+      {
+        "label": "Your controls",
+        "short": "Pause scheduled tasks or disconnect most connectors in Settings.",
+        "long": "Pause scheduled tasks or disconnect most connectors in Settings (this disconnects them in Claude too).",
+        "transforms": [
+          {
+            "tag": "side-effect-disclosed",
+            "evidence": "(this disconnects them in Claude too)"
+          },
+          {
+            "tag": "cross-product-side-effect",
+            "evidence": "(this disconnects them in Claude too)"
+          }
+        ],
+        "diff": [
+          {
+            "op": "same",
+            "text": "Pause scheduled tasks or disconnect most connectors in"
+          },
+          {
+            "op": "removed",
+            "text": "Settings."
+          },
+          {
+            "op": "added",
+            "text": "Settings (this disconnects them in Claude too)."
+          }
+        ],
+        "metrics": {
+          "wordsShort": 9,
+          "wordsLong": 15,
+          "ratio": 1.67,
+          "strategy": "append",
+          "sentencesLong": 1,
+          "keywordRetention": 1.0
+        },
+        "contentState": 4,
+        "pair": "patterns/claude-duet-uses-your-data/pairs/pair_06_your-controls.jpg",
+        "diffOverlay": null
+      }
+    ],
+    "copyPairs": [
+      {
+        "label": "Uses your Claude activity",
+        "short": "It reads your chats, projects, and coding sessions, and can act in some of them.",
+        "long": "Claude can read your chats, projects, tasks, code sessions, and files, and act in some of them.",
+        "transforms": [
+          "subject-named",
+          "list-expanded"
+        ]
+      },
+      {
+        "label": "Learns how you like to work",
+        "short": "Its help fits your style and priorities.",
+        "long": "In the background, Claude learns how you like to work, such as your style and priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others.",
+        "transforms": [
+          "subject-named",
+          "mechanism-added",
+          "purpose-added",
+          "example-added",
+          "guardrail-added",
+          "benefit-to-mechanism"
+        ]
+      },
+      {
+        "label": "Shares info when tasks need it",
+        "short": "It can send your info to connectors, device apps, websites, and people.",
+        "long": "To get tasks done, Claude can share your information with connectors, device apps, websites, and people. It's designed to check for sensitive details and ask you before sharing them, but it can miss things.",
+        "transforms": [
+          "subject-named",
+          "purpose-added",
+          "guardrail-added",
+          "honest-limit",
+          "abbreviation-expanded"
+        ]
+      },
+      {
+        "label": "Visible to your organization",
+        "short": "Owners can read Claude's notes and may see your other Claude Duet data.",
+        "long": "Your organization's owners can read, change, and delete Claude's notes, and may see your other Claude Duet data.",
+        "transforms": [
+          "actor-specified",
+          "verbs-escalated"
+        ]
+      },
+      {
+        "label": "Your controls",
+        "short": "Pause scheduled tasks or disconnect most connectors in Settings.",
+        "long": "Pause scheduled tasks or disconnect most connectors in Settings (this disconnects them in Claude too).",
+        "transforms": [
+          "side-effect-disclosed",
+          "cross-product-side-effect"
+        ]
+      }
+    ],
+    "uncapturedRows": [
+      "Acts for you, even while you're away"
+    ],
+    "transformCounts": {
+      "subject-named": 3,
+      "list-expanded": 1,
+      "mechanism-added": 1,
+      "purpose-added": 2,
+      "example-added": 1,
+      "guardrail-added": 2,
+      "benefit-to-mechanism": 1,
+      "honest-limit": 1,
+      "abbreviation-expanded": 1,
+      "actor-specified": 1,
+      "verbs-escalated": 1,
+      "side-effect-disclosed": 1,
+      "cross-product-side-effect": 1
+    },
+    "titleStyle": {
+      "count": 6,
+      "verbLed": [
+        "Acts for you, even while you're away",
+        "Uses your Claude activity",
+        "Learns how you like to work",
+        "Shares info when tasks need it"
+      ],
+      "wordsMin": 2,
+      "wordsMax": 7
+    },
+    "interactionRules": [
+      {
+        "rule": "Single-open accordion: opening a row closes the previous one; at most one row is open.",
+        "evidence": "max open rows = 1 across 13 visual states, 9 toggles"
+      },
+      {
+        "rule": "The open row replaces its one-line summary with the long copy in place (the summary is rewritten, not appended to).",
+        "evidence": "4 rewrite / 1 append across 5 expanded rows"
+      },
+      {
+        "rule": "Rows below the open row slide down to make room; nothing overlays the list.",
+        "evidence": "row titles below the toggled row change y on every expand/collapse"
+      },
+      {
+        "rule": "Heading, subheading and the primary CTA stay pinned; only the list region changes height.",
+        "evidence": "CTA y fixed: True, first row y fixed: True"
+      },
+      {
+        "rule": "The trailing chevron flips (down to up) on the open row.",
+        "evidence": "chevron crop matches the vertically flipped collapsed chevron in 5/5 pairs"
+      },
+      {
+        "rule": "Tap feedback: the tapped row gets a lighter, raised surface that fades shortly after the toggle settles.",
+        "evidence": "surface lift seen in 7 visual states; fade observed 7x, ~0.36s after the toggle"
+      },
+      {
+        "rule": "Expanded copy is allowed to be several times longer; the row grows to fit it with no inner scrolling.",
+        "evidence": "mean row height x1.55; body lines 1-2 -> 3-5"
+      },
+      {
+        "rule": "When a tall row opens, the list runs under a fade above the pinned CTA instead of pushing the CTA off screen.",
+        "evidence": "bottom row clipped in visual state(s) [3]"
+      },
+      {
+        "rule": "Motion: 186ms expand / 165ms collapse with ease-in-out easing (cubic-bezier(0.42, 0.0, 0.58, 1.0)); copy uses slide-reveal, chevron uses instant-flip.",
+        "evidence": "9 transitions measured @ 24.3fps; max overshoot 0.0%"
+      }
+    ],
+    "copyRules": [
+      {
+        "tag": "subject-named",
+        "rule": "Short copy can lean on 'It'; the long copy names who acts.",
+        "examples": [
+          {
+            "row": "Uses your Claude activity",
+            "evidence": "It -> Claude"
+          },
+          {
+            "row": "Learns how you like to work",
+            "evidence": "Its -> Claude"
+          },
+          {
+            "row": "Shares info when tasks need it",
+            "evidence": "It -> Claude"
+          }
+        ],
+        "count": 3
+      },
+      {
+        "tag": "actor-specified",
+        "rule": "Make the actor exact in the long copy: say whose owners, which team.",
+        "examples": [
+          {
+            "row": "Visible to your organization",
+            "evidence": "Owners -> Your organization's owners"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "list-expanded",
+        "rule": "Short copy lists the headline items; the long copy lists all of them.",
+        "examples": [
+          {
+            "row": "Uses your Claude activity",
+            "evidence": "3 -> 5 items (+tasks, +files)"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "verbs-escalated",
+        "rule": "Short copy names the mildest power; the long copy names every power, including the destructive ones.",
+        "examples": [
+          {
+            "row": "Visible to your organization",
+            "evidence": "read, see -> +change, +delete"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "mechanism-added",
+        "rule": "Say how it works and where data goes (in the background, saved to memory).",
+        "examples": [
+          {
+            "row": "Learns how you like to work",
+            "evidence": "In the background / saves it to memory"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "benefit-to-mechanism",
+        "rule": "Lead collapsed copy with the benefit; let the expanded copy carry the mechanism.",
+        "examples": [
+          {
+            "row": "Learns how you like to work",
+            "evidence": "\"Its help fits your style and priorities.\" -> how it works"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "purpose-added",
+        "rule": "State the purpose up front ('To get tasks done, ...') so the access feels earned.",
+        "examples": [
+          {
+            "row": "Learns how you like to work",
+            "evidence": "to tailor what it does for you"
+          },
+          {
+            "row": "Shares info when tasks need it",
+            "evidence": "To get tasks done"
+          }
+        ],
+        "count": 2
+      },
+      {
+        "tag": "example-added",
+        "rule": "Ground abstract nouns with 'such as ...'.",
+        "examples": [
+          {
+            "row": "Learns how you like to work",
+            "evidence": "such as your style and priorities"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "guardrail-added",
+        "rule": "Name the safeguard in its own sentence ('It's designed not to ...').",
+        "examples": [
+          {
+            "row": "Learns how you like to work",
+            "evidence": "It's designed not to guess sensitive things about you or others"
+          },
+          {
+            "row": "Shares info when tasks need it",
+            "evidence": "It's designed to check for sensitive details and ask you before sharing them"
+          }
+        ],
+        "count": 2
+      },
+      {
+        "tag": "honest-limit",
+        "rule": "Admit the limit right after the safeguard ('..., but it can miss things').",
+        "examples": [
+          {
+            "row": "Shares info when tasks need it",
+            "evidence": "but it can miss things"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "side-effect-disclosed",
+        "rule": "Disclose side effects at the end of the sentence, in parentheses.",
+        "examples": [
+          {
+            "row": "Your controls",
+            "evidence": "(this disconnects them in Claude too)"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "cross-product-side-effect",
+        "rule": "If the action also changes another product, say so ('... in Claude too').",
+        "examples": [
+          {
+            "row": "Your controls",
+            "evidence": "(this disconnects them in Claude too)"
+          }
+        ],
+        "count": 1
+      },
+      {
+        "tag": "abbreviation-expanded",
+        "rule": "Collapsed copy may abbreviate; expanded copy uses the full, formal word.",
+        "examples": [
+          {
+            "row": "Shares info when tasks need it",
+            "evidence": "info -> information"
+          }
+        ],
+        "count": 1
+      }
+    ],
+    "motion": {
+      "effectiveFps": 24.3,
+      "transitionCount": 9,
+      "summary": {
+        "medianDurationMs": 166,
+        "expandDurationMs": 186,
+        "collapseDurationMs": 165,
+        "glowFadeMs": 288,
+        "dominantEasing": "ease-in-out",
+        "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+        "maxOvershootPct": 0.0,
+        "copyTransition": "slide-reveal",
+        "chevronMotion": "instant-flip",
+        "reflowStyle": "continuous-slide"
+      },
+      "cssTokens": {
+        "--dur": "186ms",
+        "--dur-collapse": "165ms",
+        "--ease": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+        "--glow": "288ms"
+      },
+      "transitions": [
+        {
+          "from": 1,
+          "to": 2,
+          "row": "Uses your Claude activity",
+          "kind": "collapsed",
+          "fromT": 0.342,
+          "toT": 0.507,
+          "durationMs": 165,
+          "frameCount": 5,
+          "easing": "ease-in-out",
+          "easingModel": "ease-in-out",
+          "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+          "fitR2": 0.825,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.37,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "smooth-rotate",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.248,
+              "p": 0.202
+            },
+            {
+              "t": 0.497,
+              "p": 0.869
+            },
+            {
+              "t": 0.745,
+              "p": 0.959
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 17.0,
+            "onsetMs": 82,
+            "fadeMs": 287
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "row": "Learns how you like to work",
+          "kind": "expanded",
+          "fromT": 1.0,
+          "toT": 1.207,
+          "durationMs": 207,
+          "frameCount": 6,
+          "easing": "linear",
+          "easingModel": "linear",
+          "cssBezier": "linear",
+          "fitR2": 0.787,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.1,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "smooth-rotate",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.203,
+              "p": 0.397
+            },
+            {
+              "t": 0.401,
+              "p": 0.584
+            },
+            {
+              "t": 0.604,
+              "p": 0.856
+            },
+            {
+              "t": 0.802,
+              "p": 0.962
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 16.8,
+            "onsetMs": 125,
+            "fadeMs": 329
+          }
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "row": "Learns how you like to work",
+          "kind": "collapsed",
+          "fromT": 1.825,
+          "toT": 2.031,
+          "durationMs": 206,
+          "frameCount": 6,
+          "easing": "linear",
+          "easingModel": "linear",
+          "cssBezier": "linear",
+          "fitR2": 0.769,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.1,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "smooth-rotate",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.199,
+              "p": 0.447
+            },
+            {
+              "t": 0.403,
+              "p": 0.679
+            },
+            {
+              "t": 0.597,
+              "p": 0.637
+            },
+            {
+              "t": 0.801,
+              "p": 0.871
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 16.2,
+            "onsetMs": 123,
+            "fadeMs": 334
+          }
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "row": "Your controls",
+          "kind": "expanded",
+          "fromT": 2.446,
+          "toT": 2.57,
+          "durationMs": 124,
+          "frameCount": 4,
+          "easing": "ease-in-out",
+          "easingModel": "ease-in-out",
+          "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+          "fitR2": 0.948,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.5,
+          "copyTransition": "instant-swap",
+          "chevronMotion": "instant-flip",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.331,
+              "p": 0.105
+            },
+            {
+              "t": 0.661,
+              "p": 0.929
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 19.4,
+            "onsetMs": 124,
+            "fadeMs": 329
+          }
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "row": "Your controls",
+          "kind": "collapsed",
+          "fromT": 3.272,
+          "toT": 3.395,
+          "durationMs": 123,
+          "frameCount": 4,
+          "easing": "ease-in",
+          "easingModel": "ease-in",
+          "cssBezier": "cubic-bezier(0.42, 0.0, 1.0, 1.0)",
+          "fitR2": 0.981,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.5,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "instant-flip",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.333,
+              "p": 0.076
+            },
+            {
+              "t": 0.667,
+              "p": 0.592
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 17.0,
+            "onsetMs": 123,
+            "fadeMs": 333
+          }
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "row": "Visible to your organization",
+          "kind": "expanded",
+          "fromT": 3.934,
+          "toT": 4.1,
+          "durationMs": 166,
+          "frameCount": 5,
+          "easing": "ease-in-out",
+          "easingModel": "ease-in-out",
+          "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+          "fitR2": 0.992,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.63,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "instant-flip",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.247,
+              "p": 0.107
+            },
+            {
+              "t": 0.5,
+              "p": 0.522
+            },
+            {
+              "t": 0.753,
+              "p": 0.95
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 18.8,
+            "onsetMs": 125,
+            "fadeMs": 369
+          }
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "row": "Visible to your organization",
+          "kind": "collapsed",
+          "fromT": 4.757,
+          "toT": 4.921,
+          "durationMs": 164,
+          "frameCount": 5,
+          "easing": "linear",
+          "easingModel": "linear",
+          "cssBezier": "linear",
+          "fitR2": 0.856,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.12,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "instant-flip",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.25,
+              "p": 0.375
+            },
+            {
+              "t": 0.5,
+              "p": 0.671
+            },
+            {
+              "t": 0.75,
+              "p": 0.996
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 15.9,
+            "onsetMs": 123,
+            "fadeMs": 288
+          }
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "row": "Shares info when tasks need it",
+          "kind": "expanded",
+          "fromT": 5.25,
+          "toT": 5.455,
+          "durationMs": 205,
+          "frameCount": 6,
+          "easing": "linear",
+          "easingModel": "linear",
+          "cssBezier": "linear",
+          "fitR2": 0.91,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.7,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "instant-flip",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.2,
+              "p": 0.328
+            },
+            {
+              "t": 0.4,
+              "p": 0.562
+            },
+            {
+              "t": 0.6,
+              "p": 0.559
+            },
+            {
+              "t": 0.8,
+              "p": 0.937
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 17.1,
+            "onsetMs": 164,
+            "fadeMs": 332
+          }
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "row": "Shares info when tasks need it",
+          "kind": "collapsed",
+          "fromT": 5.911,
+          "toT": 6.117,
+          "durationMs": 206,
+          "frameCount": 6,
+          "easing": "linear",
+          "easingModel": "linear",
+          "cssBezier": "linear",
+          "fitR2": 0.867,
+          "overshootPct": 0.0,
+          "peakVelocityAt": 0.1,
+          "copyTransition": "slide-reveal",
+          "chevronMotion": "smooth-rotate",
+          "reflowStyle": "continuous-slide",
+          "sparkline": [
+            {
+              "t": 0.0,
+              "p": 0.0
+            },
+            {
+              "t": 0.199,
+              "p": 0.373
+            },
+            {
+              "t": 0.398,
+              "p": 0.572
+            },
+            {
+              "t": 0.597,
+              "p": 0.691
+            },
+            {
+              "t": 0.801,
+              "p": 0.959
+            },
+            {
+              "t": 1.0,
+              "p": 1.0
+            }
+          ],
+          "pressGlow": {
+            "detected": true,
+            "peakLift": 16.5,
+            "onsetMs": 123,
+            "fadeMs": 291
+          }
+        }
+      ]
+    },
+    "observations": {
+      "maxOpenRows": 1,
+      "rowsEverOpened": 5,
+      "rowsNeverOpened": [
+        "Acts for you, even while you're away"
+      ],
+      "ctaFixed": true,
+      "firstRowFixed": true,
+      "rowsBelowShiftOnToggle": true,
+      "clippedRowStates": [
+        3
+      ],
+      "highlightStates": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "chevronFlippedAll": true,
+      "meanHeightGrowth": 1.55,
+      "togglesObserved": 9
+    },
+    "assets": {
+      "contactSheet": "patterns/claude-duet-uses-your-data/contact_sheet.jpg",
+      "keyframeSheet": "patterns/claude-duet-uses-your-data/keyframes_sheet.jpg",
+      "pairs": [
+        "patterns/claude-duet-uses-your-data/pairs/pair_02_uses-your-claude-activity.jpg",
+        "patterns/claude-duet-uses-your-data/pairs/pair_03_learns-how-you-like-to-work.jpg",
+        "patterns/claude-duet-uses-your-data/pairs/pair_04_shares-info-when-tasks-need.jpg",
+        "patterns/claude-duet-uses-your-data/pairs/pair_05_visible-to-your-organization.jpg",
+        "patterns/claude-duet-uses-your-data/pairs/pair_06_your-controls.jpg"
+      ],
+      "diffs": [
+        "patterns/claude-duet-uses-your-data/diffs/diff_02_uses-your-claude-activity.png",
+        "patterns/claude-duet-uses-your-data/diffs/diff_03_learns-how-you-like-to-work.png",
+        "patterns/claude-duet-uses-your-data/diffs/diff_04_shares-info-when-tasks-need.png",
+        "patterns/claude-duet-uses-your-data/diffs/diff_05_visible-to-your-organization.png",
+        "patterns/claude-duet-uses-your-data/diffs/diff_06_your-controls.png"
+      ],
+      "copyRules": "patterns/claude-duet-uses-your-data/copy-rules.md",
+      "teardown": "patterns/claude-duet-uses-your-data/teardown.md",
+      "specimen": "patterns/claude-duet-uses-your-data/specimen.html"
+    },
+    "transformVocabulary": {
+      "subject-named": "a pronoun subject ('It', 'Its') becomes the named actor",
+      "actor-specified": "a vague actor becomes precise",
+      "list-expanded": "an enumerated list gains items",
+      "verbs-escalated": "the long copy lists more (or stronger) powers",
+      "mechanism-added": "the long copy explains how/where it happens",
+      "benefit-to-mechanism": "short states the benefit, long explains the mechanism",
+      "purpose-added": "the long copy states why",
+      "example-added": "the long copy grounds an abstraction with an example",
+      "guardrail-added": "the long copy names a safeguard",
+      "honest-limit": "the long copy admits the safeguard can fail",
+      "side-effect-disclosed": "the long copy adds a consequence, often in parentheses",
+      "cross-product-side-effect": "the side effect reaches another product/surface",
+      "qualifier-added": "the long copy adds a hedge (some, may, most)",
+      "abbreviation-expanded": "an informal short form becomes the full word ('info' -> 'information')",
+      "unchanged": "copy is identical in both states"
+    }
+  }
+}

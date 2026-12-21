@@ -1,0 +1,4242 @@
+{
+  "meta": {
+    "owner": "Chase",
+    "created": "2026-07-20",
+    "version": 2,
+    "imagesPath": "images/"
+  },
+  "dna": {
+    "name": "House DNA",
+    "description": "Constants that run under every collection. These make a page recognizably yours regardless of which look you deploy.",
+    "constants": [
+      "One monumental image anchors the page - timeless subject matter (mountains, sea, statues, architecture), never abstract SaaS blobs",
+      "Imagery is processed, never raw - halftone, dither, grain, ASCII, linework",
+      "Technical marginalia - coordinates, IDs, ruler ticks, registration marks, timestamps",
+      "Type at extremes - monumental display or tiny labels, little middle; serif display or giant cropped sans; mono for micro-labels",
+      "Near-monochrome ground + single warm accent (ember, amber, terracotta, red)"
+    ],
+    "never": [
+      "Purple gradients",
+      "Glossy 3D SaaS blobs",
+      "Untextured stock photography",
+      "Rounded-everything friendliness",
+      "Icon-grid feature rows",
+      "Inter/system-font-only typography",
+      "Evenly-distributed colorful palettes"
+    ]
+  },
+  "collections": [
+    {
+      "id": "interaction-patterns",
+      "name": "Interaction Patterns",
+      "description": "Recorded interface behaviors, progressive disclosure, copy shifts, and measured motion DNA. These are interaction references rather than visual-style collections.",
+      "deployFor": "Onboarding, settings, dashboards, consent flows, and any product that needs a clearer short-to-detailed interaction.",
+      "vocabulary": [
+        "progressive disclosure",
+        "short-to-long copy",
+        "single-open accordion",
+        "measured motion",
+        "clickable specimen",
+        "interaction teardown"
+      ],
+      "risk": "Rebuild the interaction and its copy structure in code; do not treat the recorded product wording as reusable content.",
+      "accent": "#6346D7",
+      "imageStyle": "Use the recorded interaction specimen and measured frames as references; implement the interface and motion in code rather than generating a static hero image."
+    },
+    {
+      "id": "portfolios",
+      "name": "Portfolios & Websites",
+      "description": "Personal portfolios, studio sites, and curated directories, with role, theme, and dissection metadata.",
+      "deployFor": "Portfolio site planning, designer and studio research, case-study structure, and interaction teardown.",
+      "vocabulary": [
+        "personal portfolio",
+        "studio website",
+        "curated directory",
+        "role-led positioning",
+        "project index",
+        "dissection notes"
+      ],
+      "risk": "Borrow the structure and interaction idea, not the person's copy, projects, or claims.",
+      "accent": "#C15F3C",
+      "imageStyle": "Use the captured page as a layout reference; rebuild original interface content and artwork in code."
+    },
+    {
+      "id": "monumental-editorial",
+      "name": "Monumental Editorial",
+      "description": "Oversized typography, asymmetric white space, and carefully placed gallery images. The layout and type scale carry the identity.",
+      "deployFor": "Architecture, design studios, portfolios, galleries, and culture brands.",
+      "vocabulary": [
+        "monumental sans typography",
+        "staggered headline lines",
+        "asymmetric editorial grid",
+        "extreme negative space",
+        "inset image gallery",
+        "restrained accent"
+      ],
+      "risk": "Let a headline span most of the viewport while a small image interrupts its geometry",
+      "accent": "#AD8969",
+      "imageStyle": "editorial image of [SUBJECT], deliberate gallery crop, natural material detail, restrained palette, no typography; build the oversized type and white space in code"
+    },
+    {
+      "id": "product-led-minimalism",
+      "name": "Product-Led Minimalism",
+      "description": "Clear white landing pages whose main visual is the actual product, framed by a controlled accent or atmospheric background.",
+      "deployFor": "SaaS platforms, productivity tools, dashboards, and workflow products.",
+      "vocabulary": [
+        "clear sans hierarchy",
+        "white space",
+        "product screenshot as proof",
+        "restrained page chrome",
+        "contrasting CTA pair",
+        "framed interface demonstration"
+      ],
+      "risk": "Let a single readable product interaction occupy most of the hero",
+      "accent": "#FF671D",
+      "imageStyle": "subtle atmospheric background for [SUBJECT], controlled accent palette and calm center, no UI or text; use real screenshots or code for product demonstrations"
+    },
+    {
+      "id": "technical-systems",
+      "name": "Technical Systems",
+      "description": "Instrument-panel precision meets oversized editorial type: maps, sensor imagery, grids, specifications, and sparse signal-orange annotations.",
+      "deployFor": "Geospatial tools, engineering, robotics, scientific instruments, and technical product storytelling.",
+      "vocabulary": [
+        "monumental grotesk headings",
+        "monospace telemetry",
+        "coordinate grids",
+        "sensor imagery",
+        "specification rails",
+        "signal-orange accents",
+        "tracking brackets"
+      ],
+      "risk": "Build the page around an annotated visual field with a headline at architectural scale",
+      "accent": "#FF5A00",
+      "imageStyle": "aerial or sensor-style visualization of [SUBJECT], restrained cinematic contrast, texture and terrain readable, no text or measurements; implement instrument overlays separately in SVG or CSS"
+    },
+    {
+      "id": "luminous-futurism",
+      "name": "Luminous Futurism",
+      "description": "Dark cinematic fields of light, iridescent natural subjects, and optical textures. Bright filaments and bloom establish the atmosphere.",
+      "deployFor": "Creative technology, AI tools, experimental studios, and expressive product launches.",
+      "vocabulary": [
+        "luminous filaments",
+        "deep navy negative space",
+        "iridescent botanical subject",
+        "blue and amber highlights",
+        "optical bloom",
+        "image-led composition"
+      ],
+      "risk": "Make one luminous organic subject the entire hero's focal point",
+      "accent": "#2DAACB",
+      "imageStyle": "[SUBJECT] illuminated by blue and warm amber light filaments on a deep navy ground, restrained luminous bloom, dimensional texture, deliberate dark copy space, no text"
+    },
+    {
+      "id": "cinematic-still-life",
+      "name": "Cinematic Still Life",
+      "description": "Tactile objects staged in dramatic studio light, with quiet negative space and refined typography. Materials and composition convey quality.",
+      "deployFor": "Premium physical products, craft, hospitality, clubs, and luxury retail.",
+      "vocabulary": [
+        "low-key studio lighting",
+        "tactile material contrast",
+        "off-center object grouping",
+        "deep negative space",
+        "refined serif display",
+        "cinematic foreground depth"
+      ],
+      "risk": "Let the physical subject and its lighting supply all of the page's decoration",
+      "accent": "#97784C",
+      "imageStyle": "premium studio still life of [SUBJECT], tactile natural materials, dramatic soft side lighting, deep dark backdrop, subject on one side and negative space on the other, no text"
+    },
+    {
+      "id": "print-tech-paper",
+      "name": "Print-Tech Paper",
+      "description": "Crafted-document energy: warm paper grounds, halftone/CMYK texture, registration marks, mono data callouts. The page pretends it was printed and measured.",
+      "deployFor": "Product sites that should feel crafted, considered, human - tools with a soul.",
+      "vocabulary": [
+        "halftone texture",
+        "warm paper ground",
+        "registration marks",
+        "mono data callouts",
+        "dashed grid rules",
+        "single ember accent word",
+        "archival imagery"
+      ],
+      "risk": "Render the hero image entirely in halftone dots with visible registration marks",
+      "accent": "#C15F3C",
+      "imageStyle": "[SUBJECT] rendered as a vintage halftone CMYK print: coarse visible dot grid, slight chromatic misregistration, warm cream paper ground, muted palette with one orange accent, generous soft-sky negative space for headline, flat print finish, no gloss"
+    },
+    {
+      "id": "dither-mono",
+      "name": "Dither Mono",
+      "description": "Stark black-and-white with bitmap/dither texture. Serif display carrying full authority. Split-screen form-plus-art layouts. Grain everywhere.",
+      "deployFor": "Portfolios, agencies, waitlists - anywhere restraint reads as confidence.",
+      "vocabulary": [
+        "bitmap dither",
+        "stark B&W",
+        "film grain",
+        "serif display",
+        "split-screen form + art",
+        "giant cropped wordmark",
+        "high contrast"
+      ],
+      "risk": "Dither the entire hero image to 1-bit and let a cropped wordmark run off the viewport",
+      "accent": "#141414",
+      "imageStyle": "[SUBJECT] as a stark black-and-white image with heavy 1-bit bitmap dither / coarse film grain, high contrast, dramatic single light source, dark studio or void background, no color, no midtone smoothness - texture must read as deliberate machine processing"
+    },
+    {
+      "id": "vast-quiet-cinematic",
+      "name": "Vast Quiet Cinematic",
+      "description": "One enormous atmospheric landscape - mist, fog, dusk grade - with tiny restrained type floating in it. Silence as scale.",
+      "deployFor": "Enterprise trust, frontier-company gravitas, serious AI/infra brands.",
+      "vocabulary": [
+        "monumental landscape photography",
+        "mist and fog atmosphere",
+        "dusk color grade",
+        "tiny centered sans",
+        "extreme negative space",
+        "two-tone headline",
+        "quiet CTA"
+      ],
+      "risk": "Let the landscape occupy 90% of the viewport and shrink the headline to whisper size",
+      "accent": "#2E4A46",
+      "imageStyle": "vast aerial photograph of [SUBJECT], heavy mist and fog atmosphere, desaturated cinematic color grade (pale fog whites or deep teal dusk), upper half dissolving into pale featureless sky for headline space, epic scale, no people, matte photographic finish"
+    },
+    {
+      "id": "data-as-texture",
+      "name": "Data-as-Texture",
+      "description": "Imagery literally rendered from the machine's alphabet - ASCII clouds, binary skies, monochrome 3D worlds. The product's data made visible.",
+      "deployFor": "AI and technical products that deserve spectacle without stock-3D slop.",
+      "vocabulary": [
+        "ASCII-rendered imagery",
+        "binary texture",
+        "data-as-material",
+        "decrypt/scramble text",
+        "monochrome 3D world",
+        "mono labels",
+        "amber-on-dark"
+      ],
+      "risk": "Rebuild the hero photo out of the product's own log output or characters",
+      "accent": "#D9A441",
+      "imageStyle": "[SUBJECT] constructed entirely from tiny monospace characters (binary digits, ASCII glyphs) varying in density to form the image, characters in amber or blue on a dark teal or white ground, photographic composition but data-native material, crisp legible glyphs up close"
+    },
+    {
+      "id": "classical-remix",
+      "name": "Classical Remix",
+      "description": "Renaissance painting and classical sculpture colliding with soft modern UI. Serif italic emphasis. Gold details. Timeless gravitas humanizing new tech.",
+      "deployFor": "Heavy or intimidating domains - legal, finance, psychology - that need warmth and weight at once.",
+      "vocabulary": [
+        "classical painting imagery",
+        "serif italic emphasis word",
+        "soft sky palette",
+        "gold accents",
+        "canvas grain",
+        "orbit-line overlay",
+        "rounded glass input"
+      ],
+      "risk": "Put a 500-year-old artwork behind a chat input and let them share the frame",
+      "accent": "#8C6A3F",
+      "imageStyle": "[SUBJECT] painted as a Renaissance / Baroque oil painting: allegorical figure or classical scene, soft sky-blue ground with rolling clouds, warm flesh tones and gold accents, flowing drapery, visible canvas grain, museum-grade composition with clear negative space on one side"
+    },
+    {
+      "id": "glitched-antiquity",
+      "name": "Glitched Antiquity",
+      "description": "Classical artwork corrupted by the machine: engraved angels and statues under glyph rain, datamosh streaks, chromatic glitch. Dark grounds, serif or dot-matrix display. Five centuries of gravitas, one pass through the shredder.",
+      "deployFor": "Crypto/fintech, nightlife, culture brands wanting old-world weight with digital menace.",
+      "vocabulary": [
+        "classical engraving or statue",
+        "glyph rain overlay",
+        "datamosh glitch streaks",
+        "near-black ground",
+        "dot-matrix display type",
+        "serif on dark",
+        "single hot accent"
+      ],
+      "risk": "Visibly corrupt the masterpiece - let glitch eat the artwork's edge",
+      "accent": "#D8432F",
+      "imageStyle": "[SUBJECT] as a classical statue or vintage engraving being corrupted by digital glitch: cascading ASCII/numeral glyph rain, datamosh smears, chromatic aberration at the edges, near-black ground with one saturated accent color, dramatic single light"
+    },
+    {
+      "id": "illustrated-storybook",
+      "name": "Illustrated Storybook",
+      "description": "Painterly illustrated worlds with chunky display type or type-masking. Warm, humane, a little wondrous - consumer without being childish.",
+      "deployFor": "Consumer products selling warmth, curiosity, delight.",
+      "vocabulary": [
+        "painterly illustration",
+        "chunky display wordmark",
+        "type-masked imagery",
+        "storybook scene",
+        "saturated but graded palette",
+        "split illustration panel"
+      ],
+      "risk": "Mask the entire brand wordmark over the illustrated scene so letters become windows",
+      "accent": "#2F5233",
+      "imageStyle": "[SUBJECT] as a painterly storybook illustration: gouache/animation-background style, saturated but cohesively graded palette, soft painted light, wondrous but not childish, cinematic composition with a clear zone of calm sky or water for type"
+    }
+  ],
+  "entries": [
+    {
+      "id": "joshglucas-com",
+      "file": "web/joshglucas-com.webp",
+      "title": "Josh Lucas — Personal Portfolio",
+      "collection": "portfolios",
+      "family": "dark monochrome index portfolio",
+      "vocabulary": [
+        "near-black matte ground",
+        "dithered halftone thumbnail badge",
+        "highlighted inline word pill",
+        "numbered hairline project ledger",
+        "live clock and weather header",
+        "mini now-playing footer widget",
+        "single-column left-anchored rail"
+      ],
+      "note": "Turn a minimal personal index into a living workspace by pinning live local time/weather top-left and a compact now-playing audio tile bottom-right.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Left-offset narrow column on a near-black field; ambient time/weather sits top-left with a single white status dot top-right, a small halftone bitmap rectangle sits above the bio, a hairline-ruled 01–05 project table anchors the lower middle, and social links oppose a tiny album-art music player at the bottom.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://joshglucas.com/",
+        "sourceRow": "notion:Design Vault / Cofolios — design intern portfolios at top tech companies",
+        "sourcePageTitle": "Josh Lucas — Personal Portfolio",
+        "role": "Josh Lucas — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "near-black matte ground",
+          "dithered halftone thumbnail badge",
+          "highlighted inline word pill",
+          "numbered hairline project ledger",
+          "live clock and weather header",
+          "mini now-playing footer widget",
+          "single-column left-anchored rail"
+        ],
+        "dissection": "Turn a minimal personal index into a living workspace by pinning live local time/weather top-left and a compact now-playing audio tile bottom-right.",
+        "angles": [
+          "Solid near-black background occupies over 85% of the viewport.",
+          "Top-left displays '1:56 PM PST  53°F · Partly cloudy' paired with a single white circle top-right.",
+          "A small rounded rectangle filled with a monochrome repeating dot pattern sits directly above the bio."
+        ],
+        "evidence": [
+          "Solid near-black background occupies over 85% of the viewport.",
+          "Top-left displays '1:56 PM PST  53°F · Partly cloudy' paired with a single white circle top-right.",
+          "A small rounded rectangle filled with a monochrome repeating dot pattern sits directly above the bio.",
+          "The word 'merch' inside 'Josh Lucas, merch maker.' sits inside a light grey pill highlight.",
+          "Section 'Recent projects' lists rows 01–05 separated by thin horizontal rules with right-aligned category labels.",
+          "Bottom-right shows a tiny red square album thumbnail next to 'Le Velour / Shonky'."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "brandonleedesigns-com",
+      "file": "web/brandonleedesigns-com.webp",
+      "title": "Brandon Lee — Personal Portfolio",
+      "collection": "portfolios",
+      "family": "ice-white monumental wordmark",
+      "vocabulary": [
+        "pale ice-blue top ground",
+        "oversized wide-tracked uppercase sans",
+        "monospace subtitle strapline",
+        "centered monogram navigation bar",
+        "extreme vertical negative space",
+        "single-pixel header hairline"
+      ],
+      "note": "Split an uncluttered five-slot header symmetrically around a tiny hand-drawn monogram so the centered wordmark gets uninterrupted horizontal breathing room.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Ultra-sparse centered hero: a thin pale-blue top bar holds WORK / ABOUT / monogram / AND? / RESUME above a hairline rule, followed by a massive centered dark-charcoal name and one line of spaced monospace uppercase role text floating over blank white space.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://brandonleedesigns.com/",
+        "sourceRow": "notion:Design Vault / Cofolios — design intern portfolios at top tech companies",
+        "sourcePageTitle": "Brandon Lee — Personal Portfolio",
+        "role": "Brandon Lee — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "pale ice-blue top ground",
+          "oversized wide-tracked uppercase sans",
+          "monospace subtitle strapline",
+          "centered monogram navigation bar",
+          "extreme vertical negative space",
+          "single-pixel header hairline"
+        ],
+        "dissection": "Split an uncluttered five-slot header symmetrically around a tiny hand-drawn monogram so the centered wordmark gets uninterrupted horizontal breathing room.",
+        "angles": [
+          "A faint ice-blue tint covers the thin top navigation band and fades into near-white below a horizontal rule.",
+          "A hand-drawn circled 'B' monogram sits centered between 'WORK ABOUT' and 'AND? RESUME'.",
+          "'BRANDON LEE' renders in heavy dark-grey uppercase sans spanning roughly 60% of the viewport width."
+        ],
+        "evidence": [
+          "A faint ice-blue tint covers the thin top navigation band and fades into near-white below a horizontal rule.",
+          "A hand-drawn circled 'B' monogram sits centered between 'WORK ABOUT' and 'AND? RESUME'.",
+          "'BRANDON LEE' renders in heavy dark-grey uppercase sans spanning roughly 60% of the viewport width.",
+          "Subtitle 'PRODUCT DESIGNER PREVIOUSLY @ APPLE, ROBLOX, SOFI.' sits centered in tracked uppercase monospace.",
+          "No imagery, buttons, or cards appear above the fold."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "sakinkumar-com",
+      "file": "web/sakinkumar-com.webp",
+      "title": "Sakin Kumar — Personal Portfolio",
+      "collection": "portfolios",
+      "family": "cutout-portrait white editorial",
+      "vocabulary": [
+        "pure white studio ground",
+        "right-anchored monochrome-garment cutout portrait",
+        "four-column underlined link directory",
+        "rounded widget-style weather clock",
+        "circular rotating stamp badge",
+        "left-aligned compact sans bio"
+      ],
+      "note": "Anchor a white text-only bio page with a single waist-up photographic cutout bleeding off the bottom-right edge, balanced above by a minimal rounded weather/clock card.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Asymmetric two-zone white canvas: the left half stacks name, subtitle, three concise bio paragraphs, and a four-column underlined link directory ('Index', 'Elsewhere', 'Freebies', 'Books'); the right half pairs a rounded clock/weather card and circular 'FREE TEMPLATE FOR FRAMER' stamp above a large studio cutout portrait in a black cap and shirt.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://sakinkumar.com",
+        "sourceRow": "notion:Design Vault / Jonah West — 5 free Framer portfolio templates",
+        "sourcePageTitle": "Sakin Kumar — Personal Portfolio",
+        "role": "Sakin Kumar — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "pure white studio ground",
+          "right-anchored monochrome-garment cutout portrait",
+          "four-column underlined link directory",
+          "rounded widget-style weather clock",
+          "circular rotating stamp badge",
+          "left-aligned compact sans bio"
+        ],
+        "dissection": "Anchor a white text-only bio page with a single waist-up photographic cutout bleeding off the bottom-right edge, balanced above by a minimal rounded weather/clock card.",
+        "angles": [
+          "Pure white background fills the entire canvas with zero borders or section dividers.",
+          "A waist-up photographic cutout of a man in a black cap and black shirt anchors the bottom-right corner.",
+          "Top-right stacks a rounded-square light-bordered weather/time widget ('+20° / 3:27 AM') above a circular text badge reading 'FREE TEMPLATE FOR FRAMER'."
+        ],
+        "evidence": [
+          "Pure white background fills the entire canvas with zero borders or section dividers.",
+          "A waist-up photographic cutout of a man in a black cap and black shirt anchors the bottom-right corner.",
+          "Top-right stacks a rounded-square light-bordered weather/time widget ('+20° / 3:27 AM') above a circular text badge reading 'FREE TEMPLATE FOR FRAMER'.",
+          "Lower-left arranges underlined links in four tight columns: Index, Elsewhere, Freebies, Books.",
+          "Minor spacing quirk visible in 'Freebies' column: 'Prompt BookUX/UI' and 'Cheat SheetsAudit' lack spaces."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "rahul-design-about",
+      "file": "web/rahul-design-about.webp",
+      "title": "Rahul Bhosale — Interactive Intro",
+      "collection": "portfolios",
+      "family": "obsidian 3D prism splash",
+      "vocabulary": [
+        "pitch-black void backdrop",
+        "oversized softened crimson-coral wordmark",
+        "central faceted 3D diamond prism",
+        "tiny tilted white connector words",
+        "bottom vertical scroll-cue line",
+        "motion-blur depth tint"
+      ],
+      "note": "Split a two-line name vertically around a glossy central 3D geometric shard and tuck small tilted white interstitial words into the gap to tease the opening reveal. Note: this is a recording-flagged site, so the still cannot show the scattered-letter motion or 'Touch a petal' interaction.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Full-bleed pitch-black splash screen centered on stacked soft-edged dusty-red display letters ('Rahul' / 'Bhosale') bisected by a vertical metallic grey-black octahedron prism, tiny tilted white words ('to', 'be'), and a centered hairline indicator reading 'drag up to enter' at the bottom.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://rahul.design/about",
+        "sourceRow": "notion:Design Vault / ui.martin — 7 portfolio components and effects",
+        "sourcePageTitle": "Rahul Bhosale — Interactive Intro",
+        "role": "Rahul Bhosale — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "pitch-black void backdrop",
+          "oversized softened crimson-coral wordmark",
+          "central faceted 3D diamond prism",
+          "tiny tilted white connector words",
+          "bottom vertical scroll-cue line",
+          "motion-blur depth tint"
+        ],
+        "dissection": "Split a two-line name vertically around a glossy central 3D geometric shard and tuck small tilted white interstitial words into the gap to tease the opening reveal. Note: this is a recording-flagged site, so the still cannot show the scattered-letter motion or 'Touch a petal' interaction.",
+        "angles": [
+          "Solid pure-black background surrounds the centered lockup with generous outer margin.",
+          "'Rahul' and 'Bhosale' render in chunky rounded dusty-red sans with soft blurred depth variation across letters.",
+          "A sharp-faceted silver-to-black diamond/octahedron sits dead-center between the two name lines."
+        ],
+        "evidence": [
+          "Solid pure-black background surrounds the centered lockup with generous outer margin.",
+          "'Rahul' and 'Bhosale' render in chunky rounded dusty-red sans with soft blurred depth variation across letters.",
+          "A sharp-faceted silver-to-black diamond/octahedron sits dead-center between the two name lines.",
+          "Tiny tilted white words 'to' and 'be' float beside the prism's midsection.",
+          "Bottom center displays a small dot, thin vertical line, and micro-label 'drag up to enter'."
+        ],
+        "capture": "recording"
+      },
+      "motion": true
+    },
+    {
+      "id": "guillaumezhu-com",
+      "file": "web/guillaumezhu-com.webp",
+      "title": "Guillaume Zhu — Portfolio Hero",
+      "collection": "portfolios",
+      "family": "vivid mesh-gradient 3D monogram",
+      "vocabulary": [
+        "vermilion-to-magenta mesh gradient",
+        "frosted cream outer viewport frame",
+        "translucent pill top nav",
+        "extruded 3D glossy monogram overlay",
+        "oversized off-white geometric sans name",
+        "minimal vertical progress ticks"
+      ],
+      "note": "Frame an ultra-saturated red-orange-magenta gradient inside a subtle pale cream border and place a chunky 3D extruded monogram directly over the flattened display name for immediate front-to-back depth.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Rounded full-bleed orange-to-magenta canvas inset inside a pale cream frame (dark scrollbar right edge); translucent pill nav sits top-center opposing a tiny white monogram top-left, a giant off-white 'guillaume zhu' sits dead-center behind a coral-pink 3D extruded 'gz' logo, and five slim white ticks sit bottom-left.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://guillaumezhu.com/",
+        "sourceRow": "notion:Design Vault / ui.martin — 7 portfolio components and effects",
+        "sourcePageTitle": "Guillaume Zhu — Portfolio Hero",
+        "role": "Guillaume Zhu — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "vermilion-to-magenta mesh gradient",
+          "frosted cream outer viewport frame",
+          "translucent pill top nav",
+          "extruded 3D glossy monogram overlay",
+          "oversized off-white geometric sans name",
+          "minimal vertical progress ticks"
+        ],
+        "dissection": "Frame an ultra-saturated red-orange-magenta gradient inside a subtle pale cream border and place a chunky 3D extruded monogram directly over the flattened display name for immediate front-to-back depth.",
+        "angles": [
+          "Saturated vermilion-red ground blends into glowing pink-magenta along the right edge.",
+          "Thin pale-cream border frames the top, left, and bottom edges of the rounded gradient card.",
+          "Translucent capsule top bar contains 'journey  toolkit  projects  playground  contact  EN / FR'."
+        ],
+        "evidence": [
+          "Saturated vermilion-red ground blends into glowing pink-magenta along the right edge.",
+          "Thin pale-cream border frames the top, left, and bottom edges of the rounded gradient card.",
+          "Translucent capsule top bar contains 'journey  toolkit  projects  playground  contact  EN / FR'.",
+          "An angled glossy coral-pink 3D 'gz' sculpture overlaps the giant off-white lowercase 'guillaume / zhu' wordmark.",
+          "Bottom-left stacks five thin horizontal white tick bars decreasing in length."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "huyml-co-about",
+      "file": "web/huyml-co-about.webp",
+      "title": "HuyML — Designer About Page",
+      "collection": "portfolios",
+      "family": "Swiss editorial personality sheet",
+      "vocabulary": [
+        "cool off-white flat ground",
+        "coral-red uppercase manifesto column",
+        "oversized white-on-grey year numerals",
+        "halftone-shaded ink line portrait",
+        "rotated vertical masthead wordmark",
+        "five-column borderless micro-index footer"
+      ],
+      "note": "Sandwich a chunky monochrome cartoon self-portrait between giant whisper-white birth-year digits ('19' and '96') so personality leads the center band while dense award credits stay calm in tiny black columns underneath.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Multi-column editorial sheet on cool light grey: top row distributes a vertical rotated logo mark, menu links, audio toggle, live HCMC clock, and a punchy coral-red personal bio block on the right; the middle band places a bold black-and-white halftone mascot head between oversized white '19' and '96'; the bottom row arranges four micro-text credential columns beside a second coral-red mission paragraph.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://huyml.co/about",
+        "sourceRow": "notion:Design Vault / ui.martin — 7 portfolio components and effects",
+        "sourcePageTitle": "HuyML — Designer About Page",
+        "role": "HuyML — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "cool off-white flat ground",
+          "coral-red uppercase manifesto column",
+          "oversized white-on-grey year numerals",
+          "halftone-shaded ink line portrait",
+          "rotated vertical masthead wordmark",
+          "five-column borderless micro-index footer"
+        ],
+        "dissection": "Sandwich a chunky monochrome cartoon self-portrait between giant whisper-white birth-year digits ('19' and '96') so personality leads the center band while dense award credits stay calm in tiny black columns underneath.",
+        "angles": [
+          "Uniform pale cool-grey ground spans edge to edge without cards or boxes.",
+          "Top-left rotates 'HUYML©' vertically alongside tiny copyright and location metadata.",
+          "Two blocks of tight-tracked uppercase coral-red sans occupy the right column top and bottom."
+        ],
+        "evidence": [
+          "Uniform pale cool-grey ground spans edge to edge without cards or boxes.",
+          "Top-left rotates 'HUYML©' vertically alongside tiny copyright and location metadata.",
+          "Two blocks of tight-tracked uppercase coral-red sans occupy the right column top and bottom.",
+          "Giant pure-white numerals '19' and '96' (with tiny red 'AND') flank a thick-outlined black-and-white line-art portrait with a dot-shaded cap.",
+          "Bottom edge lines up four compact borderless black-text columns: Awards & Recognitions, Talk/Interview & Publications, Capabilities, and Trusted by."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "viki-studio-com",
+      "file": "web/viki-studio-com.webp",
+      "title": "Viki Studio — Agency Homepage",
+      "collection": "portfolios",
+      "family": "dithered portrait wireframe studio",
+      "vocabulary": [
+        "ordered bitmap dithered portrait",
+        "subtle graph-paper dot grid",
+        "blurred full-bleed background echo",
+        "one-point perspective wireframe box",
+        "split left-right giant wordmark",
+        "grey rectangular chip nav buttons"
+      ],
+      "note": "Echo a sharp ordered-dither monochrome portrait inside a delicate wireframe perspective box over a massively blurred giant duplicate of the same portrait behind it. Note: this is a recording-flagged site, so the still cannot show the loading counter or flat/3D mode toggle animation.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Centered symmetrical composition on a light grey micro-grid: stacked Russian nav chips sit top-left opposing social links top-right; giant 'Viki' and 'Studio' flank a central perspective-lined rectangle housing a crisp black-and-white dithered portrait over its own soft blurred silhouette; a grey enquiry chip with a photo thumbnail anchors bottom-left.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://viki-studio.com/",
+        "sourceRow": "notion:Design Vault / ui.martin — 7 portfolio components and effects",
+        "sourcePageTitle": "Viki Studio — Agency Homepage",
+        "role": "Viki Studio — design studio",
+        "type": "studio",
+        "themes": [
+          "ordered bitmap dithered portrait",
+          "subtle graph-paper dot grid",
+          "blurred full-bleed background echo",
+          "one-point perspective wireframe box",
+          "split left-right giant wordmark",
+          "grey rectangular chip nav buttons"
+        ],
+        "dissection": "Echo a sharp ordered-dither monochrome portrait inside a delicate wireframe perspective box over a massively blurred giant duplicate of the same portrait behind it. Note: this is a recording-flagged site, so the still cannot show the loading counter or flat/3D mode toggle animation.",
+        "angles": [
+          "Central monochrome portrait renders in crisp ordered-dither black dots directly on top of a heavily blurred greyscale copy of the same face.",
+          "Fine grey diagonal perspective lines form an open wireframe room/box around the portrait with a tiny 'VIKI STUDIO' grey tab top-left.",
+          "Oversized dark-grey sans 'Viki' (left) and 'Studio' (right) straddle the portrait frame symmetrically."
+        ],
+        "evidence": [
+          "Central monochrome portrait renders in crisp ordered-dither black dots directly on top of a heavily blurred greyscale copy of the same face.",
+          "Fine grey diagonal perspective lines form an open wireframe room/box around the portrait with a tiny 'VIKI STUDIO' grey tab top-left.",
+          "Oversized dark-grey sans 'Viki' (left) and 'Studio' (right) straddle the portrait frame symmetrically.",
+          "Pale grey background carries a very faint repeating square micro-grid.",
+          "Left-edge vertical nav buttons and bottom-left CTA block ('ОСТАВИТЬ ЗАЯВКУ' with small photo thumb) use flat rectangular light/mid-grey fills."
+        ],
+        "capture": "recording"
+      },
+      "motion": true
+    },
+    {
+      "id": "cyanred-framer-website",
+      "file": "web/cyanred-framer-website.webp",
+      "title": "Shubham Prakash — Portfolio Splash",
+      "collection": "portfolios",
+      "family": "minimal dark-mode prompt splash",
+      "vocabulary": [
+        "white top nav over near-black body",
+        "thick single horizontal rule divider",
+        "low-contrast dark magenta wordmark",
+        "centered sparse splash copy",
+        "pink heart inline location note"
+      ],
+      "note": "Keep a personal site's header bright and razor-ruled while the hero drops into low-contrast charcoal, though note that very low text contrast hurts legibility here.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Stark split: a slim pure-white top bar holds name left, slash-separated links center, and 'Handmade with ♥ in Bengaluru' right over a crisp black hairline rule; below, a solid dark-charcoal canvas centers low-contrast dark-magenta 'Shubham Prakash' above a muted grey note asking visitors to switch to Dark Mode.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://cyanred.framer.website/",
+        "sourceRow": "notion:Design Vault / UX Portfolios Design — 61 handpicked UX portfolios",
+        "sourcePageTitle": "Shubham Prakash — Portfolio Splash",
+        "role": "Shubham Prakash — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "white top nav over near-black body",
+          "thick single horizontal rule divider",
+          "low-contrast dark magenta wordmark",
+          "centered sparse splash copy",
+          "pink heart inline location note"
+        ],
+        "dissection": "Keep a personal site's header bright and razor-ruled while the hero drops into low-contrast charcoal, though note that very low text contrast hurts legibility here.",
+        "angles": [
+          "Pure-white top header contrasts sharply with a solid near-black lower canvas separated by a single black line.",
+          "Top-right highlights 'Handmade' in bright magenta alongside a pink heart emoji and 'in Bengaluru'.",
+          "Center hero contains only two lines of text: muted dark-magenta 'Shubham Prakash' and dim grey 'Switch your system to Dark Mode for a better experience'."
+        ],
+        "evidence": [
+          "Pure-white top header contrasts sharply with a solid near-black lower canvas separated by a single black line.",
+          "Top-right highlights 'Handmade' in bright magenta alongside a pink heart emoji and 'in Bengaluru'.",
+          "Center hero contains only two lines of text: muted dark-magenta 'Shubham Prakash' and dim grey 'Switch your system to Dark Mode for a better experience'.",
+          "No portfolio thumbnails or case-study cards appear above the fold."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "louisraille-fr",
+      "file": "web/louisraille-fr.webp",
+      "title": "Louis Raillé — Developer Portfolio",
+      "collection": "portfolios",
+      "family": "dark wireframe binary-grid portfolio",
+      "vocabulary": [
+        "hairline modular top-rail grid",
+        "wireframe terrain mesh backdrop",
+        "scrolling binary-digit ticker bands",
+        "condensed ultra-bold white display name",
+        "four-point star glyph accent",
+        "embedded white QR code tile"
+      ],
+      "note": "Sandwich a bold condensed white wordmark between two ultra-dim binary-string ticker bands while a faint geometric wireframe terrain fills the quiet black upper field.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Strict monochrome dark canvas framed by a ruled top bar (four-point star, micro-manifesto, centered nav, icon column, status block, and white QR code); the expansive middle carries a faint 3D wireframe contour grid, and the bottom edge locks oversized 'LOUIS ✦ RAILLÉ' between two subtle binary code strips.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://louisraille.fr",
+        "sourceRow": "notion:Design Vault / Louis Raillé — 5 UI libraries that make your site look expen",
+        "sourcePageTitle": "Louis Raillé — Developer Portfolio",
+        "role": "Louis Raillé — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "hairline modular top-rail grid",
+          "wireframe terrain mesh backdrop",
+          "scrolling binary-digit ticker bands",
+          "condensed ultra-bold white display name",
+          "four-point star glyph accent",
+          "embedded white QR code tile"
+        ],
+        "dissection": "Sandwich a bold condensed white wordmark between two ultra-dim binary-string ticker bands while a faint geometric wireframe terrain fills the quiet black upper field.",
+        "angles": [
+          "Solid near-black background displays ultra-fine low-contrast dark-grey contour wireframe lines across the entire middle band.",
+          "Top navigation bar is divided by vertical 1px hairline rules into five cells, ending in a high-contrast white QR code square top-right.",
+          "Two full-width strips of tiny dim monospace 0s and 1s run directly above and below the name."
+        ],
+        "evidence": [
+          "Solid near-black background displays ultra-fine low-contrast dark-grey contour wireframe lines across the entire middle band.",
+          "Top navigation bar is divided by vertical 1px hairline rules into five cells, ending in a high-contrast white QR code square top-right.",
+          "Two full-width strips of tiny dim monospace 0s and 1s run directly above and below the name.",
+          "Oversized condensed white uppercase 'LOUIS' and 'RAILLÉ' straddle a four-point star mark across the lower third.",
+          "Top-right cell includes monospace 'Global development from France' and 'Available for freelance → Hire me'."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "titi-re",
+      "file": "web/titi-re.webp",
+      "title": "titi.re — Ciprian Titire Portfolio",
+      "collection": "portfolios",
+      "family": "acid-lime translucent 3D hero",
+      "vocabulary": [
+        "deep obsidian-moss dark field",
+        "translucent acid-lime gelatinous 3D blob",
+        "embedded jellyfish and tiny red crab",
+        "condensed neon-lime display wordmark",
+        "split-flap numeric availability counter",
+        "glossy glassmorphic capsule CTA"
+      ],
+      "note": "Build instant visual memorability on a dark freelance site by echoing a single electric-lime pigment across a playful translucent 3D sculpture, condensed wordmark, active nav item, and split-flap slot counter.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Dark atmospheric green-black ground; floating capsule top nav highlights 'Services' in lime; top-right shows a tiny yellow-on-black '0 2' opening counter; right center showcases a translucent lime 3D L-shape encasing a jellyfish with a red crab perched atop; left bottom sets giant condensed 'TITIRE' above two short lines opposing a glossy 'LET'S WORK →' pill, all grounded by a monochrome tool-logo strip.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://titi.re",
+        "sourceRow": "notion:Design Vault / Tactile UI — hardware-feel components with real physics (Vib",
+        "sourcePageTitle": "titi.re — Ciprian Titire Portfolio",
+        "role": "titi.re — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "deep obsidian-moss dark field",
+          "translucent acid-lime gelatinous 3D blob",
+          "embedded jellyfish and tiny red crab",
+          "condensed neon-lime display wordmark",
+          "split-flap numeric availability counter",
+          "glossy glassmorphic capsule CTA"
+        ],
+        "dissection": "Build instant visual memorability on a dark freelance site by echoing a single electric-lime pigment across a playful translucent 3D sculpture, condensed wordmark, active nav item, and split-flap slot counter.",
+        "angles": [
+          "Bright acid-lime translucent 3D gelatinous blocks float right of center against murky dark olive-black depth.",
+          "A glowing miniature jellyfish floats inside the green block while a small orange-red crab sits on its top face.",
+          "Ultra-condensed uppercase 'TITIRE' renders in matching neon lime along the lower left."
+        ],
+        "evidence": [
+          "Bright acid-lime translucent 3D gelatinous blocks float right of center against murky dark olive-black depth.",
+          "A glowing miniature jellyfish floats inside the green block while a small orange-red crab sits on its top face.",
+          "Ultra-condensed uppercase 'TITIRE' renders in matching neon lime along the lower left.",
+          "A retro flip-clock style '0 2' badge top-right accompanies 'Available: booking December · 2 openings'.",
+          "Full-width dark footer strip displays muted grey tool icons (Adobe, Photoshop, Illustrator, Affinity, Figma, Framer, Penpot, Paper, Cursor, Claude Code, Codex, opencode, VS Code)."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "zipzap-design",
+      "file": "web/zipzap-design.webp",
+      "title": "Zipzap — Design Studio Landing",
+      "collection": "portfolios",
+      "family": "ultra-restrained white studio note",
+      "vocabulary": [
+        "pure white expansive canvas",
+        "tiny black lightning-bolt brand mark",
+        "narrow centered single-column pitch",
+        "dotted-underline inline keywords",
+        "checkmarked short value bullets",
+        "peeking rounded phone mockup card"
+      ],
+      "note": "Skip every navigation bar, hero headline, and banner image — open with a tiny icon mark and a letter-sized pitch paragraph using subtle dotted underlines on key credentials, anchored by a single device peek below.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Stark nav-free centered white column starting roughly 15% from the top: small tilted black lightning glyph, crisp intro paragraph with dotted-underlined phrases, three checkmark bullets, client list, opposing black/grey pill buttons, and the rounded upper rim of a light-grey showcase card framing a green-screen smartphone top.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://zipzap.design",
+        "sourceRow": "notion:Design Vault / Tim Gabe",
+        "sourcePageTitle": "Zipzap — Design Studio Landing",
+        "role": "Zipzap — design studio",
+        "type": "studio",
+        "themes": [
+          "pure white expansive canvas",
+          "tiny black lightning-bolt brand mark",
+          "narrow centered single-column pitch",
+          "dotted-underline inline keywords",
+          "checkmarked short value bullets",
+          "peeking rounded phone mockup card"
+        ],
+        "dissection": "Skip every navigation bar, hero headline, and banner image — open with a tiny icon mark and a letter-sized pitch paragraph using subtle dotted underlines on key credentials, anchored by a single device peek below.",
+        "angles": [
+          "Zero header navigation links or footer chrome appear anywhere on the screen.",
+          "A small solid black lightning-bolt icon sits alone above a compact sans-serif paragraph.",
+          "Phrases like 'design engineers', 'product experts', 'Spotify', 'Juno', and 'Solcard' carry subtle grey dotted underlines."
+        ],
+        "evidence": [
+          "Zero header navigation links or footer chrome appear anywhere on the screen.",
+          "A small solid black lightning-bolt icon sits alone above a compact sans-serif paragraph.",
+          "Phrases like 'design engineers', 'product experts', 'Spotify', 'Juno', and 'Solcard' carry subtle grey dotted underlines.",
+          "Two compact pill CTAs ('Talk to us' black fill, 'See our work' light grey fill) sit tightly paired below the text.",
+          "Bottom edge peeks a rounded pale-grey card holding the top of a titanium-bezel smartphone showing '13:13' and green UI."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "cargo-site-community-in-use",
+      "file": "web/cargo-site-community-in-use.webp",
+      "title": "Cargo — Sites in Use Feed",
+      "collection": "portfolios",
+      "family": "dark two-column browser-frame directory",
+      "vocabulary": [
+        "matte charcoal gallery ground",
+        "macOS-style browser window frames",
+        "floating transparent left filter rail",
+        "two-column asymmetric showcase grid",
+        "micro creator-handle captions",
+        "minimal pill assistant badge"
+      ],
+      "note": "Keep a curated web directory feeling editorial by embedding live-style member sites inside subtle dark browser chrome with three traffic-light dots and floating filter links directly over the top-left tile.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Minimal dark top bar ('Cargo' left, 'Templates Community Information' center, 'Start Login↗' right); below, a two-column dark grid shows full-width browser-framed sites ('chiarachiavazza.com' editorial spread, 'hahouse.io' fashion diptych, and peeking '147780.cargo.site') with a transparent white/grey category list overlaid top-left.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://cargo.site/community/in-use",
+        "sourceRow": "notion:Design Vault / Cargo Sites in Use",
+        "sourcePageTitle": "Cargo — Sites in Use Feed",
+        "role": "Cargo — portfolio owner",
+        "type": "directory",
+        "themes": [
+          "matte charcoal gallery ground",
+          "macOS-style browser window frames",
+          "floating transparent left filter rail",
+          "two-column asymmetric showcase grid",
+          "micro creator-handle captions",
+          "minimal pill assistant badge"
+        ],
+        "dissection": "Keep a curated web directory feeling editorial by embedding live-style member sites inside subtle dark browser chrome with three traffic-light dots and floating filter links directly over the top-left tile.",
+        "angles": [
+          "Dark charcoal ground separates large member-site screenshots wrapped in rounded dark browser titlebars showing three dots and domain URL.",
+          "Top-left transparent filter list ('User Work / All / Sites in Use / Graphic Design / Style / Arch. & Design / Art / Photo / Shops') overlaps directly onto the first preview frame.",
+          "Visible previews show a printed book/comic spread ('BERT AND EXTRA HEAD') and a blue-lit fashion tapestry diptych ('HAHOUSE / ARCHIVE SHOP')."
+        ],
+        "evidence": [
+          "Dark charcoal ground separates large member-site screenshots wrapped in rounded dark browser titlebars showing three dots and domain URL.",
+          "Top-left transparent filter list ('User Work / All / Sites in Use / Graphic Design / Style / Arch. & Design / Art / Photo / Shops') overlaps directly onto the first preview frame.",
+          "Visible previews show a printed book/comic spread ('BERT AND EXTRA HEAD') and a blue-lit fashion tapestry diptych ('HAHOUSE / ARCHIVE SHOP').",
+          "Each tile places creator name and handle bottom-left in tiny crisp text; a muted 'Assistant' pill sits bottom-right."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "cargo-site-community",
+      "file": "web/cargo-site-community.webp",
+      "title": "Cargo — Community Feed",
+      "collection": "portfolios",
+      "family": "dark spotlight browser-frame feed",
+      "vocabulary": [
+        "matte charcoal gallery field",
+        "centered oversized browser-frame card",
+        "left vertical category index rail",
+        "open print-spread book photography",
+        "two-column peeking footer row"
+      ],
+      "note": "Lead a multi-creator community gallery with one giant centered browser-framed feature above a tighter two-column feed so the eye studies one site at a time before browsing.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Same minimal dark Cargo top bar above a single large centered browser frame displaying 'chiarachiavazza.com' (four open book/comic spreads), flanked by the slim 'User Work' filter list on the left; below, two light-background preview tiles peek above the bottom fold.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://cargo.site/community",
+        "sourceRow": "notion:Design Vault / Cargo Sites in Use",
+        "sourcePageTitle": "Cargo — Community Feed",
+        "role": "Cargo — portfolio owner",
+        "type": "directory",
+        "themes": [
+          "matte charcoal gallery field",
+          "centered oversized browser-frame card",
+          "left vertical category index rail",
+          "open print-spread book photography",
+          "two-column peeking footer row"
+        ],
+        "dissection": "Lead a multi-creator community gallery with one giant centered browser-framed feature above a tighter two-column feed so the eye studies one site at a time before browsing.",
+        "angles": [
+          "Single centered dark-bordered browser frame reads 'chiarachiavazza.com' and occupies roughly two-thirds of the viewport width.",
+          "Inside the frame sits a 2×2 photographic grid of open book spreads, including monochrome comic art titled 'BERT AND EXTRA HEAD BY VERA BEKEMA'.",
+          "Left gutter holds the compact vertical category menu ('All' highlighted bright white above 'Sites in Use', 'Graphic Design', etc.)."
+        ],
+        "evidence": [
+          "Single centered dark-bordered browser frame reads 'chiarachiavazza.com' and occupies roughly two-thirds of the viewport width.",
+          "Inside the frame sits a 2×2 photographic grid of open book spreads, including monochrome comic art titled 'BERT AND EXTRA HEAD BY VERA BEKEMA'.",
+          "Left gutter holds the compact vertical category menu ('All' highlighted bright white above 'Sites in Use', 'Graphic Design', etc.).",
+          "Bottom edge peeks the top margins of two side-by-side white-ground creator tiles ('Shusaku Yoshikawa' and 'Vitor Mattos')."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "juliengobled-com",
+      "file": "web/juliengobled-com.webp",
+      "title": "Julien Gobled — Graphic Designer Index",
+      "collection": "portfolios",
+      "family": "raw HTML hairline archive",
+      "vocabulary": [
+        "system sans-serif unstyled typography",
+        "pure white document ground",
+        "full-width 1px black horizontal rules",
+        "left-aligned rigid project stack",
+        "thin-bordered single book cover plate",
+        "zero navigation bar chrome"
+      ],
+      "note": "Build an ultra-credible graphic-design archive with zero framework polish: full-width black horizontal rules separate plain paragraphs, client lists, and single sharp-bordered print plates.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Full-width top-to-bottom plain-document flow with no margins beyond a tiny gutter: three stacked lines ('Julien Gobled / e-mail / Instagram'), concise bio, wide client list spanning the viewport, hairline divider, book caption, square grey-framed cover image ('Derrière le soleil'), order link, and the next rule-separated album entry.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://juliengobled.com/",
+        "sourceRow": "notion:Design Vault / Cargo Sites in Use",
+        "sourcePageTitle": "Julien Gobled — Graphic Designer Index",
+        "role": "Julien Gobled — portfolio owner",
+        "type": "personal",
+        "themes": [
+          "system sans-serif unstyled typography",
+          "pure white document ground",
+          "full-width 1px black horizontal rules",
+          "left-aligned rigid project stack",
+          "thin-bordered single book cover plate",
+          "zero navigation bar chrome"
+        ],
+        "dissection": "Build an ultra-credible graphic-design archive with zero framework polish: full-width black horizontal rules separate plain paragraphs, client lists, and single sharp-bordered print plates.",
+        "angles": [
+          "Default-feeling black sans-serif text sits edge to edge on pure white with no custom grid or spacing wrapper.",
+          "Full-width crisp 1px horizontal rules divide the bio/client header from each project block.",
+          "Single rectangular book cover photo ('Derrière le soleil') carries a sharp 1px black border and features white bubble lettering plus a tiny painted face inset."
+        ],
+        "evidence": [
+          "Default-feeling black sans-serif text sits edge to edge on pure white with no custom grid or spacing wrapper.",
+          "Full-width crisp 1px horizontal rules divide the bio/client header from each project block.",
+          "Single rectangular book cover photo ('Derrière le soleil') carries a sharp 1px black border and features white bubble lettering plus a tiny painted face inset.",
+          "Zero buttons, icons, colors (outside the artwork), or interactive widgets appear."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "pentagram-com-work-super-peach",
+      "file": "web/pentagram-com-work-super-peach.webp",
+      "title": "Pentagram — Super Peach Case Study",
+      "collection": "portfolios",
+      "family": "Swiss agency case-study masthead",
+      "vocabulary": [
+        "pure white top editorial band",
+        "serif agency wordmark",
+        "crisp grotesk case-study title",
+        "soft grey category pill tags",
+        "hand-brushed black ink wordmark",
+        "warm fibrous paper texture backdrop"
+      ],
+      "note": "Let calm agency typography and two pale pill tags do all the metadata framing above an expansive full-bleed photograph of textured paper and raw hand-painted ink lettering.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Sparse white agency header ('Pentagram' serif left, simple links right) above large dark-charcoal 'Super Peach' title, one-line summary, two grey pills ('Brand Identity', 'Food & Drink'), and a right-aligned 'About the project +' toggle; the lower half opens full-bleed into warm textured cream paper with giant brush-ink 'Super Pe...' lettering.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.pentagram.com/work/super-peach",
+        "sourceRow": "notion:Design Vault / Jonah West — 2026 style trends",
+        "sourcePageTitle": "Pentagram — Super Peach Case Study",
+        "role": "Pentagram — case study",
+        "type": "case-study",
+        "themes": [
+          "pure white top editorial band",
+          "serif agency wordmark",
+          "crisp grotesk case-study title",
+          "soft grey category pill tags",
+          "hand-brushed black ink wordmark",
+          "warm fibrous paper texture backdrop"
+        ],
+        "dissection": "Let calm agency typography and two pale pill tags do all the metadata framing above an expansive full-bleed photograph of textured paper and raw hand-painted ink lettering.",
+        "angles": [
+          "Crisp serif 'Pentagram' masthead anchors top-left across from clean horizontal nav links.",
+          "Small flat light-grey rectangular pills tag 'Brand Identity' and 'Food & Drink' alongside an 'About the project +' button right.",
+          "Lower half displays a full-bleed close-up photograph of warm mottled off-white paper bearing thick black hand-brushed ink letters."
+        ],
+        "evidence": [
+          "Crisp serif 'Pentagram' masthead anchors top-left across from clean horizontal nav links.",
+          "Small flat light-grey rectangular pills tag 'Brand Identity' and 'Food & Drink' alongside an 'About the project +' button right.",
+          "Lower half displays a full-bleed close-up photograph of warm mottled off-white paper bearing thick black hand-brushed ink letters.",
+          "A dark-grey cookie banner occupies the bottom-right corner covering part of the second word."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "contra-com-p-7mqmw2m3-the-garden-that-grew-through-me-music-",
+      "file": "web/contra-com-p-7mqmw2m3-the-garden-that-grew-through-me-music-.webp",
+      "title": "Contra — Phiwe Dlamini Album Cover Brief",
+      "collection": "portfolios",
+      "family": "text-first project brief page",
+      "vocabulary": [
+        "minimal white marketplace shell",
+        "centered narrow reading measure",
+        "dark pill primary action buttons",
+        "author avatar metadata row",
+        "no visible hero artwork"
+      ],
+      "note": "Constrain project narratives to a comfortable single central column beneath a bold left-aligned title and author strip — though note that placing long prose ahead of the cover art hides the visual below the fold.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Slim white Contra top bar ('contra' left, 'Post a job / Sign Up / Log In' right); wide container below displays the bold title, share/like icons, author avatar ('Phiwe Dlamini') opposing a black 'Message' pill, and then a long single-column prose block filling the rest of the first viewport without any image visible.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://contra.com/p/7MqmW2M3-the-garden-that-grew-through-me-music-album-cover-art",
+        "sourceRow": "notion:Design Vault / Jonah West — 2026 style trends",
+        "sourcePageTitle": "Contra — Phiwe Dlamini Album Cover Brief",
+        "role": "Contra — case study",
+        "type": "case-study",
+        "themes": [
+          "minimal white marketplace shell",
+          "centered narrow reading measure",
+          "dark pill primary action buttons",
+          "author avatar metadata row",
+          "no visible hero artwork"
+        ],
+        "dissection": "Constrain project narratives to a comfortable single central column beneath a bold left-aligned title and author strip — though note that placing long prose ahead of the cover art hides the visual below the fold.",
+        "angles": [
+          "White background with black sans headline 'THE GARDEN THAT GREW THROUGH ME — Music Album Cover Art'.",
+          "Small circular portrait and 'Phiwe Dlamini' sit left opposite a solid dark-navy rounded 'Message' button right.",
+          "The entire lower 75% of the viewport is unbroken body-text paragraphs describing surreal photography and halation — no artwork image is visible above the fold."
+        ],
+        "evidence": [
+          "White background with black sans headline 'THE GARDEN THAT GREW THROUGH ME — Music Album Cover Art'.",
+          "Small circular portrait and 'Phiwe Dlamini' sit left opposite a solid dark-navy rounded 'Message' button right.",
+          "The entire lower 75% of the viewport is unbroken body-text paragraphs describing surreal photography and halation — no artwork image is visible above the fold."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "simonweckert-com-digitalcamouflage-html",
+      "file": "web/simonweckert-com-digitalcamouflage-html.webp",
+      "title": "Simon Weckert — Digital Camouflage",
+      "collection": "portfolios",
+      "family": "stark conceptual-art project page",
+      "vocabulary": [
+        "pure white unstyled column",
+        "neon-green YOLO detection bounding boxes",
+        "pixelated privacy-blurred faces",
+        "sharp black-outlined arrow button",
+        "overhead street-surveillance framing",
+        "minimal two-link top header"
+      ],
+      "note": "Pair dead-pan academic project copy and a stark hairline-outlined button directly above a documentary street photo annotated with neon-green computer-vision boxes so the artwork delivers 100% of the visual punch.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Narrow centered white column with plain stacked header ('Simon Weckert / Work About'), bold title, 'Wearable, 2026' subhead, concise description, 'Read more' toggle, crisp rectangular 'GET THE SHIRT →' button, and a large overhead Berlin street photograph showing a patterned-shirt figure surrounded by green 'PERSON' detection boxes.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.simonweckert.com/digitalcamouflage.html",
+        "sourceRow": "notion:Design Vault / Jonah West — 2026 style trends",
+        "sourcePageTitle": "Simon Weckert — Digital Camouflage",
+        "role": "Simon Weckert — portfolio owner",
+        "type": "case-study",
+        "themes": [
+          "pure white unstyled column",
+          "neon-green YOLO detection bounding boxes",
+          "pixelated privacy-blurred faces",
+          "sharp black-outlined arrow button",
+          "overhead street-surveillance framing",
+          "minimal two-link top header"
+        ],
+        "dissection": "Pair dead-pan academic project copy and a stark hairline-outlined button directly above a documentary street photo annotated with neon-green computer-vision boxes so the artwork delivers 100% of the visual punch.",
+        "angles": [
+          "Pure white background holds a strict left-aligned editorial column with zero decorative accents.",
+          "Outlined rectangular button reads 'GET THE SHIRT →' with square corners and 1px black stroke.",
+          "Overhead grey-toned urban photograph places a man in a bold green/red/white patterned shirt unboxed beside six pedestrians (including one cropped at the far right edge) enclosed in bright green 'PERSON' rectangles."
+        ],
+        "evidence": [
+          "Pure white background holds a strict left-aligned editorial column with zero decorative accents.",
+          "Outlined rectangular button reads 'GET THE SHIRT →' with square corners and 1px black stroke.",
+          "Overhead grey-toned urban photograph places a man in a bold green/red/white patterned shirt unboxed beside six pedestrians (including one cropped at the far right edge) enclosed in bright green 'PERSON' rectangles.",
+          "Two white CCTV security cameras intrude from the bottom-right corner of the photo, and pedestrian faces are pixelated."
+        ],
+        "capture": "screenshot"
+      }
+    },
+    {
+      "id": "darmada-design-maybe",
+      "file": "web/darmada-design-maybe.webp",
+      "title": "Darmada — Maybe (Anjunabeats) Case Study",
+      "collection": "portfolios",
+      "family": "pixel-mosaic classical case study",
+      "vocabulary": [
+        "electric cobalt-blue pixel grid",
+        "black-white pixelated classical hands",
+        "near-black asymmetric text rail",
+        "emerald-green serif display accents",
+        "chunky grid-tile uppercase wordmark",
+        "subtle dark-grid scanline overlay"
+      ],
+      "note": "Render a classic Renaissance hand-touch motif in chunky crisp black-and-white square tiles against electric cobalt blue so high-art gravitas collides with retro bitmap precision. Note: this is a recording-flagged site, so the still cannot show the TouchDesigner blob-tracking video motion.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Dark charcoal page with subtle top nav ('Darmada' in green serif left, uppercase links right); asymmetric split puts green serif heading 'Who are Anjunabeats?' and crisp white body prose on the narrow left rail, opposing a huge electric-blue pixel-grid artwork of reaching hands above blocky white 'MAYBE' lettering on the right.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.darmada.design/maybe",
+        "sourceRow": "notion:Design Vault / Jonah West — 2026 style trends",
+        "sourcePageTitle": "Darmada — Maybe (Anjunabeats) Case Study",
+        "role": "Darmada — case study",
+        "type": "case-study",
+        "themes": [
+          "electric cobalt-blue pixel grid",
+          "black-white pixelated classical hands",
+          "near-black asymmetric text rail",
+          "emerald-green serif display accents",
+          "chunky grid-tile uppercase wordmark",
+          "subtle dark-grid scanline overlay"
+        ],
+        "dissection": "Render a classic Renaissance hand-touch motif in chunky crisp black-and-white square tiles against electric cobalt blue so high-art gravitas collides with retro bitmap precision. Note: this is a recording-flagged site, so the still cannot show the TouchDesigner blob-tracking video motion.",
+        "angles": [
+          "Large right-hand panel fills with intense cobalt-blue grid tiles framing black-and-white pixel-art hands reaching toward one another.",
+          "Bold uppercase 'MAYBE' builds every letterform out of crisp white square pixel blocks along the bottom edge of the blue canvas.",
+          "Left dark column sets 'Darmada' and 'Who are Anjunabeats?' in dark emerald serif over small white sans body copy."
+        ],
+        "evidence": [
+          "Large right-hand panel fills with intense cobalt-blue grid tiles framing black-and-white pixel-art hands reaching toward one another.",
+          "Bold uppercase 'MAYBE' builds every letterform out of crisp white square pixel blocks along the bottom edge of the blue canvas.",
+          "Left dark column sets 'Darmada' and 'Who are Anjunabeats?' in dark emerald serif over small white sans body copy.",
+          "Next section heading 'What was my role?' peeks in white serif at the bottom edge; minor typo 'powerhouse powerhouse' appears in visible body text."
+        ],
+        "capture": "recording"
+      },
+      "motion": true
+    },
+    {
+      "id": "odama-studio",
+      "file": "portfolios/odama-studio.webp",
+      "title": "Odama Studio",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "playful 3D showreel",
+        "retro console hero",
+        "studio process",
+        "featured work"
+      ],
+      "note": "A playful 3D console makes the studio's product-design promise tangible, while numbered services and testimonials make the process easy to scan.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.odama.io/",
+        "sourceRow": "catherinemarchuk — 4 portfolio finds",
+        "sourceRowUrl": "https://app.notion.com/p/4243e458ee0881118fb7f6dd19e73f72",
+        "sourcePageTitle": "Odama Studio - UI/UX, Web & Product Design Studio",
+        "role": "UI/UX, web and product design studio",
+        "type": "studio",
+        "themes": [
+          "playful 3D showreel",
+          "retro console hero",
+          "studio process",
+          "featured work"
+        ],
+        "dissection": "A playful 3D console makes the studio's product-design promise tangible, while numbered services and testimonials make the process easy to scan.",
+        "angles": [
+          "Hero / product-as-character",
+          "Work / featured projects",
+          "Process / numbered services",
+          "Social proof / testimonials"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "carter-ogunsola",
+      "file": "portfolios/carter-ogunsola.webp",
+      "title": "Carter Ogunsola",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "minimalist black-and-white",
+        "work list",
+        "portrait-led identity"
+      ],
+      "note": "A restrained black-and-white work list lets the project names and portrait carry the portfolio without decorative noise.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://carterogunsola.com/",
+        "sourceRow": "catherinemarchuk — 4 portfolio finds",
+        "sourceRowUrl": "https://app.notion.com/p/4243e458ee0881118fb7f6dd19e73f72",
+        "sourcePageTitle": "Carter Ogunsola :: Independent Designer & Developer",
+        "role": "Independent designer and developer",
+        "type": "personal",
+        "themes": [
+          "minimalist black-and-white",
+          "work list",
+          "portrait-led identity"
+        ],
+        "dissection": "A restrained black-and-white work list lets the project names and portrait carry the portfolio without decorative noise.",
+        "angles": [
+          "Hero / identity statement",
+          "Work / selected projects",
+          "About / designer-developer role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "anusree-ghosh",
+      "file": "portfolios/anusree-ghosh.webp",
+      "title": "Anusree Ghosh",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "colorful folder UI",
+        "pastel project folders",
+        "product design portfolio"
+      ],
+      "note": "A folder-based project index makes each case study feel like a file in a colorful digital workspace.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://anusreeghosh.github.io/",
+        "sourceRow": "catherinemarchuk — 4 portfolio finds",
+        "sourceRowUrl": "https://app.notion.com/p/4243e458ee0881118fb7f6dd19e73f72",
+        "sourcePageTitle": "Anusree Ghosh — Product Designer",
+        "role": "Product designer",
+        "type": "personal",
+        "themes": [
+          "colorful folder UI",
+          "pastel project folders",
+          "product design portfolio"
+        ],
+        "dissection": "A folder-based project index makes each case study feel like a file in a colorful digital workspace.",
+        "angles": [
+          "Hero / folder metaphor",
+          "Projects / color-coded folders",
+          "About / product designer role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "bryan-oh",
+      "file": "portfolios/bryan-oh.webp",
+      "title": "Bryan Oh — AI Garage",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "retro terminal",
+        "AI garage",
+        "dark technical aesthetic",
+        "garage CLI"
+      ],
+      "note": "A retro terminal and garage metaphor turns a senior product designer's portfolio into a playful technical workspace.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://bryangarage.dev/",
+        "sourceRow": "catherinemarchuk — 4 portfolio finds",
+        "sourceRowUrl": "https://app.notion.com/p/4243e458ee0881118fb7f6dd19e73f72",
+        "sourcePageTitle": "Bryan Oh · Senior Product Designer · AI Garage",
+        "role": "Senior product designer at AI Garage",
+        "type": "personal",
+        "themes": [
+          "retro terminal",
+          "AI garage",
+          "dark technical aesthetic",
+          "garage CLI"
+        ],
+        "dissection": "A retro terminal and garage metaphor turns a senior product designer's portfolio into a playful technical workspace.",
+        "angles": [
+          "Hero / AI garage terminal",
+          "Work / project index",
+          "About / senior product designer role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "chris-keith",
+      "file": "portfolios/chris-keith.webp",
+      "title": "Chris Keith",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "high-craft product design",
+        "0→1 vision",
+        "AI-native workflow",
+        "dark minimal portfolio"
+      ],
+      "note": "The hero frames the designer as a 0→1 vision setter who multiplies other designers, making the role and point of view immediately legible.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://chriskeith.design/",
+        "sourceRow": "Shashi — 5 portfolios from the reel (Job Hunt Simplified)",
+        "sourceRowUrl": "https://app.notion.com/p/4313e458ee088144bebbddd23de4853e",
+        "sourcePageTitle": "Chris Keith — AI-native product designer",
+        "role": "AI-native product designer at Atlassian",
+        "type": "personal",
+        "themes": [
+          "high-craft product design",
+          "0→1 vision",
+          "AI-native workflow",
+          "dark minimal portfolio"
+        ],
+        "dissection": "The hero frames the designer as a 0→1 vision setter who multiplies other designers, making the role and point of view immediately legible.",
+        "angles": [
+          "Hero / point of view",
+          "Work / case studies",
+          "About / Atlassian role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "cameron-collis",
+      "file": "portfolios/cameron-collis.webp",
+      "title": "Cameron Collis",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "minimal personal portfolio",
+        "quiet typography",
+        "project navigation"
+      ],
+      "note": "A quiet personal index keeps the designer and project navigation ahead of decoration.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://cameroncollis.com/",
+        "sourceRow": "Shashi — 5 portfolios from the reel (Job Hunt Simplified)",
+        "sourceRowUrl": "https://app.notion.com/p/4313e458ee088144bebbddd23de4853e",
+        "sourcePageTitle": "Cameron Collis",
+        "role": "Designer at Cursor",
+        "type": "personal",
+        "themes": [
+          "minimal personal portfolio",
+          "quiet typography",
+          "project navigation"
+        ],
+        "dissection": "A quiet personal index keeps the designer and project navigation ahead of decoration.",
+        "angles": [
+          "Hero / personal identity",
+          "Projects / navigation",
+          "About / Cursor role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "devansh-gandhi",
+      "file": "portfolios/devansh-gandhi.webp",
+      "title": "Devansh Gandhi",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "product design case studies",
+        "mobile app UI",
+        "dark editorial layout"
+      ],
+      "note": "The page pairs a concise designer statement with a grid of real product screens, making the work easy to scan.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.devansh.design/",
+        "sourceRow": "Shashi — 5 portfolios from the reel (Job Hunt Simplified)",
+        "sourceRowUrl": "https://app.notion.com/p/4313e458ee088144bebbddd23de4853e",
+        "sourcePageTitle": "Dev Gandhi — Product Designer",
+        "role": "Product designer at Duolingo",
+        "type": "personal",
+        "themes": [
+          "product design case studies",
+          "mobile app UI",
+          "dark editorial layout"
+        ],
+        "dissection": "The page pairs a concise designer statement with a grid of real product screens, making the work easy to scan.",
+        "angles": [
+          "Hero / designer statement",
+          "Work / app screens",
+          "About / Duolingo role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "daniela-muntyan",
+      "file": "portfolios/daniela-muntyan.webp",
+      "title": "Daniela Muntyan",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "Figma motion",
+        "product case studies",
+        "dark card grid"
+      ],
+      "note": "Large project cards put motion and product case studies ahead of a conventional personal bio.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://danielamuntyan.com/",
+        "sourceRow": "Shashi — 5 portfolios from the reel (Job Hunt Simplified)",
+        "sourceRowUrl": "https://app.notion.com/p/4313e458ee088144bebbddd23de4853e",
+        "sourcePageTitle": "Daniela Muntyan, Designer",
+        "role": "Product designer at Figma",
+        "type": "personal",
+        "themes": [
+          "Figma motion",
+          "product case studies",
+          "dark card grid"
+        ],
+        "dissection": "Large project cards put motion and product case studies ahead of a conventional personal bio.",
+        "angles": [
+          "Hero / designer identity",
+          "Work / Figma motion and product",
+          "About / Figma role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "hayden-bleasel",
+      "file": "portfolios/hayden-bleasel.webp",
+      "title": "Hayden Bleasel",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "software engineering",
+        "product design",
+        "text-led about page",
+        "dark minimal"
+      ],
+      "note": "A text-led about page makes the combined engineering and design role the main artifact, with selected work kept secondary.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://haydenbleasel.com/",
+        "sourceRow": "Shashi — 5 portfolios from the reel (Job Hunt Simplified)",
+        "sourceRowUrl": "https://app.notion.com/p/4313e458ee088144bebbddd23de4853e",
+        "sourcePageTitle": "Hayden Bleasel — Software Engineer and Product Designer",
+        "role": "Software engineer and product designer at OpenAI",
+        "type": "personal",
+        "themes": [
+          "software engineering",
+          "product design",
+          "text-led about page",
+          "dark minimal"
+        ],
+        "dissection": "A text-led about page makes the combined engineering and design role the main artifact, with selected work kept secondary.",
+        "angles": [
+          "Hero / combined role",
+          "About / experience and principles",
+          "Work / selected projects"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "6g-studio",
+      "file": "portfolios/6g-studio.webp",
+      "title": "6G Studio",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "scroll-driven work index",
+        "live Paris and Seoul clocks",
+        "sound toggle",
+        "branding"
+      ],
+      "note": "A studio site turns the work index into a scroll-driven discovery moment, supported by live local clocks and a sound toggle.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://6g-studio.com/",
+        "sourceRow": "ui.martin — 7 portfolio components and effects",
+        "sourceRowUrl": "https://app.notion.com/p/4273e458ee08818bb276d7d6613cb5ab",
+        "sourcePageTitle": "6G Studio — Branding & Social Media Design",
+        "role": "Branding and social media design studio",
+        "type": "studio",
+        "themes": [
+          "scroll-driven work index",
+          "live Paris and Seoul clocks",
+          "sound toggle",
+          "branding"
+        ],
+        "dissection": "A studio site turns the work index into a scroll-driven discovery moment, supported by live local clocks and a sound toggle.",
+        "angles": [
+          "Hero / studio identity",
+          "Work / scroll discovery",
+          "Ambient details / clocks and sound"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "justine-soulie",
+      "file": "portfolios/justine-soulie.webp",
+      "title": "Justine Soulié",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "art direction",
+        "illustration",
+        "colorful posters",
+        "Paris-based practice"
+      ],
+      "note": "A colorful poster grid turns the art director's work into a visual rhythm rather than a conventional case-study list.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://justinesoulie.fr/",
+        "sourceRow": "ui.martin — 7 portfolio components and effects",
+        "sourceRowUrl": "https://app.notion.com/p/4273e458ee08818bb276d7d6613cb5ab",
+        "sourcePageTitle": "Justine Soulié - Art Director & Illustrator based in Paris",
+        "role": "Art director and illustrator based in Paris",
+        "type": "personal",
+        "themes": [
+          "art direction",
+          "illustration",
+          "colorful posters",
+          "Paris-based practice"
+        ],
+        "dissection": "A colorful poster grid turns the art director's work into a visual rhythm rather than a conventional case-study list.",
+        "angles": [
+          "Hero / artistic identity",
+          "Work / poster series",
+          "About / Paris art director role"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "cofolios",
+      "file": "portfolios/cofolios.webp",
+      "title": "Cofolios",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "design intern portfolios",
+        "company cards",
+        "directory grid",
+        "top tech companies"
+      ],
+      "note": "A shuffled card grid makes a directory of designer portfolios feel like a discovery surface rather than a static list.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.cofolios.com/",
+        "sourceRow": "Cofolios — design intern portfolios at top tech companies",
+        "sourceRowUrl": "https://app.notion.com/p/4303e458ee08810597a8f7271504fdab",
+        "sourcePageTitle": "Cofolios",
+        "role": "Curated directory of design intern portfolios",
+        "type": "directory",
+        "themes": [
+          "design intern portfolios",
+          "company cards",
+          "directory grid",
+          "top tech companies"
+        ],
+        "dissection": "A shuffled card grid makes a directory of designer portfolios feel like a discovery surface rather than a static list.",
+        "angles": [
+          "Hero / directory promise",
+          "Cards / company and role",
+          "Discovery / shuffled portfolio cards"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "wallofportfolios",
+      "file": "portfolios/wallofportfolios.webp",
+      "title": "Wall of Portfolios",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "Pinterest-like directory",
+        "role and country filters",
+        "open-to-work filters",
+        "curated work"
+      ],
+      "note": "A Pinterest-like grid supports role, country, and open-to-work filters for discovery across thousands of portfolios.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.wallofportfolios.in/",
+        "sourceRow": "Wall of Portfolios",
+        "sourceRowUrl": "https://app.notion.com/p/4303e458ee0881dc8f61e73359ff811c",
+        "sourcePageTitle": "Wall of Portfolios",
+        "role": "Curated directory of designer portfolios",
+        "type": "directory",
+        "themes": [
+          "Pinterest-like directory",
+          "role and country filters",
+          "open-to-work filters",
+          "curated work"
+        ],
+        "dissection": "A Pinterest-like grid supports role, country, and open-to-work filters for discovery across thousands of portfolios.",
+        "angles": [
+          "Hero / discovery promise",
+          "Filters / role and location",
+          "Grid / curated designer work"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "uxportfolios",
+      "file": "portfolios/uxportfolios.webp",
+      "title": "UX Portfolios Design",
+      "collection": "portfolios",
+      "family": "Portfolios & Websites",
+      "vocabulary": [
+        "handpicked UX portfolios",
+        "role and tag filters",
+        "AI tag",
+        "dissection library"
+      ],
+      "note": "A handpicked library combines role and tag filters with a deliberate dissection-oriented collection of UX portfolios.",
+      "added": "2026-12-22",
+      "imageRecipe": "",
+      "heroUsage": "Use the captured page as a layout and interaction reference; rebuild original copy, projects, and UI in code.",
+      "kind": "portfolio",
+      "portfolio": {
+        "sourceUrl": "https://www.uxportfolios.design/?all=1",
+        "sourceRow": "UX Portfolios Design — 61 handpicked UX portfolios",
+        "sourceRowUrl": "https://app.notion.com/p/4303e458ee0881619a30d2614619c22d",
+        "sourcePageTitle": "UX Portfolios Design — Best UX & Product Design Portfolios",
+        "role": "Curated directory of UX portfolios",
+        "type": "directory",
+        "themes": [
+          "handpicked UX portfolios",
+          "role and tag filters",
+          "AI tag",
+          "dissection library"
+        ],
+        "dissection": "A handpicked library combines role and tag filters with a deliberate dissection-oriented collection of UX portfolios.",
+        "angles": [
+          "Hero / curated library promise",
+          "Filters / role and AI tags",
+          "Grid / handpicked portfolios"
+        ],
+        "capture": "T3 browser preview"
+      }
+    },
+    {
+      "id": "claude-duet-uses-your-data",
+      "file": "patterns/claude-duet-uses-your-data/contact_sheet.jpg",
+      "title": "How Claude Duet uses your data",
+      "collection": "interaction-patterns",
+      "family": "Interaction Patterns",
+      "vocabulary": [
+        "single-open accordion",
+        "one-line summary that expands to full disclosure",
+        "icon-led permission rows",
+        "pinned primary CTA under the list",
+        "chevron flips on the open row",
+        "press-glow tap feedback that fades",
+        "safeguard sentence plus honest limit",
+        "full list of powers in expanded copy"
+      ],
+      "note": "Accordion for onboarding consent: each row pairs a one-line summary with a longer disclosure (most frequent shifts: subject-named, purpose-added, guardrail-added, list-expanded). 5 of 6 rows were opened in the recording; copy is verbatim (local OCR).",
+      "added": "2026-12-21",
+      "imageRecipe": "",
+      "heroUsage": "Interaction + copy pattern, not a hero image: rebuild it in code from specimen.html; reuse the short/long copy structure, not the product's wording.",
+      "kind": "pattern",
+      "pattern": {
+        "schema": "taste-vault/pattern@1",
+        "assetsPrefix": "patterns/claude-duet-uses-your-data",
+        "patternKind": "accordion",
+        "product": "Claude Duet",
+        "useCases": [
+          "onboarding-consent",
+          "privacy-disclosure",
+          "permissions-controls"
+        ],
+        "useCaseEvidence": [
+          {
+            "tag": "onboarding-consent",
+            "score": 12.0,
+            "evidence": [
+              "heading: uses your data",
+              "CTA: Next",
+              "heading: does more on its own"
+            ]
+          },
+          {
+            "tag": "privacy-disclosure",
+            "score": 11.0,
+            "evidence": [
+              "heading: your data",
+              "sensitive",
+              "memory",
+              "Shares",
+              "Visible to",
+              "Owners",
+              "notes"
+            ]
+          },
+          {
+            "tag": "permissions-controls",
+            "score": 8.0,
+            "evidence": [
+              "Your controls",
+              "disconnect",
+              "Pause",
+              "connectors",
+              "need your OK",
+              "in Settings"
+            ]
+          }
+        ],
+        "screenCopy": {
+          "heading": "How Claude Duet uses your data",
+          "subheading": "Claude Duet does more on its own than Claude does.",
+          "cta": "Next"
+        },
+        "source": {
+          "name": "Claude Duet onboarding flow for inspo signal-2026-12-21-15-40-04-231.mp4",
+          "width": 720,
+          "height": 1600,
+          "duration": 7.221,
+          "framesDecoded": 171
+        },
+        "capture": {
+          "ocr": "windows-media-ocr",
+          "copyFidelity": "verbatim per local OCR; typographic apostrophes are read as ASCII (')",
+          "keyframes": 17,
+          "visualStates": 13,
+          "contentStates": 6,
+          "copyPairs": 5,
+          "rows": 6
+        },
+        "states": [
+          {
+            "id": 1,
+            "kind": "expanded",
+            "label": "open: Uses your Claude activity",
+            "expandedRow": "Uses your Claude activity",
+            "firstT": 0.041,
+            "count": 1,
+            "occurrences": [
+              1
+            ],
+            "visualStates": [
+              1
+            ],
+            "image": "patterns/claude-duet-uses-your-data/states/state_01.png"
+          },
+          {
+            "id": 2,
+            "kind": "baseline",
+            "label": "baseline (all rows collapsed)",
+            "expandedRow": null,
+            "firstT": 0.877,
+            "count": 9,
+            "occurrences": [
+              2,
+              4,
+              5,
+              8,
+              9,
+              12,
+              13,
+              16,
+              17
+            ],
+            "visualStates": [
+              2,
+              4,
+              7,
+              10,
+              13
+            ],
+            "image": "patterns/claude-duet-uses-your-data/states/state_02.png"
+          },
+          {
+            "id": 3,
+            "kind": "expanded",
+            "label": "open: Learns how you like to work",
+            "expandedRow": "Learns how you like to work",
+            "firstT": 1.66,
+            "count": 1,
+            "occurrences": [
+              3
+            ],
+            "visualStates": [
+              3
+            ],
+            "image": "patterns/claude-duet-uses-your-data/states/state_03.png"
+          },
+          {
+            "id": 4,
+            "kind": "expanded",
+            "label": "open: Your controls",
+            "expandedRow": "Your controls",
+            "firstT": 2.653,
+            "count": 2,
+            "occurrences": [
+              6,
+              7
+            ],
+            "visualStates": [
+              5,
+              6
+            ],
+            "image": "patterns/claude-duet-uses-your-data/states/state_06.png"
+          },
+          {
+            "id": 5,
+            "kind": "expanded",
+            "label": "open: Visible to your organization",
+            "expandedRow": "Visible to your organization",
+            "firstT": 4.182,
+            "count": 2,
+            "occurrences": [
+              10,
+              11
+            ],
+            "visualStates": [
+              8,
+              9
+            ],
+            "image": "patterns/claude-duet-uses-your-data/states/state_09.png"
+          },
+          {
+            "id": 6,
+            "kind": "expanded",
+            "label": "open: Shares info when tasks need it",
+            "expandedRow": "Shares info when tasks need it",
+            "firstT": 5.539,
+            "count": 2,
+            "occurrences": [
+              14,
+              15
+            ],
+            "visualStates": [
+              11,
+              12
+            ],
+            "image": "patterns/claude-duet-uses-your-data/states/state_12.png"
+          }
+        ],
+        "timeline": [
+          {
+            "n": 1,
+            "t": 0.041,
+            "contentState": 1,
+            "visualState": 1,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k01_0.04s.jpg"
+          },
+          {
+            "n": 2,
+            "t": 0.877,
+            "contentState": 2,
+            "visualState": 2,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k02_0.88s.jpg"
+          },
+          {
+            "n": 3,
+            "t": 1.66,
+            "contentState": 3,
+            "visualState": 3,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k03_1.66s.jpg"
+          },
+          {
+            "n": 4,
+            "t": 2.072,
+            "contentState": 2,
+            "visualState": 4,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k04_2.07s.jpg"
+          },
+          {
+            "n": 5,
+            "t": 2.364,
+            "contentState": 2,
+            "visualState": 2,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k05_2.36s.jpg"
+          },
+          {
+            "n": 6,
+            "t": 2.653,
+            "contentState": 4,
+            "visualState": 5,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k06_2.65s.jpg"
+          },
+          {
+            "n": 7,
+            "t": 3.105,
+            "contentState": 4,
+            "visualState": 6,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k07_3.10s.jpg"
+          },
+          {
+            "n": 8,
+            "t": 3.519,
+            "contentState": 2,
+            "visualState": 7,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k08_3.52s.jpg"
+          },
+          {
+            "n": 9,
+            "t": 3.852,
+            "contentState": 2,
+            "visualState": 2,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k09_3.85s.jpg"
+          },
+          {
+            "n": 10,
+            "t": 4.182,
+            "contentState": 5,
+            "visualState": 8,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k10_4.18s.jpg"
+          },
+          {
+            "n": 11,
+            "t": 4.593,
+            "contentState": 5,
+            "visualState": 9,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k11_4.59s.jpg"
+          },
+          {
+            "n": 12,
+            "t": 5.004,
+            "contentState": 2,
+            "visualState": 10,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k12_5.00s.jpg"
+          },
+          {
+            "n": 13,
+            "t": 5.25,
+            "contentState": 2,
+            "visualState": 2,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k13_5.25s.jpg"
+          },
+          {
+            "n": 14,
+            "t": 5.539,
+            "contentState": 6,
+            "visualState": 11,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k14_5.54s.jpg"
+          },
+          {
+            "n": 15,
+            "t": 5.829,
+            "contentState": 6,
+            "visualState": 12,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k15_5.83s.jpg"
+          },
+          {
+            "n": 16,
+            "t": 6.199,
+            "contentState": 2,
+            "visualState": 13,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k16_6.20s.jpg"
+          },
+          {
+            "n": 17,
+            "t": 6.695,
+            "contentState": 2,
+            "visualState": 2,
+            "image": "patterns/claude-duet-uses-your-data/keyframes/k17_6.70s.jpg"
+          }
+        ],
+        "transitions": [
+          {
+            "from": 1,
+            "to": 2,
+            "t": [
+              0.041,
+              0.877
+            ],
+            "changes": [
+              {
+                "row": "Uses your Claude activity",
+                "change": "collapsed"
+              }
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "t": [
+              0.877,
+              1.66
+            ],
+            "changes": [
+              {
+                "row": "Learns how you like to work",
+                "change": "expanded"
+              }
+            ]
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "t": [
+              1.66,
+              2.072
+            ],
+            "changes": [
+              {
+                "row": "Learns how you like to work",
+                "change": "collapsed"
+              }
+            ]
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "t": [
+              2.072,
+              2.364
+            ],
+            "changes": [
+              {
+                "row": "Learns how you like to work",
+                "change": "highlight-faded"
+              }
+            ]
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "t": [
+              2.364,
+              2.653
+            ],
+            "changes": [
+              {
+                "row": "Your controls",
+                "change": "expanded"
+              }
+            ]
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "t": [
+              2.653,
+              3.105
+            ],
+            "changes": [
+              {
+                "row": "Your controls",
+                "change": "highlight-faded"
+              }
+            ]
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "t": [
+              3.105,
+              3.519
+            ],
+            "changes": [
+              {
+                "row": "Your controls",
+                "change": "collapsed"
+              }
+            ]
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "t": [
+              3.519,
+              3.852
+            ],
+            "changes": [
+              {
+                "row": "Your controls",
+                "change": "highlight-faded"
+              }
+            ]
+          },
+          {
+            "from": 9,
+            "to": 10,
+            "t": [
+              3.852,
+              4.182
+            ],
+            "changes": [
+              {
+                "row": "Visible to your organization",
+                "change": "expanded"
+              }
+            ]
+          },
+          {
+            "from": 10,
+            "to": 11,
+            "t": [
+              4.182,
+              4.593
+            ],
+            "changes": [
+              {
+                "row": "Visible to your organization",
+                "change": "highlight-faded"
+              }
+            ]
+          },
+          {
+            "from": 11,
+            "to": 12,
+            "t": [
+              4.593,
+              5.004
+            ],
+            "changes": [
+              {
+                "row": "Visible to your organization",
+                "change": "collapsed"
+              }
+            ]
+          },
+          {
+            "from": 12,
+            "to": 13,
+            "t": [
+              5.004,
+              5.25
+            ],
+            "changes": [
+              {
+                "row": "Visible to your organization",
+                "change": "highlight-faded"
+              }
+            ]
+          },
+          {
+            "from": 13,
+            "to": 14,
+            "t": [
+              5.25,
+              5.539
+            ],
+            "changes": [
+              {
+                "row": "Shares info when tasks need it",
+                "change": "expanded"
+              }
+            ]
+          },
+          {
+            "from": 14,
+            "to": 15,
+            "t": [
+              5.539,
+              5.829
+            ],
+            "changes": [
+              {
+                "row": "Shares info when tasks need it",
+                "change": "highlight-faded"
+              }
+            ]
+          },
+          {
+            "from": 15,
+            "to": 16,
+            "t": [
+              5.829,
+              6.199
+            ],
+            "changes": [
+              {
+                "row": "Shares info when tasks need it",
+                "change": "collapsed"
+              }
+            ]
+          },
+          {
+            "from": 16,
+            "to": 17,
+            "t": [
+              6.199,
+              6.695
+            ],
+            "changes": [
+              {
+                "row": "Shares info when tasks need it",
+                "change": "highlight-faded"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "label": "Acts for you, even while you're away",
+            "short": "Some actions always need your OK.",
+            "long": null,
+            "transforms": [],
+            "diff": [],
+            "metrics": {
+              "wordsShort": 6,
+              "wordsLong": null,
+              "ratio": null,
+              "strategy": "short-only"
+            },
+            "contentState": null,
+            "pair": null,
+            "diffOverlay": null
+          },
+          {
+            "label": "Uses your Claude activity",
+            "short": "It reads your chats, projects, and coding sessions, and can act in some of them.",
+            "long": "Claude can read your chats, projects, tasks, code sessions, and files, and act in some of them.",
+            "transforms": [
+              {
+                "tag": "subject-named",
+                "evidence": "It -> Claude"
+              },
+              {
+                "tag": "list-expanded",
+                "evidence": "3 -> 5 items (+tasks, +files)"
+              }
+            ],
+            "diff": [
+              {
+                "op": "removed",
+                "text": "It reads"
+              },
+              {
+                "op": "added",
+                "text": "Claude can read"
+              },
+              {
+                "op": "same",
+                "text": "your chats, projects,"
+              },
+              {
+                "op": "removed",
+                "text": "and coding"
+              },
+              {
+                "op": "added",
+                "text": "tasks, code"
+              },
+              {
+                "op": "same",
+                "text": "sessions, and"
+              },
+              {
+                "op": "removed",
+                "text": "can"
+              },
+              {
+                "op": "added",
+                "text": "files, and"
+              },
+              {
+                "op": "same",
+                "text": "act in some of them."
+              }
+            ],
+            "metrics": {
+              "wordsShort": 15,
+              "wordsLong": 17,
+              "ratio": 1.13,
+              "strategy": "rewrite",
+              "sentencesLong": 1,
+              "keywordRetention": 0.75
+            },
+            "contentState": 1,
+            "pair": "patterns/claude-duet-uses-your-data/pairs/pair_02_uses-your-claude-activity.jpg",
+            "diffOverlay": null
+          },
+          {
+            "label": "Learns how you like to work",
+            "short": "Its help fits your style and priorities.",
+            "long": "In the background, Claude learns how you like to work, such as your style and priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others.",
+            "transforms": [
+              {
+                "tag": "subject-named",
+                "evidence": "Its -> Claude"
+              },
+              {
+                "tag": "mechanism-added",
+                "evidence": "In the background / saves it to memory"
+              },
+              {
+                "tag": "purpose-added",
+                "evidence": "to tailor what it does for you"
+              },
+              {
+                "tag": "example-added",
+                "evidence": "such as your style and priorities"
+              },
+              {
+                "tag": "guardrail-added",
+                "evidence": "It's designed not to guess sensitive things about you or others"
+              },
+              {
+                "tag": "benefit-to-mechanism",
+                "evidence": "\"Its help fits your style and priorities.\" -> how it works"
+              }
+            ],
+            "diff": [
+              {
+                "op": "removed",
+                "text": "Its help fits"
+              },
+              {
+                "op": "added",
+                "text": "In the background, Claude learns how you like to work, such as"
+              },
+              {
+                "op": "same",
+                "text": "your style and"
+              },
+              {
+                "op": "removed",
+                "text": "priorities."
+              },
+              {
+                "op": "added",
+                "text": "priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others."
+              }
+            ],
+            "metrics": {
+              "wordsShort": 7,
+              "wordsLong": 39,
+              "ratio": 5.57,
+              "strategy": "rewrite",
+              "sentencesLong": 2,
+              "keywordRetention": 0.6
+            },
+            "contentState": 3,
+            "pair": "patterns/claude-duet-uses-your-data/pairs/pair_03_learns-how-you-like-to-work.jpg",
+            "diffOverlay": null
+          },
+          {
+            "label": "Shares info when tasks need it",
+            "short": "It can send your info to connectors, device apps, websites, and people.",
+            "long": "To get tasks done, Claude can share your information with connectors, device apps, websites, and people. It's designed to check for sensitive details and ask you before sharing them, but it can miss things.",
+            "transforms": [
+              {
+                "tag": "subject-named",
+                "evidence": "It -> Claude"
+              },
+              {
+                "tag": "purpose-added",
+                "evidence": "To get tasks done"
+              },
+              {
+                "tag": "guardrail-added",
+                "evidence": "It's designed to check for sensitive details and ask you before sharing them"
+              },
+              {
+                "tag": "honest-limit",
+                "evidence": "but it can miss things"
+              },
+              {
+                "tag": "abbreviation-expanded",
+                "evidence": "info -> information"
+              }
+            ],
+            "diff": [
+              {
+                "op": "removed",
+                "text": "It"
+              },
+              {
+                "op": "added",
+                "text": "To get tasks done, Claude"
+              },
+              {
+                "op": "same",
+                "text": "can"
+              },
+              {
+                "op": "removed",
+                "text": "send"
+              },
+              {
+                "op": "added",
+                "text": "share"
+              },
+              {
+                "op": "same",
+                "text": "your"
+              },
+              {
+                "op": "removed",
+                "text": "info to"
+              },
+              {
+                "op": "added",
+                "text": "information with"
+              },
+              {
+                "op": "same",
+                "text": "connectors, device apps, websites, and people."
+              },
+              {
+                "op": "added",
+                "text": "It's designed to check for sensitive details and ask you before sharing them, but it can miss things."
+              }
+            ],
+            "metrics": {
+              "wordsShort": 12,
+              "wordsLong": 34,
+              "ratio": 2.83,
+              "strategy": "rewrite",
+              "sentencesLong": 2,
+              "keywordRetention": 0.88
+            },
+            "contentState": 6,
+            "pair": "patterns/claude-duet-uses-your-data/pairs/pair_04_shares-info-when-tasks-need.jpg",
+            "diffOverlay": null
+          },
+          {
+            "label": "Visible to your organization",
+            "short": "Owners can read Claude's notes and may see your other Claude Duet data.",
+            "long": "Your organization's owners can read, change, and delete Claude's notes, and may see your other Claude Duet data.",
+            "transforms": [
+              {
+                "tag": "actor-specified",
+                "evidence": "Owners -> Your organization's owners"
+              },
+              {
+                "tag": "verbs-escalated",
+                "evidence": "read, see -> +change, +delete"
+              }
+            ],
+            "diff": [
+              {
+                "op": "removed",
+                "text": "Owners"
+              },
+              {
+                "op": "added",
+                "text": "Your organization's owners"
+              },
+              {
+                "op": "same",
+                "text": "can"
+              },
+              {
+                "op": "removed",
+                "text": "read"
+              },
+              {
+                "op": "added",
+                "text": "read, change, and delete"
+              },
+              {
+                "op": "same",
+                "text": "Claude's"
+              },
+              {
+                "op": "removed",
+                "text": "notes"
+              },
+              {
+                "op": "added",
+                "text": "notes,"
+              },
+              {
+                "op": "same",
+                "text": "and may see your other Claude Duet data."
+              }
+            ],
+            "metrics": {
+              "wordsShort": 13,
+              "wordsLong": 18,
+              "ratio": 1.38,
+              "strategy": "rewrite",
+              "sentencesLong": 1,
+              "keywordRetention": 1.0
+            },
+            "contentState": 5,
+            "pair": "patterns/claude-duet-uses-your-data/pairs/pair_05_visible-to-your-organization.jpg",
+            "diffOverlay": null
+          },
+          {
+            "label": "Your controls",
+            "short": "Pause scheduled tasks or disconnect most connectors in Settings.",
+            "long": "Pause scheduled tasks or disconnect most connectors in Settings (this disconnects them in Claude too).",
+            "transforms": [
+              {
+                "tag": "side-effect-disclosed",
+                "evidence": "(this disconnects them in Claude too)"
+              },
+              {
+                "tag": "cross-product-side-effect",
+                "evidence": "(this disconnects them in Claude too)"
+              }
+            ],
+            "diff": [
+              {
+                "op": "same",
+                "text": "Pause scheduled tasks or disconnect most connectors in"
+              },
+              {
+                "op": "removed",
+                "text": "Settings."
+              },
+              {
+                "op": "added",
+                "text": "Settings (this disconnects them in Claude too)."
+              }
+            ],
+            "metrics": {
+              "wordsShort": 9,
+              "wordsLong": 15,
+              "ratio": 1.67,
+              "strategy": "append",
+              "sentencesLong": 1,
+              "keywordRetention": 1.0
+            },
+            "contentState": 4,
+            "pair": "patterns/claude-duet-uses-your-data/pairs/pair_06_your-controls.jpg",
+            "diffOverlay": null
+          }
+        ],
+        "copyPairs": [
+          {
+            "label": "Uses your Claude activity",
+            "short": "It reads your chats, projects, and coding sessions, and can act in some of them.",
+            "long": "Claude can read your chats, projects, tasks, code sessions, and files, and act in some of them.",
+            "transforms": [
+              "subject-named",
+              "list-expanded"
+            ]
+          },
+          {
+            "label": "Learns how you like to work",
+            "short": "Its help fits your style and priorities.",
+            "long": "In the background, Claude learns how you like to work, such as your style and priorities, and saves it to memory to tailor what it does for you. It's designed not to guess sensitive things about you or others.",
+            "transforms": [
+              "subject-named",
+              "mechanism-added",
+              "purpose-added",
+              "example-added",
+              "guardrail-added",
+              "benefit-to-mechanism"
+            ]
+          },
+          {
+            "label": "Shares info when tasks need it",
+            "short": "It can send your info to connectors, device apps, websites, and people.",
+            "long": "To get tasks done, Claude can share your information with connectors, device apps, websites, and people. It's designed to check for sensitive details and ask you before sharing them, but it can miss things.",
+            "transforms": [
+              "subject-named",
+              "purpose-added",
+              "guardrail-added",
+              "honest-limit",
+              "abbreviation-expanded"
+            ]
+          },
+          {
+            "label": "Visible to your organization",
+            "short": "Owners can read Claude's notes and may see your other Claude Duet data.",
+            "long": "Your organization's owners can read, change, and delete Claude's notes, and may see your other Claude Duet data.",
+            "transforms": [
+              "actor-specified",
+              "verbs-escalated"
+            ]
+          },
+          {
+            "label": "Your controls",
+            "short": "Pause scheduled tasks or disconnect most connectors in Settings.",
+            "long": "Pause scheduled tasks or disconnect most connectors in Settings (this disconnects them in Claude too).",
+            "transforms": [
+              "side-effect-disclosed",
+              "cross-product-side-effect"
+            ]
+          }
+        ],
+        "uncapturedRows": [
+          "Acts for you, even while you're away"
+        ],
+        "transformCounts": {
+          "subject-named": 3,
+          "list-expanded": 1,
+          "mechanism-added": 1,
+          "purpose-added": 2,
+          "example-added": 1,
+          "guardrail-added": 2,
+          "benefit-to-mechanism": 1,
+          "honest-limit": 1,
+          "abbreviation-expanded": 1,
+          "actor-specified": 1,
+          "verbs-escalated": 1,
+          "side-effect-disclosed": 1,
+          "cross-product-side-effect": 1
+        },
+        "titleStyle": {
+          "count": 6,
+          "verbLed": [
+            "Acts for you, even while you're away",
+            "Uses your Claude activity",
+            "Learns how you like to work",
+            "Shares info when tasks need it"
+          ],
+          "wordsMin": 2,
+          "wordsMax": 7
+        },
+        "interactionRules": [
+          {
+            "rule": "Single-open accordion: opening a row closes the previous one; at most one row is open.",
+            "evidence": "max open rows = 1 across 13 visual states, 9 toggles"
+          },
+          {
+            "rule": "The open row replaces its one-line summary with the long copy in place (the summary is rewritten, not appended to).",
+            "evidence": "4 rewrite / 1 append across 5 expanded rows"
+          },
+          {
+            "rule": "Rows below the open row slide down to make room; nothing overlays the list.",
+            "evidence": "row titles below the toggled row change y on every expand/collapse"
+          },
+          {
+            "rule": "Heading, subheading and the primary CTA stay pinned; only the list region changes height.",
+            "evidence": "CTA y fixed: True, first row y fixed: True"
+          },
+          {
+            "rule": "The trailing chevron flips (down to up) on the open row.",
+            "evidence": "chevron crop matches the vertically flipped collapsed chevron in 5/5 pairs"
+          },
+          {
+            "rule": "Tap feedback: the tapped row gets a lighter, raised surface that fades shortly after the toggle settles.",
+            "evidence": "surface lift seen in 7 visual states; fade observed 7x, ~0.36s after the toggle"
+          },
+          {
+            "rule": "Expanded copy is allowed to be several times longer; the row grows to fit it with no inner scrolling.",
+            "evidence": "mean row height x1.55; body lines 1-2 -> 3-5"
+          },
+          {
+            "rule": "When a tall row opens, the list runs under a fade above the pinned CTA instead of pushing the CTA off screen.",
+            "evidence": "bottom row clipped in visual state(s) [3]"
+          },
+          {
+            "rule": "Motion: 186ms expand / 165ms collapse with ease-in-out easing (cubic-bezier(0.42, 0.0, 0.58, 1.0)); copy uses slide-reveal, chevron uses instant-flip.",
+            "evidence": "9 transitions measured @ 24.3fps; max overshoot 0.0%"
+          }
+        ],
+        "copyRules": [
+          {
+            "tag": "subject-named",
+            "rule": "Short copy can lean on 'It'; the long copy names who acts.",
+            "examples": [
+              {
+                "row": "Uses your Claude activity",
+                "evidence": "It -> Claude"
+              },
+              {
+                "row": "Learns how you like to work",
+                "evidence": "Its -> Claude"
+              },
+              {
+                "row": "Shares info when tasks need it",
+                "evidence": "It -> Claude"
+              }
+            ],
+            "count": 3
+          },
+          {
+            "tag": "actor-specified",
+            "rule": "Make the actor exact in the long copy: say whose owners, which team.",
+            "examples": [
+              {
+                "row": "Visible to your organization",
+                "evidence": "Owners -> Your organization's owners"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "list-expanded",
+            "rule": "Short copy lists the headline items; the long copy lists all of them.",
+            "examples": [
+              {
+                "row": "Uses your Claude activity",
+                "evidence": "3 -> 5 items (+tasks, +files)"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "verbs-escalated",
+            "rule": "Short copy names the mildest power; the long copy names every power, including the destructive ones.",
+            "examples": [
+              {
+                "row": "Visible to your organization",
+                "evidence": "read, see -> +change, +delete"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "mechanism-added",
+            "rule": "Say how it works and where data goes (in the background, saved to memory).",
+            "examples": [
+              {
+                "row": "Learns how you like to work",
+                "evidence": "In the background / saves it to memory"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "benefit-to-mechanism",
+            "rule": "Lead collapsed copy with the benefit; let the expanded copy carry the mechanism.",
+            "examples": [
+              {
+                "row": "Learns how you like to work",
+                "evidence": "\"Its help fits your style and priorities.\" -> how it works"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "purpose-added",
+            "rule": "State the purpose up front ('To get tasks done, ...') so the access feels earned.",
+            "examples": [
+              {
+                "row": "Learns how you like to work",
+                "evidence": "to tailor what it does for you"
+              },
+              {
+                "row": "Shares info when tasks need it",
+                "evidence": "To get tasks done"
+              }
+            ],
+            "count": 2
+          },
+          {
+            "tag": "example-added",
+            "rule": "Ground abstract nouns with 'such as ...'.",
+            "examples": [
+              {
+                "row": "Learns how you like to work",
+                "evidence": "such as your style and priorities"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "guardrail-added",
+            "rule": "Name the safeguard in its own sentence ('It's designed not to ...').",
+            "examples": [
+              {
+                "row": "Learns how you like to work",
+                "evidence": "It's designed not to guess sensitive things about you or others"
+              },
+              {
+                "row": "Shares info when tasks need it",
+                "evidence": "It's designed to check for sensitive details and ask you before sharing them"
+              }
+            ],
+            "count": 2
+          },
+          {
+            "tag": "honest-limit",
+            "rule": "Admit the limit right after the safeguard ('..., but it can miss things').",
+            "examples": [
+              {
+                "row": "Shares info when tasks need it",
+                "evidence": "but it can miss things"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "side-effect-disclosed",
+            "rule": "Disclose side effects at the end of the sentence, in parentheses.",
+            "examples": [
+              {
+                "row": "Your controls",
+                "evidence": "(this disconnects them in Claude too)"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "cross-product-side-effect",
+            "rule": "If the action also changes another product, say so ('... in Claude too').",
+            "examples": [
+              {
+                "row": "Your controls",
+                "evidence": "(this disconnects them in Claude too)"
+              }
+            ],
+            "count": 1
+          },
+          {
+            "tag": "abbreviation-expanded",
+            "rule": "Collapsed copy may abbreviate; expanded copy uses the full, formal word.",
+            "examples": [
+              {
+                "row": "Shares info when tasks need it",
+                "evidence": "info -> information"
+              }
+            ],
+            "count": 1
+          }
+        ],
+        "motion": {
+          "effectiveFps": 24.3,
+          "transitionCount": 9,
+          "summary": {
+            "medianDurationMs": 166,
+            "expandDurationMs": 186,
+            "collapseDurationMs": 165,
+            "glowFadeMs": 288,
+            "dominantEasing": "ease-in-out",
+            "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+            "maxOvershootPct": 0.0,
+            "copyTransition": "slide-reveal",
+            "chevronMotion": "instant-flip",
+            "reflowStyle": "continuous-slide"
+          },
+          "cssTokens": {
+            "--dur": "186ms",
+            "--dur-collapse": "165ms",
+            "--ease": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+            "--glow": "288ms"
+          },
+          "transitions": [
+            {
+              "from": 1,
+              "to": 2,
+              "row": "Uses your Claude activity",
+              "kind": "collapsed",
+              "fromT": 0.342,
+              "toT": 0.507,
+              "durationMs": 165,
+              "frameCount": 5,
+              "easing": "ease-in-out",
+              "easingModel": "ease-in-out",
+              "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+              "fitR2": 0.825,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.37,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "smooth-rotate",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.248,
+                  "p": 0.202
+                },
+                {
+                  "t": 0.497,
+                  "p": 0.869
+                },
+                {
+                  "t": 0.745,
+                  "p": 0.959
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 17.0,
+                "onsetMs": 82,
+                "fadeMs": 287
+              }
+            },
+            {
+              "from": 2,
+              "to": 3,
+              "row": "Learns how you like to work",
+              "kind": "expanded",
+              "fromT": 1.0,
+              "toT": 1.207,
+              "durationMs": 207,
+              "frameCount": 6,
+              "easing": "linear",
+              "easingModel": "linear",
+              "cssBezier": "linear",
+              "fitR2": 0.787,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.1,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "smooth-rotate",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.203,
+                  "p": 0.397
+                },
+                {
+                  "t": 0.401,
+                  "p": 0.584
+                },
+                {
+                  "t": 0.604,
+                  "p": 0.856
+                },
+                {
+                  "t": 0.802,
+                  "p": 0.962
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 16.8,
+                "onsetMs": 125,
+                "fadeMs": 329
+              }
+            },
+            {
+              "from": 3,
+              "to": 4,
+              "row": "Learns how you like to work",
+              "kind": "collapsed",
+              "fromT": 1.825,
+              "toT": 2.031,
+              "durationMs": 206,
+              "frameCount": 6,
+              "easing": "linear",
+              "easingModel": "linear",
+              "cssBezier": "linear",
+              "fitR2": 0.769,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.1,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "smooth-rotate",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.199,
+                  "p": 0.447
+                },
+                {
+                  "t": 0.403,
+                  "p": 0.679
+                },
+                {
+                  "t": 0.597,
+                  "p": 0.637
+                },
+                {
+                  "t": 0.801,
+                  "p": 0.871
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 16.2,
+                "onsetMs": 123,
+                "fadeMs": 334
+              }
+            },
+            {
+              "from": 5,
+              "to": 6,
+              "row": "Your controls",
+              "kind": "expanded",
+              "fromT": 2.446,
+              "toT": 2.57,
+              "durationMs": 124,
+              "frameCount": 4,
+              "easing": "ease-in-out",
+              "easingModel": "ease-in-out",
+              "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+              "fitR2": 0.948,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.5,
+              "copyTransition": "instant-swap",
+              "chevronMotion": "instant-flip",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.331,
+                  "p": 0.105
+                },
+                {
+                  "t": 0.661,
+                  "p": 0.929
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 19.4,
+                "onsetMs": 124,
+                "fadeMs": 329
+              }
+            },
+            {
+              "from": 7,
+              "to": 8,
+              "row": "Your controls",
+              "kind": "collapsed",
+              "fromT": 3.272,
+              "toT": 3.395,
+              "durationMs": 123,
+              "frameCount": 4,
+              "easing": "ease-in",
+              "easingModel": "ease-in",
+              "cssBezier": "cubic-bezier(0.42, 0.0, 1.0, 1.0)",
+              "fitR2": 0.981,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.5,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "instant-flip",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.333,
+                  "p": 0.076
+                },
+                {
+                  "t": 0.667,
+                  "p": 0.592
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 17.0,
+                "onsetMs": 123,
+                "fadeMs": 333
+              }
+            },
+            {
+              "from": 9,
+              "to": 10,
+              "row": "Visible to your organization",
+              "kind": "expanded",
+              "fromT": 3.934,
+              "toT": 4.1,
+              "durationMs": 166,
+              "frameCount": 5,
+              "easing": "ease-in-out",
+              "easingModel": "ease-in-out",
+              "cssBezier": "cubic-bezier(0.42, 0.0, 0.58, 1.0)",
+              "fitR2": 0.992,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.63,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "instant-flip",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.247,
+                  "p": 0.107
+                },
+                {
+                  "t": 0.5,
+                  "p": 0.522
+                },
+                {
+                  "t": 0.753,
+                  "p": 0.95
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 18.8,
+                "onsetMs": 125,
+                "fadeMs": 369
+              }
+            },
+            {
+              "from": 11,
+              "to": 12,
+              "row": "Visible to your organization",
+              "kind": "collapsed",
+              "fromT": 4.757,
+              "toT": 4.921,
+              "durationMs": 164,
+              "frameCount": 5,
+              "easing": "linear",
+              "easingModel": "linear",
+              "cssBezier": "linear",
+              "fitR2": 0.856,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.12,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "instant-flip",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.25,
+                  "p": 0.375
+                },
+                {
+                  "t": 0.5,
+                  "p": 0.671
+                },
+                {
+                  "t": 0.75,
+                  "p": 0.996
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 15.9,
+                "onsetMs": 123,
+                "fadeMs": 288
+              }
+            },
+            {
+              "from": 13,
+              "to": 14,
+              "row": "Shares info when tasks need it",
+              "kind": "expanded",
+              "fromT": 5.25,
+              "toT": 5.455,
+              "durationMs": 205,
+              "frameCount": 6,
+              "easing": "linear",
+              "easingModel": "linear",
+              "cssBezier": "linear",
+              "fitR2": 0.91,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.7,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "instant-flip",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.2,
+                  "p": 0.328
+                },
+                {
+                  "t": 0.4,
+                  "p": 0.562
+                },
+                {
+                  "t": 0.6,
+                  "p": 0.559
+                },
+                {
+                  "t": 0.8,
+                  "p": 0.937
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 17.1,
+                "onsetMs": 164,
+                "fadeMs": 332
+              }
+            },
+            {
+              "from": 15,
+              "to": 16,
+              "row": "Shares info when tasks need it",
+              "kind": "collapsed",
+              "fromT": 5.911,
+              "toT": 6.117,
+              "durationMs": 206,
+              "frameCount": 6,
+              "easing": "linear",
+              "easingModel": "linear",
+              "cssBezier": "linear",
+              "fitR2": 0.867,
+              "overshootPct": 0.0,
+              "peakVelocityAt": 0.1,
+              "copyTransition": "slide-reveal",
+              "chevronMotion": "smooth-rotate",
+              "reflowStyle": "continuous-slide",
+              "sparkline": [
+                {
+                  "t": 0.0,
+                  "p": 0.0
+                },
+                {
+                  "t": 0.199,
+                  "p": 0.373
+                },
+                {
+                  "t": 0.398,
+                  "p": 0.572
+                },
+                {
+                  "t": 0.597,
+                  "p": 0.691
+                },
+                {
+                  "t": 0.801,
+                  "p": 0.959
+                },
+                {
+                  "t": 1.0,
+                  "p": 1.0
+                }
+              ],
+              "pressGlow": {
+                "detected": true,
+                "peakLift": 16.5,
+                "onsetMs": 123,
+                "fadeMs": 291
+              }
+            }
+          ]
+        },
+        "observations": {
+          "maxOpenRows": 1,
+          "rowsEverOpened": 5,
+          "rowsNeverOpened": [
+            "Acts for you, even while you're away"
+          ],
+          "ctaFixed": true,
+          "firstRowFixed": true,
+          "rowsBelowShiftOnToggle": true,
+          "clippedRowStates": [
+            3
+          ],
+          "highlightStates": [
+            4,
+            5,
+            7,
+            8,
+            10,
+            11,
+            13
+          ],
+          "chevronFlippedAll": true,
+          "meanHeightGrowth": 1.55,
+          "togglesObserved": 9
+        },
+        "assets": {
+          "contactSheet": "patterns/claude-duet-uses-your-data/contact_sheet.jpg",
+          "keyframeSheet": "patterns/claude-duet-uses-your-data/keyframes_sheet.jpg",
+          "pairs": [
+            "patterns/claude-duet-uses-your-data/pairs/pair_02_uses-your-claude-activity.jpg",
+            "patterns/claude-duet-uses-your-data/pairs/pair_03_learns-how-you-like-to-work.jpg",
+            "patterns/claude-duet-uses-your-data/pairs/pair_04_shares-info-when-tasks-need.jpg",
+            "patterns/claude-duet-uses-your-data/pairs/pair_05_visible-to-your-organization.jpg",
+            "patterns/claude-duet-uses-your-data/pairs/pair_06_your-controls.jpg"
+          ],
+          "diffs": [
+            "patterns/claude-duet-uses-your-data/diffs/diff_02_uses-your-claude-activity.png",
+            "patterns/claude-duet-uses-your-data/diffs/diff_03_learns-how-you-like-to-work.png",
+            "patterns/claude-duet-uses-your-data/diffs/diff_04_shares-info-when-tasks-need.png",
+            "patterns/claude-duet-uses-your-data/diffs/diff_05_visible-to-your-organization.png",
+            "patterns/claude-duet-uses-your-data/diffs/diff_06_your-controls.png"
+          ],
+          "copyRules": "patterns/claude-duet-uses-your-data/copy-rules.md",
+          "teardown": "patterns/claude-duet-uses-your-data/teardown.md",
+          "specimen": "patterns/claude-duet-uses-your-data/specimen.html"
+        },
+        "transformVocabulary": {
+          "subject-named": "a pronoun subject ('It', 'Its') becomes the named actor",
+          "actor-specified": "a vague actor becomes precise",
+          "list-expanded": "an enumerated list gains items",
+          "verbs-escalated": "the long copy lists more (or stronger) powers",
+          "mechanism-added": "the long copy explains how/where it happens",
+          "benefit-to-mechanism": "short states the benefit, long explains the mechanism",
+          "purpose-added": "the long copy states why",
+          "example-added": "the long copy grounds an abstraction with an example",
+          "guardrail-added": "the long copy names a safeguard",
+          "honest-limit": "the long copy admits the safeguard can fail",
+          "side-effect-disclosed": "the long copy adds a consequence, often in parentheses",
+          "cross-product-side-effect": "the side effect reaches another product/surface",
+          "qualifier-added": "the long copy adds a hedge (some, may, most)",
+          "abbreviation-expanded": "an informal short form becomes the full word ('info' -> 'information')",
+          "unchanged": "copy is identical in both states"
+        }
+      }
+    },
+    {
+      "id": "atelo-interior-gallery",
+      "file": "atelo-interior-gallery.webp",
+      "title": "ATELO - Interior Gallery",
+      "collection": "monumental-editorial",
+      "family": "warm architectural editorial",
+      "vocabulary": [
+        "staggered five-image gallery",
+        "enlarged central photograph",
+        "faded peripheral images",
+        "cream ground and bronze accent",
+        "oversized offset sans headline",
+        "asymmetric whitespace",
+        "underlined case-study link"
+      ],
+      "note": "Make the image strip the portfolio preview, then let a giant staggered headline anchor the lower half. The central image has visual priority; a screenshot alone does not establish carousel behavior.",
+      "added": "2026-09-08",
+      "imageRecipe": "architectural editorial photograph of [SUBJECT: a contemporary interior with warm timber cabinetry and pale stone], soft daylight, restrained cream and walnut palette, realistic material detail, straight verticals, no text or graphics",
+      "heroUsage": "five separate interior images across the upper page with a larger central frame; use code for opacity differences, image sizing, bronze details, and oversized lower headline"
+    },
+    {
+      "id": "zuno-orange-workspace",
+      "file": "zuno-orange-workspace.webp",
+      "title": "Zuno - Orange Workspace",
+      "collection": "product-led-minimalism",
+      "family": "white SaaS x orange product frame",
+      "vocabulary": [
+        "centered two-line sans headline",
+        "orange corner-mark buttons",
+        "generous white space",
+        "dashboard as hero proof",
+        "peach gradient image frame",
+        "rounded application window",
+        "lightweight sidebar and metrics"
+      ],
+      "note": "Use one large product view to substantiate a short promise; the warm surround highlights the dashboard while the page itself stays white.",
+      "added": "2026-09-08",
+      "imageRecipe": "soft peach and orange atmospheric texture with a subtle fine grain and brighter center, used behind [SUBJECT: a workspace dashboard], no interface, no text, no logos",
+      "heroUsage": "center headline and paired CTAs above a wide dashboard built in code or supplied as a real screenshot; place only the warm texture behind the dashboard frame"
+    },
+    {
+      "id": "royal-gambit-chess",
+      "file": "royal-gambit-chess.webp",
+      "title": "Royal Gambit - Chess Still Life",
+      "collection": "cinematic-still-life",
+      "family": "dark luxury x chess editorial",
+      "vocabulary": [
+        "low-key teal-black photography",
+        "wood and ivory chess pieces",
+        "oversized white serif headline",
+        "subject clustered on right",
+        "outline and solid rectangular CTAs",
+        "foreground perspective",
+        "serif statistics with thin dividers"
+      ],
+      "note": "Treat the product still life as the entire stage, holding the left half in darkness for copy. Material contrast creates the premium character.",
+      "added": "2026-09-08",
+      "imageRecipe": "low-key studio still life of [SUBJECT: wooden and ivory chess pieces on a dark chessboard], pieces clustered on the right including one fallen piece, dramatic soft side light, deep teal-black background, shallow depth of field, tactile wood grain, left half mostly dark negative space, no text",
+      "heroUsage": "full-bleed background with white serif heading and paired CTAs on the left; reserve a quiet lower-right band for statistics rendered in HTML"
+    },
+    {
+      "id": "sakura-studio-art-gallery",
+      "file": "sakura-studio-art-gallery.webp",
+      "title": "Sakura Studio - Art Gallery",
+      "collection": "monumental-editorial",
+      "family": "oversized editorial x illustrated gallery",
+      "vocabulary": [
+        "massive staggered black headline",
+        "three colorful artwork panels",
+        "pink accent CTA",
+        "vertical statistics rail",
+        "extreme white space",
+        "asymmetric content blocks",
+        "small gallery metadata"
+      ],
+      "note": "Separate the colorful art strip from the giant headline with an unusually large white interval. The image treatment is storybook, while the page structure is monumental editorial.",
+      "added": "2026-09-08",
+      "imageRecipe": "painterly animation-background illustration of [SUBJECT: a Japanese canal town in cherry-blossom season], pastel pink trees, turquoise water, delicate architecture, cohesive soft daylight, gallery-quality square composition, no text; create separate companion scenes with the same painting treatment",
+      "heroUsage": "three square illustrations in a row at upper-right, statistics rail at far left, and a large staggered two-line headline across the bottom; all typography and statistics remain in code"
+    },
+    {
+      "id": "synthos-ai-workspace",
+      "file": "synthos-ai-workspace.webp",
+      "title": "Synthos - AI Workspace",
+      "collection": "product-led-minimalism",
+      "family": "split editorial x luminous product panels",
+      "vocabulary": [
+        "split headline and supporting copy",
+        "white page ground",
+        "black primary buttons",
+        "rounded luminous image stage",
+        "three connected UI panels",
+        "purple-to-peach light ribbons",
+        "dark center analytics card"
+      ],
+      "note": "Use the broad lower stage to explain a three-part product workflow. Purple and peach are intentional in this reference; preserve that choice when explicitly matching it even though the vault's general never-list discourages purple gradients.",
+      "added": "2026-09-08",
+      "imageRecipe": "abstract flowing light ribbons and fine particles behind [SUBJECT: three workspace panels], muted violet on the left transitioning to soft peach on the right, gentle luminous depth, low-detail central zones, no interface, text, charts, or logos",
+      "heroUsage": "headline left and explanation with CTAs right above a wide rounded artwork panel; build three contrasting product cards and their connecting arrows separately in code"
+    },
+    {
+      "id": "ambientica-shaping-spaces",
+      "file": "ambientica-shaping-spaces.webp",
+      "title": "AMBIENTICA - Shaping Spaces",
+      "collection": "monumental-editorial",
+      "family": "architectural minimalism x monumental type",
+      "vocabulary": [
+        "oversized staggered sans headline",
+        "single inset interior photograph",
+        "white gallery ground",
+        "extreme negative space",
+        "small location metadata",
+        "asymmetric grid",
+        "wide rectangular consultation CTA"
+      ],
+      "note": "Let the photograph occupy a deliberate opening beside the headline instead of making it a background. Large type carries the identity; the warm interior provides the only substantial color.",
+      "added": "2026-09-08",
+      "imageRecipe": "editorial photograph of [SUBJECT: a contemporary living room with sculptural cream seating, copper pendant lights and warm recessed lighting], natural materials, warm neutral palette, soft daylight, straight architectural perspective, no text",
+      "heroUsage": "single rectangular interior image upper-right next to the first oversized headline line; second line offset right below; small supporting copy and a wide black CTA at lower-left"
+    },
+    {
+      "id": "stardust-pixel-light",
+      "file": "stardust-pixel-light.webp",
+      "title": "Stardust - Pixel Light",
+      "collection": "luminous-futurism",
+      "family": "pixel optics x dark technology",
+      "vocabulary": [
+        "diagonal orange and blue light trails",
+        "visible square pixel texture",
+        "near-black full-bleed background",
+        "large bitmap-style headline",
+        "lower-left copy stack",
+        "outlined floating case-study card",
+        "thin rectangular CTA borders"
+      ],
+      "note": "Make the pixel treatment consistent across the image and display type. Place the case-study card in a quieter upper-right area of the sweeping light field.",
+      "added": "2026-09-08",
+      "imageRecipe": "abstract long-exposure light trails suggesting [SUBJECT: energy moving through a network], bright amber-orange diagonals and cool blue streaks on a near-black ground, visible fine square pixel-grid texture, luminous bloom, quieter lower-left zone for type and upper-right zone for a card, no text or UI",
+      "heroUsage": "full-bleed pixel-textured artwork; set headline and copy lower-left and one compact case-study card upper-right in HTML; keep border and type rendering crisp"
+    },
+    {
+      "id": "drone-mapping-os",
+      "file": "drone-mapping-os.webp",
+      "title": "DRONE - Mapping OS",
+      "collection": "technical-systems",
+      "family": "dark geospatial x instrument display",
+      "vocabulary": [
+        "huge white sans title",
+        "dark olive dot grid",
+        "orange coordinate crosshairs",
+        "thermal-style scene fragment",
+        "thin map contour outline",
+        "monospace telemetry",
+        "vertical measurement ruler"
+      ],
+      "note": "Use the map, photograph, and instrument marks as a single visual field. This is a design reference; its geographic and sensor labels are sample content.",
+      "added": "2026-09-08",
+      "imageRecipe": "stylized thermal-camera image of [SUBJECT: a vehicle and standing figure in a dark landscape], near-black olive shadows with bright white heat silhouettes and subtle sensor grain, subject concentrated lower-left, no measurements, map labels, grids, or text",
+      "heroUsage": "huge heading across top; thermal artwork lower-left, vector map contour through center-right, and compact explanation lower-right; implement grid, rulers, coordinates and crosshairs in SVG or CSS"
+    },
+    {
+      "id": "drone-thermal-specimen",
+      "file": "drone-thermal-specimen.webp",
+      "title": "DRONE - Thermal Specimen",
+      "collection": "technical-systems",
+      "family": "technical editorial x grayscale specimen",
+      "vocabulary": [
+        "oversized parenthesized headline",
+        "left specification rail",
+        "grayscale thermal landscape",
+        "monospace annotation labels",
+        "right vertical legend",
+        "cropped giant product identifier",
+        "single safety-orange CTA"
+      ],
+      "note": "Frame a large sensor-style visual with editorial specification rails. Preserve the hierarchy and measurement vocabulary without treating the mockup specifications as verified facts.",
+      "added": "2026-09-08",
+      "imageRecipe": "grayscale infrared-style visualization of [SUBJECT: a rugged desert valley with a few distant bright silhouettes], dark rocky terrain, high-contrast white thermal signatures, subtle camera grain, elevated wide view, no brackets, captions, measurements, or interface",
+      "heroUsage": "large central landscape panel between a pale specification sidebar and narrow right legend; headline above and cropped product identifier below; create all labels and markers in code"
+    },
+    {
+      "id": "rooted-textile-landscape",
+      "file": "rooted-textile-landscape.webp",
+      "title": "ROOTED - Textile Landscape",
+      "collection": "print-tech-paper",
+      "family": "tactile eco editorial x canvas texture",
+      "vocabulary": [
+        "split headline and mission copy",
+        "olive clipped-corner CTA",
+        "muted partner-logo row",
+        "ochre mountain landscape",
+        "visible woven-canvas texture",
+        "clipped image corner",
+        "clean white editorial ground"
+      ],
+      "note": "Give environmental imagery a tangible fabric surface, then echo the artwork's clipped corner in the CTA. Closest to Print-Tech Paper through its tactile reproduction treatment.",
+      "added": "2026-09-08",
+      "imageRecipe": "landscape of [SUBJECT: a mountain ridge above dense forest] reproduced on coarse woven natural canvas, visible linen weave across sky and terrain, ochre sunlight and deep olive forest, warm muted earth palette, wide composition, no words or logos",
+      "heroUsage": "wide landscape panel below a split headline-and-copy row and muted partner strip; clip the bottom-right corner with CSS to echo the CTA geometry"
+    },
+    {
+      "id": "sakura-cosmic-tree",
+      "file": "sakura-cosmic-tree.webp",
+      "title": "SAKURA - Cosmic Tree",
+      "collection": "luminous-futurism",
+      "family": "romantic serif x cosmic botanical",
+      "vocabulary": [
+        "luminous pink blossom tree",
+        "blue and peach energy trails",
+        "black image stage on white page",
+        "serif navigation and display",
+        "pink headline accent",
+        "corner-bracket CTA",
+        "image-first editorial hierarchy"
+      ],
+      "note": "Pair a maximal luminous botanical image with a restrained white editorial frame. The headline appears below the artwork, so the generated image needs no embedded headline.",
+      "added": "2026-09-08",
+      "imageRecipe": "cinematic fantasy artwork of [SUBJECT: a flowering cherry tree rooted on a small rock], pink luminous blossoms and drifting petals, blue and peach light filaments crossing deep navy space, intricate bark, centered composition, no words, labels, or interface",
+      "heroUsage": "large inset wide image directly below the navigation; serif headline below-left and supporting copy with a bracketed CTA below-right; pink accents stay in HTML and CSS"
+    },
+    {
+      "id": "bloomy-paris-builder",
+      "file": "bloomy-paris-builder.webp",
+      "title": "Bloomy.ai - Illustrated Paris",
+      "collection": "illustrated-storybook",
+      "family": "pastel storybook x prompt interface",
+      "vocabulary": [
+        "pastel illustrated cityscape",
+        "cherry blossoms and turquoise river",
+        "open pale sky for copy",
+        "centered serif headline",
+        "translucent prompt composer",
+        "pill navigation bar",
+        "lavender accent typography"
+      ],
+      "note": "Let an illustrated city establish the setting while a real prompt composer floats in its open sky. The specific pastel palette is intentional for this reference.",
+      "added": "2026-09-08",
+      "imageRecipe": "pastel animation-background painting of [SUBJECT: Paris along the Seine with bridges and the Eiffel Tower], cherry blossoms framing the left edge, turquoise river, lavender and powder-blue buildings, soft cream sky covering the upper half, dreamy spring daylight, no words or interface",
+      "heroUsage": "full-bleed city illustration anchors the bottom and edges; centered headline and a real translucent input panel sit in the calm upper-middle sky; keep navigation and all controls in code"
+    },
+    {
+      "id": "nebula-luminous-flower",
+      "file": "nebula-luminous-flower.webp",
+      "title": "NEBULA - Luminous Flower",
+      "collection": "luminous-futurism",
+      "family": "dark cosmic botanical x editorial type",
+      "vocabulary": [
+        "iridescent flower on right",
+        "blue and amber light filaments",
+        "deep navy negative space",
+        "lower-left oversized heading",
+        "cyan italic serif accent",
+        "corner-mark outline CTA",
+        "full-bleed luminous artwork"
+      ],
+      "note": "Use one recognizable organic subject to give abstract light trails a focal point. Reserve the dark lower-left region for the entire copy stack.",
+      "added": "2026-09-08",
+      "imageRecipe": "cinematic close view of [SUBJECT: one iridescent flower on a slender stem], translucent metallic petals glowing warm amber at the center, blue and peach light filaments crossing a deep navy void, flower on right, left and lower-left dark and quiet for text, no words or interface",
+      "heroUsage": "full-bleed image with the flower right; supporting copy above the large lower-left headline; navigation and corner-mark CTA overlay the dark top edge"
+    },
+    {
+      "id": "root-soil-golden-fields",
+      "file": "root-soil-golden-fields.webp",
+      "title": "ROOT&SOIL - Golden Fields",
+      "collection": "vast-quiet-cinematic",
+      "family": "warm pastoral x centered landing page",
+      "vocabulary": [
+        "golden rolling grassland",
+        "low horizon and pale peach sky",
+        "centered black sans headline",
+        "terracotta text accent",
+        "corner-bracket CTAs",
+        "autumn trees as scale markers",
+        "partner marks over foreground"
+      ],
+      "note": "Use the sky as the page background so the landscape flows into the copy without a visible image boundary. Warm pastoral variation of the cinematic collection.",
+      "added": "2026-09-08",
+      "imageRecipe": "wide cinematic photograph of [SUBJECT: rolling golden grassland with scattered autumn trees], terracotta foliage and amber grasses, soft hazy peach sky covering the upper half, warm low-angle sunlight, gentle layered hills and quiet center sky, no text or logos",
+      "heroUsage": "full-bleed landscape with horizon below the centered heading and paired CTAs; softly blend the sky into the warm page ground and place real partner marks along the lower foreground"
+    },
+    {
+      "id": "drone-see-to-sea",
+      "file": "drone-see-to-sea.webp",
+      "title": "DRONE - See to Sea",
+      "collection": "technical-systems",
+      "family": "maritime editorial x telemetry",
+      "vocabulary": [
+        "monumental black headline",
+        "aerial ocean photograph",
+        "thin orange image border",
+        "white tracking brackets",
+        "monospace corner telemetry",
+        "small node-link diagram",
+        "oversized numbered body sections"
+      ],
+      "note": "Contrast an enormous editorial headline with a dense annotated maritime image. Group with the other DRONE references as another section of the same visual system.",
+      "added": "2026-09-08",
+      "imageRecipe": "top-down aerial photograph of [SUBJECT: a large vessel crossing deep teal open water], long white wake trailing to the right, crisp textured ocean, vessel stretching horizontally through center, no reticles, labels, diagrams, or text",
+      "heroUsage": "huge headline above a wide ocean image; put orange rules, white tracking brackets, corner metadata, and a compact SVG relationship diagram over it; numbered body sections sit below"
+    },
+    {
+      "id": "drone-thermion-heatmap",
+      "file": "drone-thermion-heatmap.webp",
+      "title": "DRONE - Thermion Heatmap",
+      "collection": "technical-systems",
+      "family": "white technical editorial x false-color map",
+      "vocabulary": [
+        "left narrative and CTA rail",
+        "false-color aerial heatmap",
+        "white outlined scan regions",
+        "monospace status metadata",
+        "orange clipped-corner CTA",
+        "giant cropped product wordmark",
+        "map scale and compass"
+      ],
+      "note": "Place the colored analytical visual beside a quiet white explanation rail. Reuse the DRONE typography and orange accents while letting the heatmap introduce functional color.",
+      "added": "2026-09-08",
+      "imageRecipe": "stylized false-color thermal map of [SUBJECT: a cluster of buildings and surrounding terrain seen from above], deep blue shadows, cyan transitions, green and yellow midtones, orange-red warm regions, fine sensor texture, no actual measurements, labels, markers, or interface",
+      "heroUsage": "left white column with description and orange CTA; large heatmap right; build region outlines, compass, scale, telemetry and cropped bottom wordmark in code"
+    },
+    {
+      "id": "drone-from-above",
+      "file": "drone-from-above.webp",
+      "title": "DRONE - From Above",
+      "collection": "technical-systems",
+      "family": "aerial terrain x oversized instrument typography",
+      "vocabulary": [
+        "full-bleed aerial desert imagery",
+        "fine rectangular coordinate grid",
+        "massive staggered white headline",
+        "orange focus brackets",
+        "monospace map metadata",
+        "small lower explanatory block",
+        "cropped product identifier"
+      ],
+      "note": "Lay the giant headline on the same grid as the terrain image and instrument marks. Keep this alongside the DRONE map, thermal, and maritime references as a consistent family.",
+      "added": "2026-09-08",
+      "imageRecipe": "oblique aerial photograph of [SUBJECT: vehicles traveling along a winding road through rugged arid hills], muted brown terrain, dark cinematic exposure, distinct road running diagonally, spacious upper-right terrain for white headline, no grid, markers, labels, or text",
+      "heroUsage": "full-bleed terrain image with large staggered headline across upper-right; overlay thin CSS/SVG grid and a small orange annotation; add compact lower copy and cropped product ID in HTML"
+    },
+    {
+      "id": "stillpage",
+      "file": "stillpage.webp",
+      "title": "Stillpage",
+      "collection": "print-tech-paper",
+      "family": "warm editorial x print DNA",
+      "vocabulary": [
+        "halftone CMYK dot texture",
+        "warm paper ground",
+        "mono coordinate labels",
+        "dashed grid rules",
+        "single orange accent word",
+        "lone-tree halftone imagery",
+        "pill nav"
+      ],
+      "note": "The template for the whole collection - paper, coordinates, one ember word.",
+      "added": "2026-07-20",
+      "imageRecipe": "a lone [SUBJECT: tree with autumn foliage] on a grassy hill, rendered as a vintage halftone CMYK print with coarse visible dot grid and chromatic misregistration in greens/oranges/magentas, warm cream paper sky occupying the upper two-thirds as negative space, flat vintage print finish, subtle paper grain",
+      "heroUsage": "full-bleed page ground; halftone sky occupies the top two-thirds as the text zone; nav floats in a white pill over it"
+    },
+    {
+      "id": "spade",
+      "file": "spade.webp",
+      "title": "SPADE",
+      "collection": "print-tech-paper",
+      "family": "print-tech x data",
+      "vocabulary": [
+        "pale sage ground",
+        "topographic line illustration",
+        "mono data callouts",
+        "transaction-ID chips",
+        "film-strip ticks",
+        "grotesk display"
+      ],
+      "note": "Data marginalia as decoration that encodes truth - transaction ID, coordinates.",
+      "added": "2026-07-20",
+      "imageRecipe": "[SUBJECT: an arrowhead-shaped stone] illustrated purely with fine topographic contour lines, single dark-green ink on pale sage-green paper, engraving-like line density describing 3D form, generous empty paper around it, technical-drawing precision, no shading fills",
+      "heroUsage": "isolated illustration placed center-right within a pale sage page, surrounded by mono data-callout chips; page ground matches the paper color so it floats in the layout, not in a frame"
+    },
+    {
+      "id": "sails-collage",
+      "file": "sails-collage.webp",
+      "title": "Halftone Sails Collage",
+      "collection": "print-tech-paper",
+      "family": "print DNA collage",
+      "vocabulary": [
+        "halftone dot fields",
+        "cream and black blocks",
+        "archival sailing photography",
+        "ruler ticks",
+        "crop marks",
+        "compass overlay"
+      ],
+      "note": "Pure print-craft collage - the texture IS the composition.",
+      "added": "2026-07-20",
+      "imageRecipe": "archival photograph of [SUBJECT: schooner sails against sky] arranged as a print collage: photo panels alternating with fields of pure halftone dots in cream and near-black, hard rectangular blocks, muted sepia-slate palette, thin compass/geometry line overlay on the photo, vintage newspaper reproduction quality",
+      "heroUsage": "the collage IS the page ground - full-bleed blocks; text sits on the cream fields between photo panels"
+    },
+    {
+      "id": "monolith",
+      "file": "monolith.webp",
+      "title": "MONOLITH",
+      "collection": "dither-mono",
+      "family": "brutalist-editorial B&W",
+      "vocabulary": [
+        "dithered Parthenon imagery",
+        "giant cropped footer wordmark",
+        "stark studio dark",
+        "clean sans body",
+        "high contrast"
+      ],
+      "note": "Classical subject + machine dither + wordmark running off canvas.",
+      "added": "2026-07-20",
+      "imageRecipe": "[SUBJECT: Parthenon-style classical temple facade] emerging from darkness, rendered in heavy black-and-white bitmap dither, dramatic side light raking across columns, right side of frame lit / left dissolving to pure black, monumental low-angle composition, machine-processed texture",
+      "heroUsage": "right-half hero against black; left half stays near-black as the headline column; giant wordmark overlaps the bottom edge"
+    },
+    {
+      "id": "castle",
+      "file": "castle.webp",
+      "title": "Castle",
+      "collection": "dither-mono",
+      "family": "print-tech waitlist",
+      "vocabulary": [
+        "1-bit bitmap castle illustration",
+        "huge serif display",
+        "stark two-field layout",
+        "black CTA block"
+      ],
+      "note": "Waitlist reduced to essentials; dither carries all the personality.",
+      "added": "2026-07-20",
+      "imageRecipe": "[SUBJECT: medieval stone castle tower] as a 1-bit bitmap illustration, pure black pixels on white, coarse ordered-dither shading, chunky pixel-art edges at high resolution, isolated on white with hard silhouette, woodcut-meets-Macintosh energy",
+      "heroUsage": "isolated illustration on the right half of a white page; form column left; the hard silhouette gives text clean air"
+    },
+    {
+      "id": "asterisk-login",
+      "file": "asterisk-login.webp",
+      "title": "Asterisk Login",
+      "collection": "dither-mono",
+      "family": "editorial B&W split",
+      "vocabulary": [
+        "split-screen form + art",
+        "grainy inverted B&W photo",
+        "serif display",
+        "asterisk glyph mark",
+        "stark white panel"
+      ],
+      "note": "Login as editorial spread - form left, art right.",
+      "added": "2026-07-20",
+      "imageRecipe": "grainy black-and-white photograph of [SUBJECT: a person seated beneath a large tree], tonally inverted/solarized so foliage glows white against black sky, heavy film grain and noise, surreal negative-image mood, single human figure small in frame",
+      "heroUsage": "right panel of a split-screen login; left form panel is pure white; image cropped hard at the split"
+    },
+    {
+      "id": "dark-login-rock",
+      "file": "dark-login-rock.webp",
+      "title": "Dark Login (Floating Rock)",
+      "collection": "dither-mono",
+      "family": "cinematic B&W split",
+      "vocabulary": [
+        "grainy surreal B&W photography",
+        "floating monolith imagery",
+        "serif welcome display",
+        "charcoal form panel",
+        "split-screen"
+      ],
+      "note": "Same split pattern, dark variant - surreal photo does the talking.",
+      "added": "2026-07-20",
+      "imageRecipe": "surreal black-and-white photograph: a massive [SUBJECT: inverted pyramid boulder] floating above a small human figure standing on a rock, heavy film grain, glowing white foliage spilling down dark cliff behind, single soft key light, dreamlike gravity-defying stillness",
+      "heroUsage": "right panel of a split-screen on charcoal; centered subject with vignette; form panel left"
+    },
+    {
+      "id": "ctgt-hero",
+      "file": "ctgt-hero.webp",
+      "title": "CTGT (hero)",
+      "collection": "vast-quiet-cinematic",
+      "family": "editorial minimalism x cinematic",
+      "vocabulary": [
+        "vast B&W mountain photography",
+        "mist atmosphere",
+        "tiny centered sans",
+        "extreme whitespace",
+        "logo as anchor"
+      ],
+      "note": "Maximum image, minimum words. Scale = authority.",
+      "added": "2026-07-20",
+      "imageRecipe": "vast aerial photograph of [SUBJECT: a jagged mountain ridge] in desaturated slate tones, surrounding peaks fading into pale mist, upper half of frame pure fog-white sky for headline space, epic quiet scale, no people, matte cinematic grade",
+      "heroUsage": "full-bleed; fog-white upper half is the headline zone with tiny centered type; ridge fills the lower half"
+    },
+    {
+      "id": "ctgt-alt",
+      "file": "ctgt-alt.webp",
+      "title": "CTGT (alt hero)",
+      "collection": "vast-quiet-cinematic",
+      "family": "editorial minimalism",
+      "vocabulary": [
+        "two-tone headline black-to-gray",
+        "fog gradient",
+        "small black CTA block",
+        "left-aligned column",
+        "green-graded crags"
+      ],
+      "note": "Two-tone headline trick - emphasis via color weight, not size.",
+      "added": "2026-07-20",
+      "imageRecipe": "moody photograph of [SUBJECT: sharp green mountain crags] with fog pouring over ridgelines, deep green-slate grade, left third of frame dissolving to soft white fog for text column, bottom fading to near-black, alpine gravitas",
+      "heroUsage": "full-bleed; left third dissolves to fog-white for the text column; image darkens toward the bottom"
+    },
+    {
+      "id": "nexora",
+      "file": "nexora.webp",
+      "title": "Nexora",
+      "collection": "vast-quiet-cinematic",
+      "family": "cinematic landscape",
+      "vocabulary": [
+        "teal-graded coastal photography",
+        "ember sunset accent",
+        "clean white sans",
+        "scroll cue marginalia",
+        "footer feature ticker"
+      ],
+      "note": "Color grade IS the brand - teal world, one ember horizon.",
+      "added": "2026-07-20",
+      "imageRecipe": "cinematic photograph of [SUBJECT: coastal cliffs meeting the sea] at dusk, entire scene graded deep teal, single ember-red sun glow at the horizon line, field of dark wildflowers with red blooms in foreground, lone distant silhouette optional, heavy atmospheric haze, matte film finish",
+      "heroUsage": "full-bleed dusk scene; headline sits top-left on the darkened sky; feature ticker runs along the bottom"
+    },
+    {
+      "id": "prompting-company",
+      "file": "prompting-company.webp",
+      "title": "The Prompting Company",
+      "collection": "vast-quiet-cinematic",
+      "family": "soft editorial serif",
+      "vocabulary": [
+        "SF fog photography",
+        "centered serif display",
+        "airy pastel sky",
+        "pill CTAs",
+        "small-caps masthead"
+      ],
+      "note": "Soft variant - serif + fog instead of sans + crag.",
+      "added": "2026-07-20",
+      "imageRecipe": "soft photograph of [SUBJECT: suspension bridge towers] emerging from a sea of fog, airy pastel blue-pink sky occupying upper two-thirds, warm rust-red structure as the only saturated element, gentle morning light, serene monumental calm",
+      "heroUsage": "full-bleed; pastel sky upper two-thirds carries a centered serif headline; subject rises from the bottom edge"
+    },
+    {
+      "id": "climora",
+      "file": "climora.webp",
+      "title": "Climora",
+      "collection": "data-as-texture",
+      "family": "cinematic data-texture",
+      "vocabulary": [
+        "clouds rendered from amber binary characters",
+        "dark teal sky",
+        "data-as-material",
+        "golden accent CTAs",
+        "star-rating chip"
+      ],
+      "note": "The clouds ARE the data. Texture carries the product story.",
+      "added": "2026-07-20",
+      "imageRecipe": "towering cumulus [SUBJECT: clouds] at golden hour against a dark teal sky, cloud surfaces rendered from thousands of tiny amber monospace binary digits (0s and 1s) varying in density with the light, photographic composition, data-as-material texture readable up close, dark moody upper sky for headline",
+      "heroUsage": "full-bleed dark sky; headline left on the darkest area; data-clouds fill the lower right"
+    },
+    {
+      "id": "ascii-web-section",
+      "file": "ascii-web-section.webp",
+      "title": "ASCII Web Section",
+      "collection": "data-as-texture",
+      "family": "editorial x data-art",
+      "vocabulary": [
+        "blue ASCII-character illustrations",
+        "white editorial ground",
+        "serif headlines",
+        "card grid with expand chips",
+        "globe-as-characters"
+      ],
+      "note": "Light-mode proof the trick works on white - ASCII as product art.",
+      "added": "2026-07-20",
+      "imageRecipe": "[SUBJECT: a globe] illustrated entirely from small blue monospace characters on pure white, character density forming continents and shading, sparse and airy, technical-poetic, crisp legible glyphs, generous white margin",
+      "heroUsage": "inline illustration inside a white editorial card grid - NOT a background; the art floats beside copy at partial width"
+    },
+    {
+      "id": "igloo",
+      "file": "igloo.webp",
+      "title": "IGLOO",
+      "collection": "data-as-texture",
+      "family": "cinematic dark x WebGL",
+      "vocabulary": [
+        "monochrome 3D ice world",
+        "glowing translucent material",
+        "decrypt scramble text",
+        "mono labels",
+        "single hero object"
+      ],
+      "note": "WebGL variant - one lit object in a monochrome world.",
+      "added": "2026-07-20",
+      "imageRecipe": "monochrome 3D render of [SUBJECT: an igloo of glowing ice blocks] on an endless snow plain, translucent blocks lit from within (cool white glow), overcast gray-blue palette, soft volumetric snow haze, distant dunes of snow, single hero object composition, photoreal CG finish",
+      "heroUsage": "full-bleed monochrome scene; single glowing object right-center; headline and mono labels sit top-left in the haze"
+    },
+    {
+      "id": "juris",
+      "file": "juris.webp",
+      "title": "Juris",
+      "collection": "classical-remix",
+      "family": "classical x soft-futurism",
+      "vocabulary": [
+        "Renaissance Lady Justice painting",
+        "soft sky blue ground",
+        "serif italic emphasis word",
+        "rounded glass input",
+        "gold scale details",
+        "badge chip"
+      ],
+      "note": "Legal AI humanized by 500-year-old visual authority.",
+      "added": "2026-07-20",
+      "imageRecipe": "Renaissance oil painting of [SUBJECT: an allegorical robed figure holding golden scales and sword], standing among soft cumulus clouds on a cornflower-blue sky, warm flesh tones, flowing cream-and-coral drapery, gold accents, visible canvas texture, left half of sky kept clear for text",
+      "heroUsage": "right two-thirds of the hero; the painting's sky continues into the page background so the left text column sits on the same blue; input bar overlaps the bottom"
+    },
+    {
+      "id": "break-the-pattern",
+      "file": "break-the-pattern.webp",
+      "title": "Break the Pattern",
+      "collection": "classical-remix",
+      "family": "classical x grain",
+      "vocabulary": [
+        "Creation of Adam crop",
+        "canvas grain texture",
+        "serif + mono type mix",
+        "orbit-line overlay",
+        "dusty blue palette"
+      ],
+      "note": "Sistine hands + orbit overlay - antiquity annotated like a diagram.",
+      "added": "2026-07-20",
+      "imageRecipe": "tight crop of [SUBJECT: two Renaissance-painted hands reaching toward each other] in Michelangelo fresco style, dusty slate-blue sky ground, heavy canvas/linen grain over everything, thin white dashed orbit lines and a small node circle annotating the gap between fingertips, muted clouds below",
+      "heroUsage": "full-bleed and slightly dimmed; centered serif headline sits directly on the canvas grain in the gap between the hands"
+    },
+    {
+      "id": "marble",
+      "file": "marble.webp",
+      "title": "MARBLE",
+      "collection": "illustrated-storybook",
+      "family": "playful x cinematic illustration",
+      "vocabulary": [
+        "giant chunky wordmark masking sky",
+        "storybook sea illustration",
+        "serif subline",
+        "red pill CTA",
+        "type-as-window"
+      ],
+      "note": "Wordmark letters become windows into the illustrated world.",
+      "added": "2026-07-20",
+      "imageRecipe": "storybook illustration of [SUBJECT: a rocky island with a lighthouse] in a bright blue sea, towering cumulus clouds, a child in a red kayak paddling toward it, Ghibli-adjacent painted style, saturated blues with red accent, wide calm water foreground for UI elements",
+      "heroUsage": "full-bleed illustration; a giant wordmark masks into the sky; the calm water at the bottom holds form inputs"
+    },
+    {
+      "id": "vitra",
+      "file": "vitra.webp",
+      "title": "Vitra",
+      "collection": "illustrated-storybook",
+      "family": "warm illustrated split",
+      "vocabulary": [
+        "painterly lush illustration",
+        "deep green display sans",
+        "split panel layout",
+        "avatar social proof row",
+        "warm florals"
+      ],
+      "note": "Illustration panel right, calm type panel left - warmth without noise.",
+      "added": "2026-07-20",
+      "imageRecipe": "painterly illustration of [SUBJECT: a person reading on a balcony] surrounded by lush tropical foliage and orange flowers, warm evening light on a pale apartment building behind, gouache animation-background style, saturated greens with coral accents, composed for a right-side vertical panel",
+      "heroUsage": "right vertical panel of a split layout; left panel is flat pale ground with text; illustration crops at the panel edge"
+    },
+    {
+      "id": "linq",
+      "file": "linq.webp",
+      "title": "linq",
+      "collection": "illustrated-storybook",
+      "family": "cinematic illustrated dark",
+      "vocabulary": [
+        "painterly dusk landscape",
+        "dimmed vignette",
+        "centered phone UI",
+        "highlight-boxed headline words",
+        "muted city silhouette"
+      ],
+      "note": "Storybook gone dark - painted world dimmed behind product UI.",
+      "added": "2026-07-20",
+      "imageRecipe": "painterly dusk landscape of [SUBJECT: a park lake with a distant city skyline], heavy storm clouds with warm light breaks, muted greens and grays, entire scene dimmed 40% as if behind a dark veil, storybook detail in trees and water, calm melancholy mood",
+      "heroUsage": "full-bleed but dimmed ~40% behind a centered UI mockup; headline overlays the darkest lower zone"
+    },
+    {
+      "id": "nightlife-refined",
+      "file": "nightlife-refined.webp",
+      "title": "Nightlife, Refined",
+      "collection": "glitched-antiquity",
+      "family": "classical x data noir",
+      "vocabulary": [
+        "green classical statue holding cocktail",
+        "deep red-black ground",
+        "dot-matrix display type",
+        "glyph rain overlay on figure",
+        "pill CTAs",
+        "avatar rating chip"
+      ],
+      "note": "Dot-matrix headline + glyph-dusted statue - antiquity wired into a nightclub.",
+      "added": "2026-07-20",
+      "imageRecipe": "a weathered [SUBJECT: classical marble statue with verdigris patina holding a cocktail glass], dramatic deep-red and black nightclub lighting, cascading amber ASCII glyphs and numerals overlaying the figure like digital rain, near-black left half for text, moody cinematic key light",
+      "heroUsage": "right-half figure against the red glow; left half falls to near-black for the headline; glyph rain bleeds toward center"
+    },
+    {
+      "id": "yieldstream",
+      "file": "yieldstream.webp",
+      "title": "YieldStream",
+      "collection": "glitched-antiquity",
+      "family": "engraving x glitch",
+      "vocabulary": [
+        "vintage engraved angel illustration",
+        "datamosh glitch streaks",
+        "terminal digit clusters",
+        "serif display on near-black",
+        "tiny planet renders",
+        "ghost-button CTA"
+      ],
+      "note": "Renaissance engraving datamoshed - the angel is literally streaming.",
+      "added": "2026-07-20",
+      "imageRecipe": "vintage colored engraving of [SUBJECT: a winged angel in motion], hand-etched linework and muted flesh tones, corrupted by horizontal datamosh glitch streaks and scattered terminal digit clusters, near-black ground, small holographic planets floating below, chromatic aberration on the wing edges",
+      "heroUsage": "right-half figure on near-black; serif headline owns the left; glitch streaks may cross into the text zone sparingly"
+    },
+    {
+      "id": "cogni",
+      "file": "cogni.webp",
+      "title": "Cogni",
+      "collection": "vast-quiet-cinematic",
+      "family": "cinematic light abstraction",
+      "vocabulary": [
+        "long-exposure light streak photography",
+        "green-to-blue gradient trails",
+        "dark botanical ground",
+        "serif italic emphasis words",
+        "cream pill CTA",
+        "centered column"
+      ],
+      "note": "Landscape swapped for pure light - atmosphere without geography.",
+      "added": "2026-07-20",
+      "imageRecipe": "long-exposure photograph of [SUBJECT: sweeping light trails] flowing diagonally across a near-black ground, luminous green-to-cyan gradient streaks with soft bloom, deep shadow upper half for headline, elegant motion energy, no objects, cinematic contrast",
+      "heroUsage": "full-bleed; light trails sweep the lower-left; upper half stays near-black for a centered headline"
+    },
+    {
+      "id": "visora",
+      "file": "visora.webp",
+      "title": "Visora",
+      "collection": "vast-quiet-cinematic",
+      "family": "editorial minimal desert",
+      "vocabulary": [
+        "cream desert dunescape",
+        "lone walking silhouette",
+        "giant near-black sans headline",
+        "vast empty sky",
+        "flat gray CTA block",
+        "footer social row"
+      ],
+      "note": "One figure, one dune, one headline - scale does everything.",
+      "added": "2026-07-20",
+      "imageRecipe": "minimal photograph of [SUBJECT: a lone figure walking along a desert dune ridge] at dusk, vast cream-white empty sky filling the top 70% for typography, dune shadows in deep brown-black, tiny human scale against emptiness, warm muted grade, meditative stillness",
+      "heroUsage": "full-bleed; cream empty sky fills the top 70% as the text zone; dune and figure run along the bottom edge"
+    },
+    {
+      "id": "stillness-voxel",
+      "file": "stillness-voxel.webp",
+      "title": "Stillness",
+      "collection": "data-as-texture",
+      "family": "editorial x voxel 3D",
+      "vocabulary": [
+        "voxel-rendered landscape",
+        "pixel mountains and river",
+        "serif headline with green emphasis",
+        "clean white ground",
+        "muted blue-coral-green palette",
+        "soft product buttons"
+      ],
+      "note": "The meditation landscape is built from blocks - digital material, calm subject.",
+      "added": "2026-07-20",
+      "imageRecipe": "[SUBJECT: a serene mountain landscape with river and pine trees] built entirely from small 3D voxels, Minecraft-diorama style at high fidelity, STRICT muted palette: slate-blue and dusty navy with white snow, coral-salmon accent patches, sage-green foliage, no bright greens, no browns, soft even studio light, isolated diorama on a clean white ground with generous empty space above for typography",
+      "heroUsage": "isolated diorama occupying the lower half of a white page; headline sits in the clean white above; page background matches the white so the asset floats in the layout"
+    },
+    {
+      "id": "roamfield",
+      "file": "roamfield.webp",
+      "title": "Roamfield",
+      "collection": "print-tech-paper",
+      "family": "warm editorial x print DNA",
+      "vocabulary": [
+        "halftone landscape illustration",
+        "autumn palette dots",
+        "serif display headline",
+        "floating pill nav",
+        "black pill CTA",
+        "cream sky ground"
+      ],
+      "note": "Stillpage's trick at full bleed - the whole world is halftone.",
+      "added": "2026-07-20",
+      "imageRecipe": "pastoral landscape of [SUBJECT: autumn trees along a winding river], rendered as a vintage halftone print with coarse visible CMYK dots, warm oranges and greens against a cream paper sky, dot density fading toward the top for text space, nostalgic postcard composition",
+      "heroUsage": "full-bleed halftone scene; the cream sky at center holds the serif headline; pill nav floats on top"
+    },
+    {
+      "id": "dualite",
+      "file": "dualite.webp",
+      "title": "Dualite",
+      "collection": "classical-remix",
+      "family": "classical x white editorial",
+      "vocabulary": [
+        "grainy classical philosopher illustration",
+        "serif italic emphasis word",
+        "white ground with thin orbit lines",
+        "blue pill CTA",
+        "trust logo row",
+        "warm red-blue drapery"
+      ],
+      "note": "Light-mode antiquity - philosopher sells the product by reading.",
+      "added": "2026-07-20",
+      "imageRecipe": "grainy vintage color illustration of [SUBJECT: a bearded philosopher in blue robe and red drapery reading a book], engraved-poster texture, isolated on a clean white ground with faint thin orbit lines behind, warm classical palette, right-side placement leaving left half empty for text",
+      "heroUsage": "right-half figure on white; faint orbit lines continue behind the left text column; logo row runs below"
+    },
+    {
+      "id": "journey-ascii-login",
+      "file": "journey-ascii-login.webp",
+      "title": "Begin Your Journey",
+      "collection": "data-as-texture",
+      "family": "ASCII x split login",
+      "vocabulary": [
+        "full-bleed ASCII art panel",
+        "grayscale character-density image",
+        "techno display font",
+        "split-screen form + art",
+        "letterspaced CTA",
+        "monochrome restraint"
+      ],
+      "note": "The entire right half is one ASCII image - texture as the only decoration.",
+      "added": "2026-07-20",
+      "imageRecipe": "[SUBJECT: a sailboat on calm water under a crescent moon] rendered entirely as grayscale ASCII art, thousands of monospace characters varying in density to form the image, black characters on white, crisp legible glyphs, full-bleed vertical panel composition",
+      "heroUsage": "right panel of a hard vertical split - full-bleed ASCII art; white form panel left"
+    },
+    {
+      "id": "crix-dreamscape-product",
+      "file": "crix-dreamscape-product.webp",
+      "title": "CRIX - Dreamscape Product",
+      "collection": "vast-quiet-cinematic",
+      "family": "pastel cinematic x product-led SaaS",
+      "vocabulary": [
+        "pastel sunrise above cloud-covered mountains",
+        "surreal architectural portal",
+        "floating dashboard over landscape",
+        "white fog fade into page content",
+        "black-to-gray headline hierarchy",
+        "rounded white cards with soft deep shadows",
+        "alternating white and charcoal sections",
+        "oversized translucent footer wordmark"
+      ],
+      "note": "Let one dreamlike landscape establish the atmosphere, then reuse it behind product-detail cards and the footer to connect the whole page. Closest to Vast Quiet Cinematic through its scale, mist, and landscape-led identity, but warmer and more product-dense than the collection's quietest examples. Reference includes body layouts, pricing, a testimonial, and a closing CTA; treat its copy and endorsements as mockup content, not reusable product facts.",
+      "added": "2026-09-08",
+      "imageRecipe": "dreamlike cinematic landscape of [SUBJECT: layered mountain peaks above a sea of clouds], soft peach and pale pink sunrise with powder-blue shadows, delicate alpine flowers at the lower edges, one minimal pale stone rectangular portal on the horizon, airy atmospheric depth and soft natural light, matte photographic treatment, upper third fading into almost-white open sky for headline space, central lower area kept calm for a separately composited product screenshot, no text, no logos, no dashboard or interface elements",
+      "heroUsage": "wide landscape behind a real HTML product screenshot centered in the lower half; headline sits upper-left in the pale sky with a separate CTA on the right; landscape and dashboard fade through white mist into the body. Reuse the landscape treatment in feature-card art and the footer; keep interface text, cards, and wordmark in code. This reference is a two-column presentation of a long page, not a two-column live-page layout."
+    },
+    {
+      "id": "sumi",
+      "file": "sumi.webp",
+      "title": "SUMI",
+      "collection": "dither-mono",
+      "family": "ink-wash B&W editorial",
+      "vocabulary": [
+        "sumi-e ink wash landscape",
+        "galaxy speckle within ink clouds",
+        "tiny lone figure",
+        "vast white ground",
+        "mono status marginalia",
+        "small caps nav"
+      ],
+      "note": "Ink wash carries B&W without dither - galaxy inside the brushstroke.",
+      "added": "2026-07-20",
+      "imageRecipe": "sumi-e ink wash painting of [SUBJECT: mountain ridges with pine trees] dissolving into a starry galaxy cloud, black ink gradients with white star speckle, tiny lone human silhouette below, vast empty white paper above and around, meditative negative space, single accent nowhere - pure monochrome",
+      "heroUsage": "centered illustration in the lower two-thirds of a white page; headline centered above; vast white margins all around"
+    }
+  ]
+}
