@@ -37,7 +37,7 @@
 (function (global) {
   'use strict';
   const doc = global.document;
-  const VERSION = '0.2.0';
+  const VERSION = '0.3.0';
 
   /* ---------- seeded randomness ---------- */
   function mulberry32(a) {
@@ -87,7 +87,11 @@
     panel: qs.get('hand-panel') === '1',
     auto: !html.hasAttribute('data-hand-manual'),
     root: null,          // element or selector: where apply/audit/lock look by default (null = whole page)
+    motion: qs.get('hand-motion') || html.getAttribute('data-hand-motion') || '',   // '' = per element (data-animate); 'off' = never animate
   };
+  const media = qy => { try { return !!(global.matchMedia && global.matchMedia(qy).matches); } catch (e) { return false; } };
+  const reducedMotion = () => media('(prefers-reduced-motion: reduce)');
+  const moreContrast = () => media('(prefers-contrast: more)');
 
   function inVary(el) { if (!CFG.vary) return false; try { return !!el.closest(CFG.vary); } catch (e) { return false; } }
   function levelFor(el, own) {
@@ -228,6 +232,11 @@
       const off = amp * (k1(t) * 0.75 + k2(t) * 0.25);
       P.push([pts[i][0] - dy * off, pts[i][1] + dx * off]);
       let wf = 1;
+      if (L.thin > 0 && i > 0 && i < n - 1) {   // ink thins where the pen turns fast (velocity), pools on straights
+        const ax = pts[i][0] - pts[i - 1][0], ay = pts[i][1] - pts[i - 1][1], bx = pts[i + 1][0] - pts[i][0], by = pts[i + 1][1] - pts[i][1];
+        const turn = Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by));
+        wf *= 1 - L.thin * Math.min(1, turn / 0.5);
+      }
       if (L.taper > 0) { const tin = Math.min(1, t / L.taper), tout = Math.min(1, (1 - t) / (L.taper * 1.7)); wf = 0.3 + 0.7 * Math.sqrt(Math.max(0, Math.min(tin, tout))); }
       W.push(Math.max(0.4, w * wf * (1 + L.press * kp(t))));
     }
@@ -285,12 +294,14 @@
     if (getComputedStyle(host).isolation !== 'isolate') setStyle(host, 'isolation', 'isolate');
     return host;
   }
+  let CUR = null;   // layers drawn by the mark being drawn now (for motion)
   function layer(host, z, first) {
     const s = svgEl('svg', { class: 'hand-gen hand-svg', width: '10', height: '10', 'aria-hidden': 'true' });
     s.style.cssText = `position:absolute;left:0;top:0;width:10px;height:10px;overflow:visible;pointer-events:none;z-index:${z}`;
     // In an inline host (a marked phrase) the layer goes first: appended last, Chrome can give its out-of-flow placeholder
     // a line of its own at the end of editable or balanced text, which adds an empty line and moves the layout.
     if (first || getComputedStyle(host).display === 'inline') host.insertBefore(s, host.firstChild); else host.appendChild(s);
+    if (CUR) CUR.push(s);
     const o = s.getBoundingClientRect(), scale = (o.width / 10) || 1;
     return { svg: s, toLocal: rc => ({ x: (rc.left - o.left) / scale, y: (rc.top - o.top) / scale, w: rc.width / scale, h: rc.height / scale }), scale };
   }
@@ -321,6 +332,11 @@
   }
 
   /* ---------- marks ---------- */
+  // data-pressure (0..2, x the ladder's pen pressure) and data-thinning (0..1, ink thins on fast turns).
+  function penOf(el, L) {
+    const p = num(el.getAttribute('data-pressure'), 1), t = num(el.getAttribute('data-taper'), 1);
+    return Object.assign(L, { press: L.press * clamp(p, 0, 3), taper: L.taper * clamp(t, 0, 3), thin: clamp(num(el.getAttribute('data-thinning'), 0.22 * L.v), 0, 0.8) });
+  }
   function markCtx(el, kind, idx) {
     const level = levelFor(el, el.getAttribute('data-intensity'));
     const seed = seedFor(el, kind, idx);
@@ -328,7 +344,7 @@
     el.setAttribute('data-hand-last', `${kind}:${level}:${seed}`);   // read back by hand.py to lock a variant
     record(el, kind, level, seed);
     return {
-      el, kind, idx, seed, level, L: ladder(level), r: mulberry32(seed), fs,
+      el, kind, idx, seed, level, L: penOf(el, ladder(level)), r: mulberry32(seed), fs,
       color: colorFor(el), opacity: num(el.getAttribute('data-opacity'), 1),
       w: num(el.getAttribute('data-width'), null),
       strokes: clamp(Math.round(num(el.getAttribute('data-strokes'), 1)), 1, 4),
@@ -445,6 +461,34 @@
       const V = [[xs + s * d + j(), R.y + j()], [xs + s * d * 0.35 + j(), R.y + d * 0.9], [xs + s * d * 0.35 + j(), R.y + R.h / 2 - d], [xs + j(), R.y + R.h / 2 + j()],
         [xs + s * d * 0.35 + j(), R.y + R.h / 2 + d], [xs + s * d * 0.35 + j(), R.y + R.h - d * 0.9], [xs + s * d + j(), R.y + R.h + j()]];
       addPath(ly.svg, strokePath(c.r, spline(V, 4), w, c.L), c.color, c.opacity);
+    },
+    crossout(c) {   // a hand X over a whole element: "not this one" (options, rejected drafts, sold out)
+      const bb = c.el.getBoundingClientRect(), host = hostFor(c.el), ly = layer(host, 2), w = c.w || clamp(c.fs * 0.07, 1.6, 7);
+      const R = ly.toLocal(bb), pad = c.pad == null ? Math.max(4, c.fs * 0.15) : c.pad, j = () => sym(c.r, c.L.jit * 2 + R.w * 0.02 * c.L.v);
+      const x0 = R.x - pad, y0 = R.y - pad, x1 = R.x + R.w + pad, y1 = R.y + R.h + pad;
+      addPath(ly.svg, strokePath(c.r, lineCenter(c.r, x0 + j(), y0 + j(), x1 + j(), y1 + j(), c.L), w, c.L), c.color, c.opacity);
+      addPath(ly.svg, strokePath(c.r, lineCenter(c.r, x1 + j(), y0 + j(), x0 + j(), y1 + j(), c.L), w * uni(c.r, 0.82, 1), c.L), c.color, c.opacity);
+    },
+    hachure(c) {   // Rough.js-style scan-line fill behind an element: data-angle (deg), data-gap (px), data-cross="1" for crosshatch
+      const bb = c.el.getBoundingClientRect(), host = hostFor(c.el), ly = layer(host, -1, true), w = c.w || clamp(c.fs * 0.045, 1, 3);
+      const R = ly.toLocal(bb), pad = c.pad == null ? 0 : c.pad, gap0 = num(c.el.getAttribute('data-gap'), Math.max(5, c.fs * 0.38));
+      const X0 = R.x - pad, Y0 = R.y - pad, X1 = R.x + R.w + pad, Y1 = R.y + R.h + pad, op = num(c.el.getAttribute('data-opacity'), 0.55);
+      const angles = [num(c.el.getAttribute('data-angle'), -41)]; if (c.el.getAttribute('data-cross') === '1') angles.push(angles[0] + 82);
+      for (const deg of angles) {
+        const a = deg * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx, cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2;
+        const proj = [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]].map(([x, y]) => (x - cx) * nx + (y - cy) * ny), lo = Math.min(...proj), hi = Math.max(...proj);
+        for (let o = lo + gap0 * uni(c.r, 0.3, 0.8); o < hi; o += gap0 * (1 + sym(c.r, 0.18 * c.L.v))) {
+          const px = cx + nx * o, py = cy + ny * o; let t0 = -1e9, t1 = 1e9;   // clip the line to the box (Liang-Barsky)
+          for (const [p, q] of [[-dx, px - X0], [dx, X1 - px], [-dy, py - Y0], [dy, Y1 - py]]) {
+            if (Math.abs(p) < 1e-9) { if (q < 0) { t0 = 1; t1 = 0; } continue; }
+            const t = q / p; if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+          }
+          if (t1 - t0 < gap0 * 0.6) continue;
+          const sh = (t1 - t0) * 0.04 * c.L.v;
+          const Lh = Object.assign({}, c.L, { over: 0 });
+          addPath(ly.svg, strokePath(c.r, lineCenter(c.r, px + dx * (t0 + uni(c.r, 0, sh)), py + dy * (t0 + uni(c.r, 0, sh)), px + dx * (t1 - uni(c.r, 0, sh)), py + dy * (t1 - uni(c.r, 0, sh)), Lh), w, c.L), c.color, op);
+        }
+      }
     },
     check(c) { tick(c, false); },
     cross(c) { tick(c, true); },
@@ -567,6 +611,7 @@
     // per device pixel instead of averaging out the way a downscaled export does. Thin it so the preview matches the export.
     const shown = el.getBoundingClientRect().width / (el.offsetWidth || 1), view = shown > 0 && shown < 0.98 ? clamp(Math.pow(shown, 0.8), 0.25, 1) : 1;
     const under = el.hasAttribute('data-grain-under');
+    if (!under && moreContrast() && el.getAttribute('data-grain-contrast') !== 'keep') return;   // the reader asked for more contrast: texture over content goes
     if (under && getComputedStyle(el).isolation !== 'isolate') setStyle(el, 'isolation', 'isolate');
     const mk = (url, size, op, bl) => {
       const g = doc.createElement('div'); g.className = 'hand-gen hand-grain'; g.setAttribute('aria-hidden', 'true');
@@ -591,6 +636,19 @@
     } else if (kind === 'riso') {
       mk(grainURL(seed, 0.55, 2, 3, T(260)), T(260), L.grainA * 1.15, el.getAttribute('data-grain-blend') || 'overlay');
       mk(grainURL(seed + 3, 0.55, 2, 3.4, T(260), base), T(260), L.grainB * 1.3, 'normal');
+    } else if (kind === 'fibre') {       // paper fibres: long thin streaks, felt not seen
+      mk(grainURL(seed + 11, '0.018 0.32', 3, 1.7, T(420), base), T(420), L.grainB * 0.9, 'normal');
+      mk(grainURL(seed, 0.8, 2, 3, T(220), base), T(220), L.grainB * 0.7, 'normal');
+    } else if (kind === 'halftone') {    // print dot screen; data-halftone-color, data-halftone-size (cell px), data-halftone-angle
+      const cell = num(el.getAttribute('data-halftone-size'), 5) * sz, ang = num(el.getAttribute('data-halftone-angle'), 15);
+      const ink = el.getAttribute('data-halftone-color') || (dark ? 'rgba(255,248,235,.9)' : 'rgba(30,27,22,.9)');
+      const box = doc.createElement('div'); box.className = 'hand-gen hand-grain hand-halftone'; box.setAttribute('aria-hidden', 'true');
+      box.style.cssText = `position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:${under ? -1 : 60};border-radius:inherit;mix-blend-mode:${el.getAttribute('data-grain-blend') || (dark ? 'screen' : 'multiply')}`;
+      const g = doc.createElement('div');
+      g.style.cssText = `position:absolute;inset:-60%;transform:rotate(${ang}deg);opacity:${fx3(clamp(L.grainA * 1.7, 0, 0.6) * view)};` +
+        `background-image:radial-gradient(circle at 50% 50%, ${ink} ${fx(18 + level * 4)}%, transparent ${fx(24 + level * 5)}%);background-size:${fx(cell)}px ${fx(cell)}px`;
+      box.appendChild(g); el.appendChild(box);
+      mk(grainURL(seed, 0.85, 2, 3, T(220), base), T(220), L.grainB * 0.8, 'normal');   // breaks the screen's machine regularity
     } else if (kind === 'dither') {      // just enough to kill banding in a smooth gradient
       mk(grainURL(seed, 1.3, 1, 3, T(200)), T(200), Math.min(L.grainA, 0.08), el.getAttribute('data-grain-blend') || 'overlay');
     } else {
@@ -661,6 +719,36 @@
     else setStyle(el, 'text-shadow', `${fx(Math.cos(a) * d)}px ${fx(Math.sin(a) * d)}px 0 ${col}`);
   }
 
+  /* ---------- motion: data-animate="draw" (stop-motion reveal, once) | "boil" (3 seeded frames, 4 fps) ----------
+     Off under prefers-reduced-motion, in baked pages and with ?hand-motion=off. Print shows the finished mark. */
+  const NO_BOIL = /^(edit)$/;
+  function motionOf(el) {
+    if (CFG.motion === 'off' || reducedMotion() || html.hasAttribute('data-hand-baked')) return '';
+    const own = el.getAttribute('data-animate');
+    if (own === 'none') return '';
+    return own || (CFG.motion === 'draw' || CFG.motion === 'boil' ? CFG.motion : '');
+  }
+  function drawMark(el, kind, i) {
+    const mode = motionOf(el);
+    CUR = []; MARKS[kind](markCtx(el, kind, i)); const first = CUR; CUR = null;
+    if (mode === 'draw') {
+      first.forEach((s, k) => {
+        if (!s.animate) return;
+        let b; try { b = s.getBBox(); } catch (e) { return; }
+        if (!b || !b.width) return;
+        const start = 10 - b.x + 2, end = 10 - (b.x + b.width) - 8, big = 4000;
+        s.animate([{ clipPath: `inset(-${big}px ${fx(start)}px -${big}px -${big}px)` }, { clipPath: `inset(-${big}px ${fx(end)}px -${big}px -${big}px)` }],
+          { duration: num(el.getAttribute('data-duration'), 0.9) * 1000, delay: (num(el.getAttribute('data-delay'), 0) + k * 0.15) * 1000, easing: 'steps(7, end)', fill: 'both' });
+      });
+    } else if (mode === 'boil' && !NO_BOIL.test(kind)) {
+      const frames = [first];
+      for (let f = 1; f < 3; f++) {
+        CUR = []; const c = markCtx(el, kind, i); c.seed = (c.seed + f * 7919) >>> 0; c.r = mulberry32(c.seed); MARKS[kind](c); frames.push(CUR); CUR = null;
+      }
+      frames.forEach((set, f) => set.forEach(s => { s.classList.add('hand-boil', 'hand-boil-f' + f); s.style.animationDelay = ['0s', '-0.25s', '-0.5s'][f]; }));
+    }
+  }
+
   /* ---------- orchestration ---------- */
   function safeQuery(sel) { try { return doc.querySelector(sel); } catch (e) { return null; } }
   function clear(root) {
@@ -697,7 +785,7 @@
       q(S, '[data-tape]').forEach(el => tape(el, idx++));
       q(S, '[data-hand]').forEach(el => {
         const kind = el.getAttribute('data-hand'), i = idx++;
-        if (MARKS[kind]) { try { MARKS[kind](markCtx(el, kind, i)); } catch (e) { console.warn('hand.js', kind, e); } }
+        if (MARKS[kind]) { try { drawMark(el, kind, i); } catch (e) { CUR = null; console.warn('hand.js', kind, e); } }
         else if (kind === 'arrow' || (kind === 'note' && el.getAttribute('data-to'))) {
           const from = kind === 'arrow' ? safeQuery(el.getAttribute('data-from')) : el, to = safeQuery(el.getAttribute('data-to'));
           if (from && to && el.getAttribute('data-arrow') !== 'none') { try { drawArrow(from, to, { el, color: colorFor(el) }, i); } catch (e) { console.warn('hand.js arrow', e); } }
@@ -804,6 +892,29 @@
       const hit = Array.from(frameOf(n).querySelectorAll('h1,h2,h3,p,li,td,img')).find(b => b !== n && !b.contains(n) && !n.contains(b) && !b.closest('.hand-gen') && overlaps(nr, b.getBoundingClientRect()));
       if (hit) add('warn', n, `Note overlaps ${describe(hit, S)}. Try data-place="auto" or nudge data-dx/data-dy.`);
     }
+    // 3. accessibility: handwriting and highlighted words must stay readable (WCAG 1.4.3), motion stays small
+    const rgb = str => { const m = str && str.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; };
+    const relL = c => { const f = v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const ratio = (a, b) => { const x = relL(a), y = relL(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const checkText = (el, bgc, what) => {
+      const cs = getComputedStyle(el), fg = rgb(cs.color); if (!fg || !(el.textContent || '').trim()) return;
+      const bg = bgc || bgColor(el), mix = [0, 1, 2].map(i => fg[i] * fg[3] + bg[i] * (1 - fg[3]));
+      const size = parseFloat(cs.fontSize) || 16, bold = (parseInt(cs.fontWeight, 10) || 400) >= 700, large = size >= 24 || (bold && size >= 18.66);
+      const r = ratio(mix, bg), need = large ? 3 : 4.5;
+      if (r < need) add('fix', el, `${what} contrast ${r.toFixed(2)}:1, needs ${need}:1 (WCAG AA${large ? ', large text' : ''}). Darken the ink or move it off the busy area.`);
+    };
+    q(S, '.hand-note, .hand-edit-text').forEach(n => checkText(n, null, n.classList.contains('hand-edit-text') ? 'Edit text' : 'Handwritten note'));
+    q(S, '[data-hand="highlight"]').forEach(m => {
+      const hl = rgb(getComputedStyle(m).color) || [0.85, 0.64, 0.25, 1], base = bgColor(m), a = num(m.getAttribute('data-opacity'), bgLuminance(m) < 0.4 ? 0.4 : 0.45);
+      const hc = (m.getAttribute('data-hand-color') || getComputedStyle(m).getPropertyValue('--hand-color').trim()) ? rgb(colorFor(m)) || hl : hl;
+      const under = bgLuminance(m) < 0.4 ? [0, 1, 2].map(i => hc[i] * a + base[i] * (1 - a)) : [0, 1, 2].map(i => base[i] * (1 - a + a * hc[i]));   // multiply on light paper
+      checkText(m, under, 'Highlighted text');
+    });
+    for (const m of marks) if (m.closest('table, pre, code, figure.chart, [data-evidence]')) add('warn', m, 'A hand mark inside a table, code or data figure. Marks are for words and objects; annotate beside the data instead.');
+    const anim = q(S, '[data-animate]').filter(m => m.getAttribute('data-animate') !== 'none');
+    const animByFrame = new Map(); anim.forEach(m => { const f = frameOf(m); animByFrame.set(f, (animByFrame.get(f) || 0) + 1); });
+    for (const [f, n] of animByFrame) if (n > 2) add('warn', anim.find(m => frameOf(m) === f), `${n} animated marks on one slide. Motion is for the one mark that matters; keep 1–2.`);
+    anim.filter(m => m.getAttribute('data-animate') === 'boil' && (m.textContent || '').trim().split(/\s+/).length > 6).forEach(m => add('try', m, 'Boiling a mark on a long phrase is busy. Boil small marks (a tick, a circle on one word).'));
     if (!realNoise(B)) add('fix', null, 'No working grain anywhere. Flat fills and gradients read as computed; add data-grain to the slide surface.');
     return out;
   }

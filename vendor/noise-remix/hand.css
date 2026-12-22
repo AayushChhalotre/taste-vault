@@ -56,3 +56,16 @@
 .hand-panel button { font: inherit; color: inherit; background: #2a2620; border: 1px solid #4a4339; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
 .hand-panel button:hover { border-color: #d9a441; }
 .hand-panel .hand-msg { opacity: .7; }
+
+/* Motion (hand.js 0.3): data-animate="boil" cycles three seeded frames of a mark at 4 fps, like a hand-animated line.
+   hand.js already skips motion under reduced motion; these rules are the second guard (and keep baked pages still). */
+.hand-boil { animation: hand-boil .75s steps(1, end) infinite; }
+@keyframes hand-boil { 0% { visibility: visible; } 33.34%, 100% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .hand-boil { animation: none !important; visibility: hidden; }
+  .hand-boil-f0 { visibility: visible; }
+}
+@media print {
+  .hand-boil { animation: none !important; visibility: hidden; }
+  .hand-boil-f0 { visibility: visible; }
+}

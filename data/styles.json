@@ -363,6 +363,96 @@
       "deployFor": "Creative AI, launches, festivals, beauty, and vivid visual storytelling",
       "imageStyle": "[SUBJECT] as a hyperbloom botanical close-up with radiant glowing edges, intense magenta/amber/cobalt chroma, soft halation",
       "risk": "Let one hyper-saturated glowing botanical artwork carry all color while UI chrome stays monochrome"
+    },
+    {
+      "id": "ascii-art",
+      "name": "ASCII Art",
+      "recognize": ["images built from discrete characters, dots or numbers", "the grid or sequence is left visible", "black ink on white with one accent colour", "letterforms swell into a figure or silhouette", "tiny footer text that reads as print ephemera"],
+      "vocabulary": ["character grid", "tonal ramp", "typewriter art", "calligram", "dot to dot", "typographic figure"],
+      "canonical": [{"name": "Typewriter Art, Laurence King (The Marginalian)", "url": "https://www.themarginalian.org/2014/05/23/typewriter-art-laurence-king/"}, {"name": "Calligrammes, Guillaume Apollinaire", "url": "https://en.wikipedia.org/wiki/Calligrammes"}],
+      "deployFor": "Developer tools, zines, event posters, launch pages and playful 404s",
+      "imageStyle": "[SUBJECT] drawn only with monospace characters on a visible grid, black ink on listing paper, one crayon accent",
+      "risk": "Build the picture from real characters and leave part of it for the viewer to finish"
+    },
+    {
+      "id": "microscopy",
+      "name": "Microscopy Imagery",
+      "recognize": ["backlit biological cross-sections used as abstract pattern", "translucent membranes, cells and seed structures at poster scale", "chlorophyll green, teal and cream, or fluorescent stains on black", "refined serif masthead over scientific imagery", "Latin captions and a scale bar"],
+      "vocabulary": ["photomicrograph", "transverse section", "backlit membrane", "cell structure", "specimen caption", "scale ambiguity"],
+      "canonical": [{"name": "Transverse sections of plant organs, Nikon Small World 2023", "url": "https://www.nikonsmallworld.com/galleries/2023-photomicrography-competition/composition-of-transverse-sections-of-plant-organs"}, {"name": "Nikon Small World 2024 (Colossal)", "url": "https://www.thisiscolossal.com/2024/10/nikon-small-world-photomicrography-2024/"}],
+      "deployFor": "Science journals, biotech, food and skincare brands, research reports",
+      "imageStyle": "[SUBJECT] as a backlit microscope cross-section, translucent cell walls, poster scale, dark field, serif masthead",
+      "risk": "Let one cropped specimen fill the frame and keep the type as quiet as a journal cover"
+    },
+    {
+      "id": "webcore",
+      "name": "Retro Web / Webcore",
+      "recognize": ["bevelled Windows 95 and XP era chrome used as collage material", "windows stacked past usability", "oversized pixel cursors", "teal desktop, system fonts and hit counters", "error dialogs written as jokes"],
+      "vocabulary": ["bevelled window", "error dialog", "window trail", "pixel cursor", "hit counter", "under construction"],
+      "canonical": [{"name": "Cameron's World", "url": "https://www.cameronsworld.net/"}, {"name": "One Terabyte of Kilobyte Age (Google Arts & Culture)", "url": "https://artsandculture.google.com/story/jwWhkEuGhc2DKw"}],
+      "deployFor": "Music releases, personal sites, youth campaigns, drops and event microsites",
+      "imageStyle": "[SUBJECT] as a cluttered late-90s desktop, stacked bevelled windows, teal ground, giant pixel cursor, screen-captured",
+      "risk": "Put the joke in one dialog box and let the clutter, not any single window, carry the nostalgia"
+    },
+    {
+      "id": "gzhel",
+      "name": "Gzhel",
+      "recognize": ["cobalt blue hand-painted ornament on white ceramic", "brush strokes that fade from dense to pale in one pull", "roses, birds and curling stems", "jumps between dense repeat and one huge motif", "glaze gloss and fine crazing"],
+      "vocabulary": ["cobalt brushwork", "one-stroke petal", "glazed white ground", "scale jump", "hand-painted porcelain", "navy ground"],
+      "canonical": [{"name": "Gzhel, history and technique", "url": "https://en.wikipedia.org/wiki/Gzhel"}, {"name": "Gzhel, KU Center for Russian, East European & Eurasian Studies", "url": "https://crees.ku.edu/gzhel"}, {"name": "Gzhel Porcelain Factory (Google Arts & Culture)", "url": "https://artsandculture.google.com/asset/gzhel-gzhel-porcelain-factory/JAHqOy7QmHmPXA?hl=en"}],
+      "deployFor": "Food and tea packaging, hospitality, homeware, gift editions and cultural programmes",
+      "imageStyle": "[SUBJECT] painted in Gzhel cobalt on glazed white porcelain, visible one-stroke shading, navy cloth ground, modern product light",
+      "risk": "Use only cobalt, white and navy, then set one giant motif against a dense border"
+    },
+    {
+      "id": "soft-focus-still-life",
+      "name": "Soft Focus Still Life",
+      "recognize": ["deliberate blur or motion smear on a still life", "smear runs in one direction, usually horizontal", "silhouette stays readable", "one saturated colour band across a grey-cream frame", "tiny tracked-out capitals and generous negative space"],
+      "vocabulary": ["directional blur", "motion smear", "readable silhouette", "red band", "tracked caps", "negative space"],
+      "canonical": [{"name": "Uta Barth: Peripheral Vision (Getty)", "url": "https://www.getty.edu/art/exhibitions/barth/explore.html"}, {"name": "Lucie Sassiat (Visie)", "url": "https://visie.io/media/lucie-sassiat-201597"}, {"name": "Helmut Stelzenberger (Visie)", "url": "https://visie.io/media/helmut-stelzenberger-174052"}],
+      "deployFor": "Fragrance, fashion, restaurants, wine and quiet campaign pages",
+      "imageStyle": "[SUBJECT] as a table still life with horizontal motion smear, warm grey-cream light, one red band, film grain",
+      "risk": "Smear in one direction only and keep the type perfectly sharp"
+    },
+    {
+      "id": "matchbox-labels",
+      "name": "Vintage Japanese Matchbox Labels",
+      "recognize": ["flat colour blocks in vermillion, teal, ochre and pine green", "one bold simplified motif per label", "strict ornamental border", "mixed Japanese and English lettering", "slight misregistration, aged paper and worn corners"],
+      "vocabulary": ["export label", "three inks", "ornamental border", "misregistration", "mixed scripts", "worn corner"],
+      "canonical": [{"name": "Match labels, Tokyo Metropolitan Library", "url": "https://www.library.metro.tokyo.lg.jp/english/bunkaweek/2022/matchlabel/"}, {"name": "Meiji era matchbox labels (My Modern Met)", "url": "https://mymodernmet.com/japanese-matchbox-labels-meiji-era"}, {"name": "400 Japanese matchbox covers (Open Culture)", "url": "https://www.openculture.com/2016/07/an-eye-popping-collection-of-400-japanese-matchbox-covers.html"}],
+      "deployFor": "Packaging, stickers, cafes, merch, badges and small-format identity",
+      "imageStyle": "[SUBJECT] as an early-1900s Japanese export matchbox label, one motif, three flat inks, ornamental border, aged paper",
+      "risk": "One motif, three inks and one strict border; all the wear stays at the edges"
+    },
+    {
+      "id": "dirty-gradients",
+      "name": "Dirty Gradients",
+      "recognize": ["muted, muddy, grainy colour fields", "brown and olive, skin-to-blue or teal-to-black pairs", "off-register colour and horizontal smear", "crisp, sparse serif or sans type on top"],
+      "vocabulary": ["muddy gradient", "desaturated pair", "horizontal smear", "grain", "off-register colour", "book-cover field"],
+      "canonical": [{"name": "Raphael Hefti", "url": "https://www.raphaelhefti.com/"}, {"name": "Book cover design trends (Spine Magazine)", "url": "https://spinemagazine.co/articles/book-cover-design-trends-in-2025-predictions-for-2026"}, {"name": "Designing with Colour: The Use of Gradients (Draw Down)", "url": "https://draw-down.com/products/designing-with-colour-the-use-of-gradients-in-graphic-design"}],
+      "deployFor": "Book covers, record sleeves, festivals, essays and cultural institutions",
+      "imageStyle": "[SUBJECT] as a book-cover field of muddy, desaturated, horizontally smeared gradients with heavy grain and crisp sparse type",
+      "risk": "Dirty the colour as far as you like, but never the type"
+    },
+    {
+      "id": "angelcore",
+      "name": "Angelcore",
+      "recognize": ["cherubs, marble wings, clouds, lace and sparkles", "sky blue, cream, marble white and soft gold", "heart or oval gilt frames", "classical painting mixed with Y2K sparkle", "cut-out collage edges"],
+      "vocabulary": ["cherub", "marble wing", "gilt frame", "lace edge", "sparkle", "heavenly light"],
+      "canonical": [{"name": "Angelcore in fashion (Nylon)", "url": "https://www.nylon.com/fashion/angelcore-aesthetic-fashion"}, {"name": "Spirit boys (The Huntington)", "url": "https://www.huntington.org/verso/spirit-boys"}, {"name": "Sistine Madonna, Raphael", "url": "https://en.wikipedia.org/wiki/Sistine_Madonna"}],
+      "deployFor": "Beauty, fragrance, music releases, fashion drops and romantic editorial",
+      "imageStyle": "[SUBJECT] as a dreamy scrap collage of marble wings, gilt frame, painted clouds, lace and four-point sparkles, sky blue and soft gold",
+      "risk": "Keep one classical anchor so it does not slide into generic fantasy"
+    },
+    {
+      "id": "frutiger-aero",
+      "name": "Frutiger Aero",
+      "recognize": ["glossy bubbles and water droplets", "green hills under a saturated blue sky", "tropical fish and nature fused with interface", "glass pills with a hard highlight line", "chrome or humanist sans type"],
+      "vocabulary": ["aero gloss", "water droplet", "green hill", "glass pill", "techno-optimism", "lens glow"],
+      "canonical": [{"name": "Frutiger Aero (CARI)", "url": "https://cari.institute/aesthetics/frutiger-aero"}, {"name": "Frutiger Aero Archive", "url": "https://frutigeraeroarchive.org/"}, {"name": "Frutiger Aero, University of Waterloo Computer Museum", "url": "https://uwaterloo.ca/computer-museum/exhibits/frutiger-aero-future-2000s"}],
+      "deployFor": "Weather, wellness, music players, eco-tech and optimistic consumer products",
+      "imageStyle": "[SUBJECT] inside a glossy bubble over a bright green hill, saturated blue sky, water droplets, wet specular highlights",
+      "risk": "Fuse one living thing with one interface element, and make both look wet"
     }
   ]
 }

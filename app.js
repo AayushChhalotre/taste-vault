@@ -10,18 +10,19 @@ const imagePath = e => 'images/'+e.file.split('/').map(encodeURIComponent).join(
 const patternAssetPath = p => p?'images/'+String(p).split('/').map(encodeURIComponent).join('/'):'';
 const isPattern = e => e && e.kind==='pattern' && e.pattern;
 const isPortfolio = e => e && e.kind==='portfolio' && e.portfolio;
+function originalSourceUrl(e){const candidate=e.portfolio?.sourceUrl||e.source?.url||e.sourceUrl||e.url;if(!candidate)return'';try{const url=new URL(candidate);return url.protocol==='http:'||url.protocol==='https:'?url.href:'';}catch{return'';}}
 function saveLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch{}}
 function notify(message){clearTimeout(toastTimer); const host=[...document.querySelectorAll('dialog[open]')].at(-1)||document.body;host.append($('toast'));$('toast').textContent=message;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600);}
 function openDialog(id){$(id).showModal();}
 function closeDialog(id){$(id).close();}
 function tags(words){return (words||[]).map(v=>`<span>${esc(v)}</span>`).join('');}
-function setActive(id){active=(id==='all'||id==='patterns'||id==='styles'||collectionFor(id))?id:'all';kindFilter='all';useCaseFilter='all';portfolioTypeFilter='all';history.replaceState(null,'','#'+active);render();}
+function setActive(id){active=(id==='all'||id==='patterns'||id==='portfolio-view'||id==='styles'||collectionFor(id))?id:'all';kindFilter='all';useCaseFilter='all';portfolioTypeFilter='all';history.replaceState(null,'','#'+active);render();}
 function entrySearchText(e){const p=isPattern(e)?e.pattern:null,pf=isPortfolio(e)?e.portfolio:null;return [e.title,e.family,e.note,...e.vocabulary,collectionFor(e.collection)?.name,p?p.patternKind:'',p?(p.useCases||[]).join(' '):'',p?Object.keys(p.transformCounts||{}).join(' '):'',p?(p.copyPairs||[]).map(c=>c.label+' '+c.short+' '+c.long).join(' '):'',pf?pf.role:'',pf?pf.type:'',pf?(pf.themes||[]).join(' '):'',pf?(pf.angles||[]).join(' '):'',pf?pf.dissection:'',pf?pf.sourceUrl:''].join(' ').toLowerCase();}
-function visibleEntries(){let entries=DATA.entries.filter(e=>{if(active==='patterns'&&!isPattern(e))return false;if(active!=='all'&&active!=='patterns'&&e.collection!==active)return false;if(active==='patterns'&&useCaseFilter!=='all'&&!(e.pattern.useCases||[]).includes(useCaseFilter))return false;if(active==='portfolios'&&portfolioTypeFilter!=='all'&&(!isPortfolio(e)||e.portfolio.type!==portfolioTypeFilter))return false;if(active!=='patterns'&&kindFilter==='patterns'&&!isPattern(e))return false;if(active!=='patterns'&&kindFilter==='screenshots'&&isPattern(e))return false;return !query||entrySearchText(e).includes(query);});return entries.sort(sort==='name'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.added.localeCompare(a.added));}
+function visibleEntries(){let entries=DATA.entries.filter(e=>{if(active==='patterns'&&!isPattern(e))return false;if(active==='portfolio-view'&&!isPortfolio(e))return false;if(active!=='all'&&active!=='patterns'&&active!=='portfolio-view'&&e.collection!==active)return false;if(active==='patterns'&&useCaseFilter!=='all'&&!(e.pattern.useCases||[]).includes(useCaseFilter))return false;if(active==='portfolio-view'&&portfolioTypeFilter!=='all'&&(!isPortfolio(e)||e.portfolio.type!==portfolioTypeFilter))return false;if(active!=='patterns'&&kindFilter==='patterns'&&!isPattern(e))return false;if(active!=='patterns'&&kindFilter==='screenshots'&&isPattern(e))return false;return !query||entrySearchText(e).includes(query);});return entries.sort(sort==='name'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>b.added.localeCompare(a.added));}
 function renderFilters(){
  const bar=$('filterBar');if(!bar)return;
  if(active==='styles'){bar.hidden=true;bar.innerHTML='';return;}
- if(active==='portfolios'){
+ if(active==='portfolio-view'){
   const types=[...new Set(DATA.entries.filter(isPortfolio).map(e=>e.portfolio.type).filter(Boolean))].sort();
   if(!types.length){bar.hidden=true;bar.innerHTML='';return;}
   bar.hidden=false;
@@ -48,17 +49,56 @@ function visibleStyles(){return STYLES.styles.filter(s=>!query||[s.name,...s.voc
 function renderNav(){
  const nav=(id,label,count,icon)=>`<button class="nav-item${active===id?' active':''}" data-collection="${esc(id)}"${active===id?' aria-current="page"':''}>${icon}<span>${esc(label)}</span><span class="nav-count">${count}</span></button>`;
  const patternCount=DATA.entries.filter(isPattern).length, portfolioCount=DATA.entries.filter(isPortfolio).length;
- $('libraryNav').innerHTML=nav('all','All references',DATA.entries.length,'<span class="nav-icon" aria-hidden="true">▦</span>')+nav('patterns','Patterns',patternCount,'<span class="nav-icon" aria-hidden="true">▶</span>')+nav('portfolios','Portfolios',portfolioCount,'<span class="nav-icon" aria-hidden="true">◇</span>')+nav('styles','Style guide',STYLES.styles.length,'<span class="nav-icon" aria-hidden="true">◈</span>');
+ $('libraryNav').innerHTML=nav('all','All references',DATA.entries.length,'<span class="nav-icon" aria-hidden="true">▦</span>')+nav('patterns','Patterns',patternCount,'<span class="nav-icon" aria-hidden="true">▶</span>')+nav('portfolio-view','Portfolios',portfolioCount,'<span class="nav-icon" aria-hidden="true">◇</span>')+nav('styles','Style guide',STYLES.styles.length,'<span class="nav-icon" aria-hidden="true">◈</span>');
  $('collectionNav').innerHTML=DATA.collections.map(c=>nav(c.id,c.name,DATA.entries.filter(e=>e.collection===c.id).length,`<span class="collection-dot" style="--dot:${/^#[0-9a-f]{6}$/i.test(c.accent)?c.accent:'#8b91a0'}" aria-hidden="true"></span>`)).join('');
  $('collectionCount').textContent=DATA.collections.length;
  $('libraryCount').textContent=DATA.entries.length+' references · '+DATA.collections.length+' collections';
- $('collectionSelect').innerHTML='<option value="all">All references</option><option value="patterns">Patterns ('+patternCount+')</option>'+DATA.collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')+'<option value="styles">Style guide</option>';
+ $('collectionSelect').innerHTML='<option value="all">All references</option><option value="patterns">Patterns ('+patternCount+')</option><option value="portfolio-view">Portfolios ('+portfolioCount+')</option>'+DATA.collections.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')+'<option value="styles">Style guide</option>';
  $('collectionSelect').value=active;
- document.querySelectorAll('[data-collection]').forEach(button=>button.onclick=()=>setActive(button.dataset.collection));
+  document.querySelectorAll('[data-collection]').forEach(button=>button.onclick=()=>setActive(button.dataset.collection));
+  const arcButtons=[...document.querySelectorAll('.arc-navigation .nav-item')],arcCenter=(arcButtons.length-1)/2;
+  arcButtons.forEach((button,index)=>button.style.setProperty('--lift',`${Math.abs(index-arcCenter)*2}px`));
+}
+function positionCategoryCards(track){
+  const rows=new Map(),horizontal=getComputedStyle(track).display!=='grid';
+  track.querySelectorAll('.category-card').forEach(button=>{
+    const row=horizontal?0:button.offsetTop;
+    if(!rows.has(row))rows.set(row,[]);
+    rows.get(row).push(button);
+  });
+  rows.forEach(buttons=>{
+    const centers=buttons.map(button=>button.offsetLeft+button.offsetWidth/2);
+    const midpoint=horizontal?track.scrollLeft+track.clientWidth/2:(Math.min(...centers)+Math.max(...centers))/2;
+    const half=horizontal?Math.max(1,track.clientWidth/2-32):Math.max(1,(Math.max(...centers)-Math.min(...centers))/2);
+    buttons.forEach((button,index)=>{
+      const distance=Math.min(1,Math.abs(centers[index]-midpoint)/half);
+      button.style.setProperty('--arc-lift',`${Math.round(distance*distance*24)}px`);
+    });
+  });
+}
+function renderCategories(){
+  const track=$('categoryTrack');if(!track)return;
+  const viewCards=[
+    {id:'all',name:'All references',count:DATA.entries.length,icon:'▦'},
+    {id:'patterns',name:'Patterns',count:DATA.entries.filter(isPattern).length,icon:'▶'},
+    {id:'portfolio-view',name:'Portfolios',count:DATA.entries.filter(isPortfolio).length,icon:'◇'},
+    {id:'styles',name:'Style guide',count:STYLES.styles.length,icon:'◈'}
+  ];
+  const cards=[...viewCards,...DATA.collections.map(c=>({id:c.id,name:c.name,count:DATA.entries.filter(e=>e.collection===c.id).length,accent:c.accent}))];
+  track.innerHTML=cards.map(c=>{
+    const isActive=c.id===active;
+    const mark=c.icon?`<span class="cat-icon" aria-hidden="true">${c.icon}</span>`:`<span class="cat-dot" style="background:${/^#[0-9a-f]{6}$/i.test(c.accent||'')?c.accent:'#8b91a0'}" aria-hidden="true"></span>`;
+    return `<button type="button" class="category-card squiggly${c.icon?' view-card':''}${isActive?' active':''}" data-collection="${esc(c.id)}" aria-pressed="${isActive}">${mark}<span class="cat-name">${esc(c.name)}</span><span class="cat-count">${c.count}</span></button>`;
+  }).join('');
+  track.querySelectorAll('[data-collection]').forEach(button=>button.onclick=()=>setActive(button.dataset.collection));
+  track.onscroll=()=>positionCategoryCards(track);
+  requestAnimationFrame(()=>positionCategoryCards(track));
+  if(!window.categoryArcResizeBound){window.categoryArcResizeBound=true;window.addEventListener('resize',()=>requestAnimationFrame(()=>positionCategoryCards($('categoryTrack'))));}
 }
 function render(){
- renderNav();
- const collection=collectionFor(active), isStyles=active==='styles', isPatternsView=active==='patterns', isPortfoliosView=active==='portfolios', list=isStyles?visibleStyles():visibleEntries();
+  renderNav();
+  renderCategories();
+ const collection=collectionFor(active), isStyles=active==='styles', isPatternsView=active==='patterns', isPortfoliosView=active==='portfolio-view', list=isStyles?visibleStyles():visibleEntries();
  $('pageTitle').firstChild.textContent=isStyles?'Style guide':isPatternsView?'Patterns':isPortfoliosView?'Portfolios':collection?.name||'All references';
  $('resultCount').textContent=list.length;
  $('pageDescription').textContent=isStyles?'Explore the visual languages behind the work.':isPatternsView?'Recorded interaction flows with verbatim copy shifts, measured motion DNA, and clickable specimens.':isPortfoliosView?'Personal portfolios, studio sites, and curated directories with roles, themes, and dissection angles.':collection?'A different point of view. Saved for the right project.':'Collect what catches your eye. Make it your own.';
@@ -111,6 +151,7 @@ function openReference(id){
  $('previousReference').disabled=at<=0;$('nextReference').disabled=at<0||at>=list.length-1;
  $('detailImage').alt=e.title;
  $('detailCollection').textContent=collectionFor(e.collection).name+(pat?' · '+e.pattern.patternKind:pf?' · '+pf.type:'');$('detailTitle').textContent=e.title;$('detailFamily').textContent=e.family;
+ const sourceUrl=originalSourceUrl(e),sourceLink=$('detailSourceLink');sourceLink.hidden=!sourceUrl;if(sourceUrl){sourceLink.href=sourceUrl;sourceLink.removeAttribute('title');sourceLink.setAttribute('aria-label','Visit original website for '+e.title);$('detailSourceText').textContent='Visit original website';}else{sourceLink.removeAttribute('href');sourceLink.removeAttribute('title');sourceLink.removeAttribute('aria-label');$('detailSourceText').textContent='';}
  $('detailNote').textContent=e.note||'A visual reference for your next project.';$('detailVocabulary').innerHTML=tags(e.vocabulary);
  $('detailPlacement').textContent=e.heroUsage||'Use the reference to guide composition and hierarchy.';$('detailRecipe').textContent=e.imageRecipe||'No image recipe saved.';$('copyImagePrompt').disabled=!e.imageRecipe;$('recipeDetail').hidden=(pat||pf)&&!e.imageRecipe;
  $('detailPreferenceStatus').textContent=(prefs.includeDna?'Includes your general preferences.':'Reference-led brief · House DNA is off.')+(prefs.overrides.trim()?' Project notes included.':'');
@@ -119,7 +160,7 @@ function openReference(id){
  $('stageTabs').hidden=!pat;$('patternSummarySection').hidden=!pat;$('portfolioSummarySection').hidden=!pf;$('openSpecimenTab').hidden=!(pat&&e.pattern.assets?.specimen);
  if(pf){
   $('portfolioType').textContent=pf.type;$('portfolioRole').textContent=pf.role;$('portfolioThemes').innerHTML=tags(pf.themes||[]);$('portfolioDissection').textContent=pf.dissection;
-  $('portfolioAngles').innerHTML=(pf.angles||[]).map(angle=>`<li>${esc(angle)}</li>`).join('');$('portfolioSource').href=pf.sourceUrl||'#';$('portfolioSource').hidden=!pf.sourceUrl;
+  $('portfolioAngles').innerHTML=(pf.angles||[]).map(angle=>`<li>${esc(angle)}</li>`).join('');
   $('portfolioSourceRow').href=pf.sourceRowUrl||'#';$('portfolioSourceRow').hidden=!pf.sourceRowUrl;
  }
  if(pat){
@@ -135,6 +176,9 @@ function openReference(id){
   $('detailImage').hidden=false;$('detailImage').src=imagePath(e);$('zoomButton').hidden=false;$('imageStage').classList.remove('has-specimen');
   $('imageStage').classList.remove('zoomed');$('zoomButton').textContent='Zoom in';$('zoomButton').setAttribute('aria-pressed','false');
  }
+ const thumbList=list.length?list:[e];
+ $('inspectorThumbs').innerHTML=thumbList.map(item=>`<button type="button" class="inspector-thumb${item.id===id?' active':''}" data-inspector-thumb="${esc(item.id)}" aria-label="Open ${esc(item.title)}"><img src="${imagePath(item)}" alt=""><span>${esc(item.title)}</span></button>`).join('');
+ document.querySelectorAll('[data-inspector-thumb]').forEach(button=>button.onclick=()=>openReference(button.dataset.inspectorThumb));
  renderTray();if(!$('inspector').open)openDialog('inspector');$('imageStage').scrollTop=0;$('imageStage').scrollLeft=0;document.querySelector('.detail-panel').scrollTop=0;
 }
 function navigateReference(delta){const list=visibleEntries(), index=list.findIndex(e=>e.id===currentId);if(index>=0&&list[index+delta])openReference(list[index+delta].id);}
